@@ -1,0 +1,31 @@
+# Free Claude Skills, one a day
+
+The Claude skills going viral, collected by [@mrraoai](https://www.instagram.com/mrraoai/) with install steps for each.
+Full guide: https://mrraoai.com/resources/claude-skills/
+
+Every skill here is a copy of a public skill whose license allows it, unmodified, with its original LICENSE and a
+SOURCE.md that credits the author. Skills whose license does not allow a copy are listed with a link to the original.
+
+## Install one
+
+**Claude Code** (all your projects):
+
+```bash
+git clone https://github.com/AgentMrX/claude-skills.git
+cp -R claude-skills/skills/<skill> ~/.claude/skills/
+```
+
+For one project only, copy it into that project's `.claude/skills/` folder instead. Claude picks it up when a task needs it.
+
+**Claude.ai / Claude desktop:** download the skill's zip below, then Settings > Capabilities > Skills > Upload.
+
+## The skills
+
+| Added | Skill | What it does | Author | License | Our copy | Source |
+|---|---|---|---|---|---|---|
+| 2026-11-30 | **Skill Creator** | Anthropic's skill for making your own Claude skills: it drafts the skill, tests it and improves it. | Anthropic | Apache-2.0 | [skills/skill-creator](skills/skill-creator) · [zip](zips/skill-creator.zip) | [original](https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/skill-creator) |
+
+## Credit and removal
+
+All credit goes to the original authors. If you wrote one of these skills and want it removed, open an issue and it
+will be taken down.
