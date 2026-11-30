@@ -24,6 +24,7 @@ For one project only, copy it into that project's `.claude/skills/` folder inste
 | Added | Skill | What it does | Author | License | Our copy | Source |
 |---|---|---|---|---|---|---|
 | 2026-11-30 | **Skill Creator** | Anthropic's skill for making your own Claude skills: it drafts the skill, tests it and improves it. | Anthropic | Apache-2.0 | [skills/skill-creator](skills/skill-creator) · [zip](zips/skill-creator.zip) | [original](https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/skill-creator) |
+| 2026-11-30 | **Line-Art Animation** | A Claude skill that builds animated line-art scenes: ink figures that walk and react, streets that go from day to night. | JDhruv14 | MIT | [skills/line-art-animation](skills/line-art-animation) · [zip](zips/line-art-animation.zip) | [original](https://github.com/JDhruv14/line-art-animation/tree/f9be468823ce9efa763be038dca1a90077d2404e) |
 
 ## Credit and removal
 
