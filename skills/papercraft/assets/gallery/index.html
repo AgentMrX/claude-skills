@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Papercraft · The reference collection</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="album.css">
+  <script defer src="album.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M2 12h19m-8-7 8 7-8 7" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="star" viewBox="0 0 32 32">
+      <path fill="currentColor" d="m16 0 3 11 8-6-6 8 11 3-11 3 6 8-8-6-3 11-3-11-8 6 6-8L0 16l11-3-6-8 8 6z"/>
+    </symbol>
+  </svg>
+  <div class="book">
+    <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
+    <span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+    <header>
+      <a class="brand" href="#motion/atlas" aria-label="Papercraft home">
+        <svg viewBox="0 0 76 58" aria-hidden="true" stroke="#573927" stroke-linejoin="round" stroke-width="1.15">
+          <path fill="#d18c2d" d="M35 31 45 2 58 25 70 17 75 24 68 22 56 43Z"/>
+          <path fill="#993523" d="M35 31 45 2 48 35 56 43 29 49Z"/>
+          <path fill="#d3492e" d="M56 43 24 44 2 10 47 27Z"/>
+          <path fill="#eb7342" d="m2 10 43 27 11 6-9-16Z"/>
+          <path fill="#b33726" d="M4 50 33 31 56 43Z"/>
+          <path fill="#e9974a" d="M33 31 4 50 37 41Z"/>
+          <path fill="#29574f" d="m37 41 19 2-22 12Z"/>
+          <path fill="#f6d59b" stroke="none" d="M8 14 46 28 51 35 45 29Z"/>
+        </svg>
+        Papercraft
+      </a>
+      <nav aria-label="Collections">
+        <a href="#motion" data-set="motion">Motion</a>
+        <a href="#worlds" data-set="worlds">Worlds</a>
+        <a href="#studies" data-set="studies">Studies</a>
+      </nav>
+      <button id="browse" class="plain" aria-haspopup="dialog">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M1 1h8v8H1zM11 1h8v8h-8zM1 11h8v8H1zM11 11h8v8h-8z"/></svg>
+        Index
+      </button>
+    </header>
+    <div class="rule" aria-hidden="true"><svg><use href="#star"/></svg></div>
+    <main>
+      <figure>
+        <div id="mount">
+          <div id="stage">
+            <div id="still" role="img"></div>
+            <video hidden controls playsinline preload="none"></video>
+          </div>
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </figure>
+      <article>
+        <div class="topline">
+          <span id="number"></span><span id="kind"></span>
+          <a id="prev" aria-label="Previous plate"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a id="next" aria-label="Next plate"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <h1 aria-live="polite"></h1>
+        <p id="notes"></p>
+        <div id="keys" role="group" aria-label="Choose a view"></div>
+        <div class="actions">
+          <button id="play">
+            <svg aria-hidden="true" viewBox="0 0 20 20"><path id="glyph" fill="currentColor" d="M4 2 18 10 4 18Z"/></svg>
+            <span id="verb">Play clip</span><span id="length"></span>
+          </button>
+          <a id="open" class="plain" target="_blank" rel="noopener">
+            <span></span><svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+        </div>
+      </article>
+    </main>
+    <noscript>Enable JavaScript to browse this local collection, or open the images and clips directly in the gallery folder.</noscript>
+  </div>
+  <dialog aria-labelledby="index-title">
+    <div class="topline">
+      <h2 id="index-title"></h2>
+      <button class="plain" id="close">Close <span aria-hidden="true">×</span></button>
+    </div>
+    <div id="list"></div>
+  </dialog>
+</body>
+</html>
