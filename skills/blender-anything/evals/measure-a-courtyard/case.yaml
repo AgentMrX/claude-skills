@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: measure-a-courtyard
+expected_outcome: |
+  The kiosk is reported as about 2.20 m tall and the shop front as about 7.5 m long, each with an honest error, and scale is said to come from the paving.
