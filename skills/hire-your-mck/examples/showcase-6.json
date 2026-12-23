@@ -1,0 +1,1099 @@
+{
+ "spec_version": "0.1",
+ "mode": "deck_detailed",
+ "meta": {
+  "title": "Renderer showcase 6",
+  "subtitle": "Growth rates, forecasts and scenarios",
+  "company_name": "Example Freight (fictional)",
+  "date": "2026-12-19",
+  "language": "en-US",
+  "confidentiality": "Illustrative example — all companies' figures and sources are fictional",
+  "theme": "navy"
+ },
+ "storyline": {
+  "governing_thought": "Example Freight should plan its network around digital bookings, which keep growing in every case",
+  "exec_summary": [
+   {
+    "id": "1",
+    "text": "Digital bookings grow 18% a year and replace the other two channels",
+    "supports": [
+     "1",
+     "2",
+     "3"
+    ],
+    "sub_points": [
+     {
+      "text": "Growth jumped when self-serve quoting launched in 2022",
+      "slide_id": "2"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "text": "Growth slows after 2025 but holds in every case, to $114M by 2028 in the base case",
+    "supports": [
+     "4",
+     "5",
+     "6"
+    ],
+    "sub_points": [
+     {
+      "text": "Even with no new lanes, bookings reach $92M",
+      "slide_id": "5"
+     }
+    ]
+   }
+  ],
+  "next_steps": [
+   {
+    "action": "Confirm the Dallas opening date",
+    "owner": "Network operations",
+    "timing": "Q1 2027"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "1",
+   "title": "Growth so far",
+   "exec_item_id": "1"
+  },
+  {
+   "id": "2",
+   "title": "Outlook",
+   "exec_item_id": "2"
+  }
+ ],
+ "slides": [
+  {
+   "id": "c",
+   "role": "cover",
+   "status": "filled"
+  },
+  {
+   "id": "es",
+   "role": "exec_summary",
+   "status": "filled",
+   "archetype": "exec-summary",
+   "message_type": "navigation"
+  },
+  {
+   "id": "1",
+   "role": "content",
+   "section_id": "1",
+   "status": "filled",
+   "archetype": "column-time-series",
+   "message_type": "time-series",
+   "lead_message": {
+    "text": "Digital bookings have grown about 18% a year since 2021",
+    "clauses": 1,
+    "numbers": [
+     {
+      "text": "18%",
+      "data_ref": "g2125"
+     }
+    ],
+    "highlights": []
+   },
+   "unit_line": "**Digital bookings**, $ millions, 2021–25",
+   "layout": {
+    "variant": "takeaway_sidebar",
+    "sidebar": {
+     "header": "Why it lasted",
+     "kind": "bullets",
+     "bullets": [
+      "**Self-serve quotes:** a price in seconds, without a call",
+      "**Repeat use:** most accounts book again within a month",
+      "**No added staff:** the same team handles the volume, so each extra booking costs little"
+     ]
+    }
+   },
+   "body": {
+    "kind": "chart",
+    "sort": "none",
+    "value_format": "0",
+    "chart_type": "column",
+    "categories": [
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ],
+    "series": [
+     {
+      "name": "Digital bookings",
+      "points": [
+       {
+        "data_ref": "d2021"
+       },
+       {
+        "data_ref": "d2022"
+       },
+       {
+        "data_ref": "d2023"
+       },
+       {
+        "data_ref": "d2024"
+       },
+       {
+        "data_ref": "d2025"
+       }
+      ]
+     }
+    ],
+    "growth": [
+     {
+      "from": "2021",
+      "to": "2025",
+      "point": {
+       "data_ref": "g2125"
+      },
+      "highlight": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "2",
+   "role": "content",
+   "section_id": "1",
+   "status": "filled",
+   "archetype": "column-time-series",
+   "message_type": "time-series",
+   "lead_message": {
+    "text": "Digital growth jumped to 23% a year once self-serve quoting launched",
+    "clauses": 1,
+    "numbers": [
+     {
+      "text": "23%",
+      "data_ref": "g2225"
+     }
+    ],
+    "highlights": []
+   },
+   "unit_line": "**Digital bookings**, $ millions, 2019–25",
+   "layout": {
+    "variant": "takeaway_sidebar",
+    "sidebar": {
+     "header": "What changed in 2022",
+     "kind": "bullets",
+     "bullets": [
+      "**Before:** digital was a form that a person answered by phone or email",
+      "**After:** shippers see a price and book in one step",
+      "**Next limit:** complex loads still need a call, and they are where most of the value sits"
+     ]
+    }
+   },
+   "body": {
+    "kind": "chart",
+    "sort": "none",
+    "value_format": "0",
+    "chart_type": "column",
+    "categories": [
+     "2019",
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ],
+    "series": [
+     {
+      "name": "Digital bookings",
+      "points": [
+       {
+        "data_ref": "d2019"
+       },
+       {
+        "data_ref": "d2020"
+       },
+       {
+        "data_ref": "d2021"
+       },
+       {
+        "data_ref": "d2022"
+       },
+       {
+        "data_ref": "d2023"
+       },
+       {
+        "data_ref": "d2024"
+       },
+       {
+        "data_ref": "d2025"
+       }
+      ]
+     }
+    ],
+    "growth": [
+     {
+      "from": "2019",
+      "to": "2022",
+      "point": {
+       "data_ref": "g1922"
+      }
+     },
+     {
+      "from": "2022",
+      "to": "2025",
+      "point": {
+       "data_ref": "g2225"
+      },
+      "highlight": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "3",
+   "role": "content",
+   "section_id": "1",
+   "status": "filled",
+   "archetype": "stacked-column",
+   "message_type": "time-series",
+   "lead_message": {
+    "text": "Digital grows 18% a year while both other channels shrink",
+    "clauses": 1,
+    "numbers": [
+     {
+      "text": "18%",
+      "data_ref": "g2125"
+     }
+    ],
+    "highlights": [
+     "Digital"
+    ]
+   },
+   "unit_line": "**Bookings by channel**, $ millions, 2021–25",
+   "layout": {
+    "variant": "takeaway_sidebar",
+    "sidebar": {
+     "header": "Digital replaces, not adds",
+     "kind": "bullets",
+     "bullets": [
+      "**Broker:** still large on legacy lanes, but losing share every year",
+      "**Direct sales:** now focused on the largest accounts",
+      "**Digital:** takes the small and repeat loads that the other two used to carry"
+     ]
+    }
+   },
+   "body": {
+    "kind": "chart",
+    "sort": "none",
+    "value_format": "0",
+    "chart_type": "stacked_column",
+    "categories": [
+     "2021",
+     "2023",
+     "2025"
+    ],
+    "series": [
+     {
+      "name": "Digital",
+      "points": [
+       {
+        "data_ref": "d2021"
+       },
+       {
+        "data_ref": "d2023"
+       },
+       {
+        "data_ref": "d2025"
+       }
+      ]
+     },
+     {
+      "name": "Broker",
+      "points": [
+       {
+        "data_ref": "br2021"
+       },
+       {
+        "data_ref": "br2023"
+       },
+       {
+        "data_ref": "br2025"
+       }
+      ]
+     },
+     {
+      "name": "Direct sales",
+      "points": [
+       {
+        "data_ref": "di2021"
+       },
+       {
+        "data_ref": "di2023"
+       },
+       {
+        "data_ref": "di2025"
+       }
+      ]
+     }
+    ],
+    "highlight": [
+     "Digital"
+    ],
+    "growth": [
+     {
+      "from": "2021",
+      "to": "2025",
+      "series": "Digital",
+      "point": {
+       "data_ref": "g2125"
+      }
+     },
+     {
+      "from": "2021",
+      "to": "2025",
+      "series": "Broker",
+      "point": {
+       "data_ref": "gbr"
+      }
+     },
+     {
+      "from": "2021",
+      "to": "2025",
+      "series": "Direct sales",
+      "point": {
+       "data_ref": "gdi"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "4",
+   "role": "content",
+   "section_id": "2",
+   "status": "filled",
+   "archetype": "column-time-series",
+   "message_type": "time-series",
+   "lead_message": {
+    "text": "Digital bookings should reach $114M by 2028",
+    "clauses": 1,
+    "numbers": [
+     {
+      "text": "$114M",
+      "data_ref": "d2028"
+     }
+    ],
+    "highlights": [
+     "2028F"
+    ]
+   },
+   "unit_line": "**Digital bookings**, $ millions, 2023–25 actual, 2026–28 forecast",
+   "layout": {
+    "variant": "takeaway_sidebar",
+    "sidebar": {
+     "header": "What the forecast assumes",
+     "kind": "bullets",
+     "bullets": [
+      "**Accounts:** today's customers stay and book as often as they do now",
+      "**New lanes:** Dallas opens in 2027 and fills within a year",
+      "**Prices:** held at today's level, so all growth is volume"
+     ]
+    }
+   },
+   "body": {
+    "kind": "chart",
+    "sort": "none",
+    "value_format": "0",
+    "chart_type": "column",
+    "categories": [
+     "2023",
+     "2024",
+     "2025",
+     "2026F",
+     "2027F",
+     "2028F"
+    ],
+    "series": [
+     {
+      "name": "Digital bookings",
+      "points": [
+       {
+        "data_ref": "d2023"
+       },
+       {
+        "data_ref": "d2024"
+       },
+       {
+        "data_ref": "d2025"
+       },
+       {
+        "data_ref": "d2026"
+       },
+       {
+        "data_ref": "d2027"
+       },
+       {
+        "data_ref": "d2028"
+       }
+      ]
+     }
+    ],
+    "forecast_from": "2026F",
+    "highlight": [
+     "2028F"
+    ]
+   }
+  },
+  {
+   "id": "5",
+   "role": "content",
+   "section_id": "2",
+   "status": "filled",
+   "archetype": "line-trend",
+   "message_type": "time-series",
+   "lead_message": {
+    "text": "Digital bookings should reach $114M by 2028, and $92M even in the low case",
+    "clauses": 1,
+    "numbers": [
+     {
+      "text": "$114M",
+      "data_ref": "d2028"
+     },
+     {
+      "text": "$92M",
+      "data_ref": "low2028"
+     }
+    ],
+    "highlights": [
+     "Base"
+    ]
+   },
+   "unit_line": "**Digital bookings**, $ millions, 2021–25 actual, 2026–28 forecast",
+   "layout": {
+    "variant": "takeaway_sidebar",
+    "sidebar": {
+     "header": "What separates the cases",
+     "kind": "bullets",
+     "bullets": [
+      "**High:** Dallas and Atlanta both open in 2027",
+      "**Base:** only Dallas opens, on today's schedule",
+      "**Low:** no new lanes, and growth comes from today's accounts alone"
+     ]
+    }
+   },
+   "body": {
+    "kind": "chart",
+    "sort": "none",
+    "value_format": "0",
+    "chart_type": "line",
+    "categories": [
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025",
+     "2026F",
+     "2027F",
+     "2028F"
+    ],
+    "series": [
+     {
+      "name": "High",
+      "points": [
+       {
+        "data_ref": "d2021"
+       },
+       {
+        "data_ref": "d2022"
+       },
+       {
+        "data_ref": "d2023"
+       },
+       {
+        "data_ref": "d2024"
+       },
+       {
+        "data_ref": "d2025"
+       },
+       {
+        "data_ref": "high2026"
+       },
+       {
+        "data_ref": "high2027"
+       },
+       {
+        "data_ref": "high2028"
+       }
+      ]
+     },
+     {
+      "name": "Base",
+      "points": [
+       {
+        "data_ref": "d2021"
+       },
+       {
+        "data_ref": "d2022"
+       },
+       {
+        "data_ref": "d2023"
+       },
+       {
+        "data_ref": "d2024"
+       },
+       {
+        "data_ref": "d2025"
+       },
+       {
+        "data_ref": "d2026"
+       },
+       {
+        "data_ref": "d2027"
+       },
+       {
+        "data_ref": "d2028"
+       }
+      ]
+     },
+     {
+      "name": "Low",
+      "points": [
+       {
+        "data_ref": "d2021"
+       },
+       {
+        "data_ref": "d2022"
+       },
+       {
+        "data_ref": "d2023"
+       },
+       {
+        "data_ref": "d2024"
+       },
+       {
+        "data_ref": "d2025"
+       },
+       {
+        "data_ref": "low2026"
+       },
+       {
+        "data_ref": "low2027"
+       },
+       {
+        "data_ref": "low2028"
+       }
+      ]
+     }
+    ],
+    "forecast_from": "2026F",
+    "highlight": [
+     "Base"
+    ]
+   }
+  },
+  {
+   "id": "6",
+   "role": "content",
+   "section_id": "2",
+   "status": "filled",
+   "archetype": "column-time-series",
+   "message_type": "time-series",
+   "lead_message": {
+    "text": "Digital growth should slow from 22% to 13% a year after 2025",
+    "clauses": 1,
+    "numbers": [
+     {
+      "text": "22%",
+      "data_ref": "g2325"
+     },
+     {
+      "text": "13%",
+      "data_ref": "g2528"
+     }
+    ],
+    "highlights": []
+   },
+   "unit_line": "**Digital bookings**, $ millions, 2023–25 actual, 2026–28 forecast",
+   "layout": {
+    "variant": "takeaway_sidebar",
+    "sidebar": {
+     "header": "Why growth slows",
+     "kind": "bullets",
+     "bullets": [
+      "**Base effect:** each point of growth takes more bookings than the one before",
+      "**Accounts:** most large shippers have already switched to digital",
+      "**Upside:** an Atlanta opening is not in this forecast"
+     ]
+    }
+   },
+   "body": {
+    "kind": "chart",
+    "sort": "none",
+    "value_format": "0",
+    "chart_type": "column",
+    "categories": [
+     "2023",
+     "2024",
+     "2025",
+     "2026F",
+     "2027F",
+     "2028F"
+    ],
+    "series": [
+     {
+      "name": "Digital bookings",
+      "points": [
+       {
+        "data_ref": "d2023"
+       },
+       {
+        "data_ref": "d2024"
+       },
+       {
+        "data_ref": "d2025"
+       },
+       {
+        "data_ref": "d2026"
+       },
+       {
+        "data_ref": "d2027"
+       },
+       {
+        "data_ref": "d2028"
+       }
+      ]
+     }
+    ],
+    "forecast_from": "2026F",
+    "growth": [
+     {
+      "from": "2023",
+      "to": "2025",
+      "point": {
+       "data_ref": "g2325"
+      }
+     },
+     {
+      "from": "2025",
+      "to": "2028F",
+      "point": {
+       "data_ref": "g2528"
+      },
+      "highlight": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "end",
+   "role": "end_page",
+   "status": "filled"
+  }
+ ],
+ "data_points": [
+  {
+   "id": "d2021",
+   "slide_id": "1",
+   "label": "Digital bookings",
+   "value": 40,
+   "unit": "$M",
+   "period": "2021",
+   "source_id": "s1",
+   "locator": "Bookings export, row 2021 (fictional)"
+  },
+  {
+   "id": "d2022",
+   "slide_id": "1",
+   "label": "Digital bookings",
+   "value": 42,
+   "unit": "$M",
+   "period": "2022",
+   "source_id": "s1",
+   "locator": "Bookings export, row 2022 (fictional)"
+  },
+  {
+   "id": "d2023",
+   "slide_id": "1",
+   "label": "Digital bookings",
+   "value": 52,
+   "unit": "$M",
+   "period": "2023",
+   "source_id": "s1",
+   "locator": "Bookings export, row 2023 (fictional)"
+  },
+  {
+   "id": "d2024",
+   "slide_id": "1",
+   "label": "Digital bookings",
+   "value": 64,
+   "unit": "$M",
+   "period": "2024",
+   "source_id": "s1",
+   "locator": "Bookings export, row 2024 (fictional)"
+  },
+  {
+   "id": "d2025",
+   "slide_id": "1",
+   "label": "Digital bookings",
+   "value": 78,
+   "unit": "$M",
+   "period": "2025",
+   "source_id": "s1",
+   "locator": "Bookings export, row 2025 (fictional)"
+  },
+  {
+   "id": "g2125",
+   "slide_id": "1",
+   "label": "Digital bookings, growth a year",
+   "value": 0.1817,
+   "unit": "%",
+   "period": "2021–25",
+   "source_id": "s4",
+   "derived_from": [
+    "d2021",
+    "d2025"
+   ],
+   "formula": "(last ÷ first) ^ (1 ÷ years) − 1",
+   "calc": "(d2025 / d2021) ^ (1 / 4) - 1"
+  },
+  {
+   "id": "d2019",
+   "slide_id": "2",
+   "label": "Digital bookings",
+   "value": 38,
+   "unit": "$M",
+   "period": "2019",
+   "source_id": "s1",
+   "locator": "Bookings export, row 2019 (fictional)"
+  },
+  {
+   "id": "d2020",
+   "slide_id": "2",
+   "label": "Digital bookings",
+   "value": 39,
+   "unit": "$M",
+   "period": "2020",
+   "source_id": "s1",
+   "locator": "Bookings export, row 2020 (fictional)"
+  },
+  {
+   "id": "g1922",
+   "slide_id": "2",
+   "label": "Digital bookings, growth a year before self-serve",
+   "value": 0.0339,
+   "unit": "%",
+   "period": "2019–22",
+   "source_id": "s4",
+   "derived_from": [
+    "d2019",
+    "d2022"
+   ],
+   "formula": "(last ÷ first) ^ (1 ÷ years) − 1",
+   "calc": "(d2022 / d2019) ^ (1 / 3) - 1"
+  },
+  {
+   "id": "g2225",
+   "slide_id": "2",
+   "label": "Digital bookings, growth a year after self-serve",
+   "value": 0.2292,
+   "unit": "%",
+   "period": "2022–25",
+   "source_id": "s4",
+   "derived_from": [
+    "d2022",
+    "d2025"
+   ],
+   "formula": "(last ÷ first) ^ (1 ÷ years) − 1",
+   "calc": "(d2025 / d2022) ^ (1 / 3) - 1"
+  },
+  {
+   "id": "br2021",
+   "slide_id": "3",
+   "label": "Broker bookings",
+   "value": 70,
+   "unit": "$M",
+   "period": "2021",
+   "source_id": "s1",
+   "locator": "Bookings export, row 2021 (fictional)"
+  },
+  {
+   "id": "br2023",
+   "slide_id": "3",
+   "label": "Broker bookings",
+   "value": 66,
+   "unit": "$M",
+   "period": "2023",
+   "source_id": "s1",
+   "locator": "Bookings export, row 2023 (fictional)"
+  },
+  {
+   "id": "br2025",
+   "slide_id": "3",
+   "label": "Broker bookings",
+   "value": 62,
+   "unit": "$M",
+   "period": "2025",
+   "source_id": "s1",
+   "locator": "Bookings export, row 2025 (fictional)"
+  },
+  {
+   "id": "di2021",
+   "slide_id": "3",
+   "label": "Direct sales bookings",
+   "value": 66,
+   "unit": "$M",
+   "period": "2021",
+   "source_id": "s1",
+   "locator": "Bookings export, row 2021 (fictional)"
+  },
+  {
+   "id": "di2023",
+   "slide_id": "3",
+   "label": "Direct sales bookings",
+   "value": 61,
+   "unit": "$M",
+   "period": "2023",
+   "source_id": "s1",
+   "locator": "Bookings export, row 2023 (fictional)"
+  },
+  {
+   "id": "di2025",
+   "slide_id": "3",
+   "label": "Direct sales bookings",
+   "value": 52,
+   "unit": "$M",
+   "period": "2025",
+   "source_id": "s1",
+   "locator": "Bookings export, row 2025 (fictional)"
+  },
+  {
+   "id": "gbr",
+   "slide_id": "3",
+   "label": "Broker bookings, growth a year",
+   "value": -0.0299,
+   "unit": "%",
+   "period": "2021–25",
+   "source_id": "s4",
+   "derived_from": [
+    "br2021",
+    "br2025"
+   ],
+   "formula": "(last ÷ first) ^ (1 ÷ years) − 1",
+   "calc": "(br2025 / br2021) ^ (1 / 4) - 1"
+  },
+  {
+   "id": "gdi",
+   "slide_id": "3",
+   "label": "Direct sales bookings, growth a year",
+   "value": -0.0579,
+   "unit": "%",
+   "period": "2021–25",
+   "source_id": "s4",
+   "derived_from": [
+    "di2021",
+    "di2025"
+   ],
+   "formula": "(last ÷ first) ^ (1 ÷ years) − 1",
+   "calc": "(di2025 / di2021) ^ (1 / 4) - 1"
+  },
+  {
+   "id": "d2026",
+   "slide_id": "4",
+   "label": "Digital bookings",
+   "value": 89,
+   "unit": "$M",
+   "period": "2026",
+   "source_id": "s2",
+   "locator": "Demand model, base case tab (fictional)"
+  },
+  {
+   "id": "d2027",
+   "slide_id": "4",
+   "label": "Digital bookings",
+   "value": 101,
+   "unit": "$M",
+   "period": "2027",
+   "source_id": "s2",
+   "locator": "Demand model, base case tab (fictional)"
+  },
+  {
+   "id": "d2028",
+   "slide_id": "4",
+   "label": "Digital bookings",
+   "value": 114,
+   "unit": "$M",
+   "period": "2028",
+   "source_id": "s2",
+   "locator": "Demand model, base case tab (fictional)"
+  },
+  {
+   "id": "high2026",
+   "slide_id": "5",
+   "label": "Digital bookings, high case",
+   "value": 94,
+   "unit": "$M",
+   "period": "2026",
+   "source_id": "s2",
+   "locator": "Demand model, high case tab (fictional)"
+  },
+  {
+   "id": "high2027",
+   "slide_id": "5",
+   "label": "Digital bookings, high case",
+   "value": 111,
+   "unit": "$M",
+   "period": "2027",
+   "source_id": "s2",
+   "locator": "Demand model, high case tab (fictional)"
+  },
+  {
+   "id": "high2028",
+   "slide_id": "5",
+   "label": "Digital bookings, high case",
+   "value": 131,
+   "unit": "$M",
+   "period": "2028",
+   "source_id": "s2",
+   "locator": "Demand model, high case tab (fictional)"
+  },
+  {
+   "id": "low2026",
+   "slide_id": "5",
+   "label": "Digital bookings, low case",
+   "value": 82,
+   "unit": "$M",
+   "period": "2026",
+   "source_id": "s2",
+   "locator": "Demand model, low case tab (fictional)"
+  },
+  {
+   "id": "low2027",
+   "slide_id": "5",
+   "label": "Digital bookings, low case",
+   "value": 87,
+   "unit": "$M",
+   "period": "2027",
+   "source_id": "s2",
+   "locator": "Demand model, low case tab (fictional)"
+  },
+  {
+   "id": "low2028",
+   "slide_id": "5",
+   "label": "Digital bookings, low case",
+   "value": 92,
+   "unit": "$M",
+   "period": "2028",
+   "source_id": "s2",
+   "locator": "Demand model, low case tab (fictional)"
+  },
+  {
+   "id": "g2325",
+   "slide_id": "6",
+   "label": "Digital bookings, growth a year, actual",
+   "value": 0.2247,
+   "unit": "%",
+   "period": "2023–25",
+   "source_id": "s4",
+   "derived_from": [
+    "d2023",
+    "d2025"
+   ],
+   "formula": "(last ÷ first) ^ (1 ÷ years) − 1",
+   "calc": "(d2025 / d2023) ^ (1 / 2) - 1"
+  },
+  {
+   "id": "g2528",
+   "slide_id": "6",
+   "label": "Digital bookings, growth a year, base case",
+   "value": 0.1348,
+   "unit": "%",
+   "period": "2025–28",
+   "source_id": "s4",
+   "derived_from": [
+    "d2025",
+    "d2028"
+   ],
+   "formula": "(last ÷ first) ^ (1 ÷ years) − 1",
+   "calc": "(d2028 / d2025) ^ (1 / 3) - 1"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "user_provided",
+   "name": "Example Freight bookings export (fictional)"
+  },
+  {
+   "id": "s2",
+   "kind": "user_provided",
+   "name": "Example Freight demand model, 2026 (fictional)"
+  },
+  {
+   "id": "s4",
+   "kind": "derived",
+   "name": "Team analysis"
+  }
+ ],
+ "decision_audit": {
+  "constraints": [
+   {
+    "item": "Only Dallas is funded for 2027",
+    "reflected": true,
+    "effect": "the base case counts Dallas and leaves Atlanta to the high case",
+    "slide_ids": [
+     "5"
+    ]
+   }
+  ],
+  "alternatives": [
+   {
+    "option": "Plan on the high case",
+    "verdict": "rejected",
+    "why": "it needs Atlanta, which is not funded",
+    "triage": "body",
+    "slide_ids": [
+     "5"
+    ]
+   }
+  ],
+  "failure_threshold": {
+   "driver": "new lanes opened in 2027",
+   "threshold": "if no lane opens, bookings reach $92M, not $114M",
+   "range": "$92M low, $114M base, $131M high",
+   "triage": "body",
+   "slide_ids": [
+    "5"
+   ]
+  },
+  "consistency": {
+   "headline": "Example Freight should plan its network around digital bookings, which keep growing in every case",
+   "holds": true,
+   "fix": ""
+  },
+  "cases": {
+   "base": "$114M by 2028",
+   "stress": "$92M by 2028 with no new lanes; still above 2025, so the plan holds",
+   "holds_in_stress": true,
+   "slide_ids": [
+    "5"
+   ]
+  },
+  "gates": [
+   {
+    "metric": "digital bookings in 2026",
+    "threshold": "under $82M (the low case)",
+    "when": "January 2027",
+    "response": "plan 2027 capacity on the low case",
+    "slide_ids": [
+     "5"
+    ]
+   },
+   {
+    "metric": "Dallas opening",
+    "threshold": "not open by the end of 2027",
+    "when": "Q4 2027",
+    "response": "move to the low case",
+    "slide_ids": [
+     "5"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,4074 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/brianlee0113/hire-your-mck/docs/spec/storyline.schema.json",
+  "title": "Storyline spec",
+  "description": "Single source of truth between the conversation and the renderer. Every mode writes the same spec; modes differ only in how far slides progress (status). The renderer turns it into a PPTX, and the source workbook is generated from data_points + sources.",
+  "type": "object",
+  "required": [
+    "spec_version",
+    "mode",
+    "meta",
+    "storyline",
+    "slides"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "spec_version": {
+      "const": "0.1"
+    },
+    "mode": {
+      "enum": [
+        "deck_detailed",
+        "deck_flow",
+        "deck_deep",
+        "single_slide"
+      ],
+      "description": "deck_detailed: slides reach status filled. deck_flow: slides stop at ghost (data_requirements filled, no values). deck_deep: a 30–60 slide deck built with the seven-step process; slides reach filled, and the spec also carries problem and issue_tree, from which sections, lead slides and evidence codes are built. single_slide: exactly one content slide; storyline.exec_summary has one item."
+    },
+    "meta": {
+      "$ref": "#/$defs/meta"
+    },
+    "inputs": {
+      "type": "array",
+      "description": "What the user gave us. Used for provenance: sources of kind user_provided point here.",
+      "items": {
+        "$ref": "#/$defs/input"
+      }
+    },
+    "storyline": {
+      "$ref": "#/$defs/storyline"
+    },
+    "problem": {
+      "$ref": "#/$defs/problem"
+    },
+    "issue_tree": {
+      "type": "array",
+      "minItems": 3,
+      "description": "Steps 2–6 of the seven-step process (deck_deep). Level-1 nodes (no parent) become the sections; kept leaves become the lead slide's index and the evidence codes (T-01…T-04).",
+      "items": {
+        "$ref": "#/$defs/issue_node"
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/section"
+      }
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/slide"
+      }
+    },
+    "data_points": {
+      "type": "array",
+      "description": "Every number that appears on any slide. The source workbook has one sheet per slide built from these rows (rule A-07).",
+      "items": {
+        "$ref": "#/$defs/data_point"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "qa": {
+      "$ref": "#/$defs/qa"
+    },
+    "decision_audit": {
+      "$ref": "#/$defs/decision_audit"
+    },
+    "compile": {
+      "$ref": "#/$defs/compile"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,15}$"
+    },
+    "meta": {
+      "type": "object",
+      "required": [
+        "title",
+        "language"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "company_name": {
+          "type": "string",
+          "description": "Shown where the footer brand goes (D8). Never 'McKinsey'."
+        },
+        "audience": {
+          "type": "string"
+        },
+        "purpose": {
+          "type": "string",
+          "description": "The decision this deck supports."
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "language": {
+          "const": "en-US"
+        },
+        "confidentiality": {
+          "type": "string"
+        },
+        "theme": {
+          "enum": [
+            "navy",
+            "crimson",
+            "forest",
+            "mono",
+            "vivid",
+            "slate",
+            "terracotta"
+          ],
+          "default": "navy",
+          "description": "Color theme from templates/themes.json. Grammar is the same for every theme (D8)."
+        },
+        "font_pair": {
+          "enum": [
+            "georgia-arial",
+            "aptos-serif-aptos",
+            "arial",
+            "calibri",
+            "aptos"
+          ],
+          "description": "Overrides the theme's font pair. Omit to use the theme default (D10)."
+        },
+        "deck_type": {
+          "enum": [
+            "client_diagnostic",
+            "policy_analysis",
+            "research_report"
+          ],
+          "default": "client_diagnostic",
+          "description": "deck_deep preset chosen at checkpoint 1. client_diagnostic: summary + contents tracker, sizing, ends on how to make it happen, appendix 15–30%. policy_analysis: methodology and sensitivities up front, appendix up to 55%. research_report: key questions or a framework as the agenda, ends on key takeaways (L-03, L-04)."
+        }
+      }
+    },
+    "input": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "pasted_research",
+            "qa_answer",
+            "file",
+            "lead_message"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string",
+          "description": "Raw text, or a path for files."
+        }
+      }
+    },
+    "storyline": {
+      "type": "object",
+      "required": [
+        "governing_thought",
+        "exec_summary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "governing_thought": {
+          "type": "string",
+          "description": "The one-sentence answer the whole deck proves (G-04)."
+        },
+        "exec_summary": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 7,
+          "description": "Each item is a lead message. Item ids become section ids and title prefixes (A-08). Reading only these must tell the whole story (B-04).",
+          "items": {
+            "$ref": "#/$defs/exec_item"
+          }
+        },
+        "next_steps": {
+          "type": "array",
+          "maxItems": 6,
+          "description": "Shown on the end page.",
+          "items": {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "type": "string"
+              },
+              "owner": {
+                "type": "string"
+              },
+              "timing": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "key_takeaways": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "string"
+          },
+          "description": "Optional. Only when they say something the exec summary does not (B-05). Without them the end page shows next steps only."
+        }
+      }
+    },
+    "exec_item": {
+      "type": "object",
+      "required": [
+        "id",
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "type": "string"
+        },
+        "supports": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "Content slide ids whose lead messages prove this bullet. QA: every exec item has ≥1, and every non-backup content slide is listed under exactly one item (B-04)."
+        },
+        "sub_points": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "slide_id": {
+                "$ref": "#/$defs/id"
+              }
+            }
+          }
+        }
+      }
+    },
+    "section": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "exec_item_id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string"
+        },
+        "exec_item_id": {
+          "$ref": "#/$defs/id"
+        },
+        "tracker_label": {
+          "type": "string",
+          "description": "Short label for the auto-generated tracker (S3)."
+        },
+        "tree_node": {
+          "$ref": "#/$defs/id",
+          "description": "deck_deep: the level-1 issue_tree node this section answers (T-01)."
+        },
+        "lead_slide": {
+          "$ref": "#/$defs/id",
+          "description": "deck_deep: the content slide right after the divider that states the section's answer and indexes its leaves (numbered-levers, framework or table; L-01)."
+        },
+        "parent_id": {
+          "$ref": "#/$defs/id",
+          "description": "Sub-section of this section (sections over ~20 pages, L-02). Shares its parent's exec_item_id."
+        },
+        "question": {
+          "type": "string",
+          "description": "deck_deep: the question this section answers, listed on the Key questions page (china27 form)."
+        }
+      }
+    },
+    "slide": {
+      "type": "object",
+      "required": [
+        "id",
+        "role",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "role": {
+          "enum": [
+            "cover",
+            "exec_summary",
+            "problem_statement",
+            "agenda_tracker",
+            "section_divider",
+            "content",
+            "appendix_divider",
+            "backup",
+            "end_page"
+          ],
+          "description": "agenda_tracker: contents page; with section_id it is repeated before that section with the section emphasised. section_divider: section opener (needs section_id); lead_message.text overrides the section's exec summary claim. problem_statement (deck_deep): 'Key questions', drawn from spec.problem and each section's question; not a content slide, so it needs no exec item. appendix_divider: opens the appendix and lists every backup page (R9); the agenda then ends with an Appendix row."
+        },
+        "section_id": {
+          "$ref": "#/$defs/id"
+        },
+        "parent_id": {
+          "$ref": "#/$defs/id",
+          "description": "Overview slide that assigned this slide's id (S2)."
+        },
+        "backup_of": {
+          "$ref": "#/$defs/id",
+          "description": "For role backup: the content slide this supports. Title gets the 'BACKUP:' prefix (S4). deck_deep: the 'what we did not pursue' slide sets tree_node (the pruned nodes) instead."
+        },
+        "tree_node": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              },
+              "minItems": 1
+            }
+          ],
+          "description": "deck_deep: the issue_tree leaf this evidence slide proves (its code is the title prefix, T-02). On the appendix 'what we did not pursue' slide: the pruned node(s) it lists."
+        },
+        "status": {
+          "enum": [
+            "ghost",
+            "drafted",
+            "filled",
+            "qa_passed"
+          ],
+          "description": "ghost = lead message + archetype + data_requirements, no values (flow mode end state). drafted = body written, some placeholders. filled = every number has a data_ref with a source. qa_passed = all QA rules pass."
+        },
+        "lead_message": {
+          "$ref": "#/$defs/lead_message"
+        },
+        "message_type": {
+          "enum": [
+            "item",
+            "component",
+            "time-series",
+            "frequency",
+            "correlation",
+            "structure",
+            "argument",
+            "navigation"
+          ]
+        },
+        "archetype": {
+          "$ref": "#/$defs/archetype"
+        },
+        "layout": {
+          "$ref": "#/$defs/layout"
+        },
+        "unit_line": {
+          "type": "string",
+          "description": "'**Metric**, unit, period' under the title. Required on chart slides (A-06)."
+        },
+        "sticker": {
+          "enum": [
+            "PRELIMINARY",
+            "NOT EXHAUSTIVE",
+            "ILLUSTRATIVE",
+            "ESTIMATE",
+            "ILLUSTRATIVE — DATA NEEDED"
+          ],
+          "description": "Set to 'ILLUSTRATIVE — DATA NEEDED' automatically when any point on the slide is a placeholder (L3)."
+        },
+        "body": {
+          "$ref": "#/$defs/body"
+        },
+        "data_requirements": {
+          "type": "array",
+          "description": "What data would prove the lead message. Written in every mode; it is the only body content in flow mode.",
+          "items": {
+            "$ref": "#/$defs/data_requirement"
+          }
+        },
+        "footnotes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "speaker_notes": {
+          "type": "string"
+        },
+        "rationale": {
+          "type": "string",
+          "description": "Why this archetype was chosen (routing table row). Shown to the user, not rendered."
+        },
+        "so_what": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Optional one-sentence conclusion shown at the bottom of the body (A-12). The action title stays the main conclusion (B-01); use this on some slides, not all."
+        },
+        "so_what_style": {
+          "enum": [
+            "bar",
+            "line"
+          ],
+          "default": "bar",
+          "description": "bar = dark full-width bar; line = thin rule + accent bar + bold sentence (lighter). No label: public decks never print 'So what'."
+        },
+        "callout": {
+          "type": "object",
+          "required": [
+            "target",
+            "header"
+          ],
+          "additionalProperties": false,
+          "description": "Small highlighted box attached to the one element the title points at (A-02). target = the element's header, label or id (column, table row, process step, framework item, lever code).",
+          "properties": {
+            "target": {
+              "type": "string"
+            },
+            "header": {
+              "type": "string"
+            },
+            "detail": {
+              "type": "string"
+            }
+          }
+        },
+        "basis_line": {
+          "type": "string",
+          "maxLength": 190,
+          "description": "How the estimates on this slide were built (B-08), as one small line under the exhibit: '(3.1% in the thinnest-staffed stores − 2.6% average) × $1,503M sales = $7.5M'. The default on a chart slide; use the basis strip only where the title's number is built on the slide."
+        },
+        "basis": {
+          "type": "object",
+          "required": [
+            "terms"
+          ],
+          "additionalProperties": false,
+          "description": "How an estimate on this slide was built (B-08), drawn as a strip of number cards under the exhibit.",
+          "properties": {
+            "header": {
+              "type": "string"
+            },
+            "terms": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 6,
+              "items": {
+                "$ref": "#/$defs/equation_term"
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "enum": [
+                  "content",
+                  "backup"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "lead_message",
+              "message_type",
+              "archetype",
+              "section_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "backup"
+              }
+            }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": [
+                  "backup_of"
+                ]
+              },
+              {
+                "required": [
+                  "tree_node"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "drafted",
+                  "filled",
+                  "qa_passed"
+                ]
+              },
+              "role": {
+                "enum": [
+                  "content",
+                  "backup"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "body"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "ghost"
+              },
+              "role": {
+                "enum": [
+                  "content",
+                  "backup"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "data_requirements"
+            ]
+          }
+        }
+      ]
+    },
+    "lead_message": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxLength": 180,
+          "description": "So-what sentence, ≤2 rendered lines, ~10–20 words, no trailing period (B-01, A-03, D8)."
+        },
+        "prefix": {
+          "type": "string",
+          "description": "Tracker code like '2a:' or 'Example:' or 'BACKUP:'. Rendered before text; generated from ids when omitted."
+        },
+        "numbers": {
+          "type": "array",
+          "description": "Numbers that appear in the title, each tied to the data point that shows it on the slide (A-01).",
+          "items": {
+            "type": "object",
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "type": "string",
+                "description": "As written in the title, e.g. '2x', '$120M', '~40%'."
+              },
+              "data_ref": {
+                "$ref": "#/$defs/id"
+              }
+            }
+          }
+        },
+        "highlights": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Items the title concludes about; only these get the accent color, in panels too (A-02)."
+        },
+        "count_word": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "'Three drivers' → 3; must equal the number of body elements (A-04)."
+        },
+        "clauses": {
+          "enum": [
+            1,
+            2
+          ],
+          "description": "2 → split_2 layout or 2 panels (A-05)."
+        },
+        "is_question": {
+          "type": "boolean",
+          "description": "If true, the answer must sit in a callout or sidebar (routing rule R3)."
+        }
+      }
+    },
+    "archetype": {
+      "enum": [
+        "bar-ranking",
+        "column-time-series",
+        "line-trend",
+        "stacked-column",
+        "stacked-100",
+        "waterfall-bridge",
+        "kpi-big-numbers",
+        "multi-chart-panel",
+        "comparison-table",
+        "harvey-ball-table",
+        "framework-pillars",
+        "process-flow",
+        "timeline-roadmap",
+        "matrix-2x2",
+        "issue-tree",
+        "exec-summary",
+        "bullet-argument",
+        "text-columns",
+        "numbered-levers",
+        "case-example",
+        "scatter-bubble",
+        "heatmap",
+        "survey-bars",
+        "cost-curve",
+        "data-table",
+        "bar-table",
+        "dumbbell",
+        "map",
+        "org-chart",
+        "initiative-one-pager",
+        "definition-table",
+        "quote-interview",
+        "statement",
+        "calculation-bridge",
+        "estimate-model",
+        "cover",
+        "agenda-tracker",
+        "section-divider",
+        "end-page",
+        "marimekko",
+        "donut",
+        "landscape",
+        "from-to",
+        "venn"
+      ],
+      "description": "Tier 1 (20) first, then Tier 2, then navigation. See docs/archetypes/README.md."
+    },
+    "layout": {
+      "type": "object",
+      "required": [
+        "variant"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "variant": {
+          "enum": [
+            "full",
+            "takeaway_sidebar",
+            "split_2"
+          ]
+        },
+        "sidebar": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Right third, joined to the body by a chevron (L4, B-02: evidence left, conclusion right).",
+          "properties": {
+            "header": {
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "bullets",
+                "big_number",
+                "reasons"
+              ]
+            },
+            "bullets": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "string"
+              }
+            },
+            "big_number": {
+              "$ref": "#/$defs/point"
+            },
+            "caption": {
+              "type": "string"
+            },
+            "reasons": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 4,
+              "description": "Numbered reasons (e.g. why the focus quadrant wins). Each has a takeaway header and a one-line detail.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "header",
+                  "detail"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "header": {
+                    "type": "string"
+                  },
+                  "detail": {
+                    "type": "string"
+                  },
+                  "point": {
+                    "$ref": "#/$defs/point"
+                  }
+                }
+              }
+            },
+            "note": {
+              "type": "string",
+              "description": "Short line at the bottom of the sidebar, e.g. the next step."
+            },
+            "rows": {
+              "type": "array",
+              "maxItems": 5,
+              "description": "Label + value rows with a small bar, under the big number or bullets. Fills the sidebar with sourced numbers (A-12).",
+              "items": {
+                "type": "object",
+                "required": [
+                  "label",
+                  "point"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "point": {
+                    "$ref": "#/$defs/point"
+                  },
+                  "highlight": {
+                    "type": "boolean"
+                  },
+                  "basis": {
+                    "type": "string",
+                    "description": "How the row's estimate was calculated, e.g. '16% of sales × 26% share' (B-08). Shown under the label."
+                  }
+                }
+              }
+            },
+            "implication": {
+              "type": "string",
+              "maxLength": 160,
+              "description": "What the exhibit means for us, in its own box at the foot of the sidebar. Use it instead of a 'For us:' bullet."
+            },
+            "implication_style": {
+              "enum": [
+                "bar",
+                "alert",
+                "dark",
+                "rule"
+              ],
+              "description": "Leave it out: the renderer rotates dark box, rule, accent bar and circled '!' in deck order, so neighbouring slides differ. Set it only to force one look on a slide. A sidebar linked to highlighted bars always gets the rule."
+            },
+            "style": {
+              "enum": [
+                "box",
+                "open"
+              ],
+              "description": "box: tinted panel (the default look). open: no panel, a heavy rule on top and white space, so the slide does not read as one more grey box (holdout review: formats look monotonous). Omit to alternate box and open in deck order."
+            },
+            "markers": {
+              "type": "boolean",
+              "description": "Number the sidebar bullets 1, 2, 3 with the same dots as the exhibit's marks and outline, so each bullet points at the part it explains."
+            }
+          }
+        }
+      }
+    },
+    "point": {
+      "type": "object",
+      "description": "A value shown on a slide. Either it references a data point (filled), or it is a placeholder (ghost or drafted). A literal value without data_ref is invalid (D5).",
+      "additionalProperties": false,
+      "properties": {
+        "data_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "placeholder": {
+          "type": "boolean",
+          "description": "Rendered as a dashed '?' mark plus the sticker."
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "data_ref"
+          ],
+          "properties": {
+            "placeholder": {
+              "const": false
+            }
+          }
+        },
+        {
+          "required": [
+            "placeholder"
+          ],
+          "properties": {
+            "placeholder": {
+              "const": true
+            }
+          },
+          "not": {
+            "required": [
+              "data_ref"
+            ]
+          }
+        }
+      ]
+    },
+    "body": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "description": "Archetype-specific content, discriminated by kind.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/body_chart"
+        },
+        {
+          "$ref": "#/$defs/body_kpi"
+        },
+        {
+          "$ref": "#/$defs/body_panels"
+        },
+        {
+          "$ref": "#/$defs/body_table"
+        },
+        {
+          "$ref": "#/$defs/body_framework"
+        },
+        {
+          "$ref": "#/$defs/body_process"
+        },
+        {
+          "$ref": "#/$defs/body_timeline"
+        },
+        {
+          "$ref": "#/$defs/body_matrix"
+        },
+        {
+          "$ref": "#/$defs/body_tree"
+        },
+        {
+          "$ref": "#/$defs/body_text"
+        },
+        {
+          "$ref": "#/$defs/body_levers"
+        },
+        {
+          "$ref": "#/$defs/body_case"
+        },
+        {
+          "$ref": "#/$defs/body_equation"
+        },
+        {
+          "$ref": "#/$defs/body_model"
+        },
+        {
+          "$ref": "#/$defs/body_cost_curve"
+        },
+        {
+          "$ref": "#/$defs/body_org"
+        },
+        {
+          "$ref": "#/$defs/body_initiative"
+        },
+        {
+          "$ref": "#/$defs/body_map"
+        },
+        {
+          "$ref": "#/$defs/body_marimekko"
+        },
+        {
+          "$ref": "#/$defs/body_donut"
+        },
+        {
+          "$ref": "#/$defs/body_landscape"
+        },
+        {
+          "$ref": "#/$defs/body_from_to"
+        },
+        {
+          "$ref": "#/$defs/body_venn"
+        },
+        {
+          "$ref": "#/$defs/body_bartable"
+        },
+        {
+          "$ref": "#/$defs/body_dumbbell"
+        }
+      ]
+    },
+    "body_chart": {
+      "type": "object",
+      "required": [
+        "kind",
+        "chart_type",
+        "categories",
+        "series"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "chart"
+        },
+        "chart_type": {
+          "enum": [
+            "bar",
+            "column",
+            "stacked_column",
+            "stacked_100",
+            "line",
+            "waterfall",
+            "scatter",
+            "survey_bar",
+            "stacked_area"
+          ]
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "series": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "points"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/point"
+                },
+                "description": "Same length and order as categories."
+              },
+              "role": {
+                "enum": [
+                  "primary",
+                  "comparator",
+                  "forecast"
+                ],
+                "description": "Not drawn. Use compare for the comparator and forecast_from for forecasts."
+              }
+            }
+          },
+          "description": "Category charts: one series per legend entry. scatter: series[0] = x values, series[1] = y values, optional series[2] = bubble sizes; categories name the points."
+        },
+        "sort": {
+          "enum": [
+            "desc",
+            "asc",
+            "none"
+          ],
+          "default": "desc",
+          "description": "C1: desc unless order carries meaning (time, geography)."
+        },
+        "highlight": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Categories to accent; must match lead_message.highlights (A-02)."
+        },
+        "compare": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 2,
+          "description": "Second level of emphasis (gray < primary < accent): the category or series the title holds the highlight against, e.g. 'national brands'. Drawn in the primary colour. Leave it out when the title compares with nothing on the chart."
+        },
+        "focus": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "maxProperties": 1,
+          "properties": {
+            "link": {
+              "const": "sidebar"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "description": "column and waterfall. note = a few words on the chart about the highlighted bars (**bold** takes the accent), when the sidebar does not take them up by name. When it does, a line to the sidebar is drawn by itself; link forces that line."
+        },
+        "gap": {
+          "$ref": "#/$defs/point",
+          "description": "column with two categories: the difference or ratio between them is the title's conclusion. Drawn between the bars in the accent; leave highlight out."
+        },
+        "growth": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "required": [
+              "from",
+              "to",
+              "point"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "point": {
+                "$ref": "#/$defs/point",
+                "description": "The rate, unit %, with calc: '(b25 / b21) ^ (1 / 4) - 1'."
+              },
+              "series": {
+                "type": "string",
+                "description": "stacked_column and line: the layer or line the rate belongs to."
+              },
+              "basis": {
+                "enum": [
+                  "annual",
+                  "total"
+                ],
+                "default": "annual"
+              },
+              "highlight": {
+                "type": "boolean",
+                "description": "Arrow in the accent: the title's conclusion is this rate."
+              }
+            }
+          },
+          "description": "Growth between two categories. Without series: an arrow over the columns (one, or two in a row). With series: a pill under the layer or line name."
+        },
+        "forecast_from": {
+          "type": "string",
+          "description": "column, stacked and line: the first forecast category. A dashed line parts Actual from Forecast; forecast bars are light with a dashed edge, forecast lines dashed. Lines whose actual points are the same data points fan out as scenarios."
+        },
+        "total": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "point": {
+              "$ref": "#/$defs/point"
+            }
+          },
+          "description": "Placed last, styled differently (C3)."
+        },
+        "benchmark": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "point": {
+              "$ref": "#/$defs/point"
+            }
+          }
+        },
+        "waterfall_steps": {
+          "type": "array",
+          "description": "For chart_type waterfall: which categories are start/end totals vs. steps.",
+          "items": {
+            "enum": [
+              "total",
+              "step"
+            ]
+          }
+        },
+        "value_format": {
+          "type": "string",
+          "description": "e.g. '0%', '$0.0B', '0.0x'."
+        },
+        "x_label": {
+          "type": "string",
+          "description": "scatter: x-axis title, '**Metric**, unit' (default: series[0].name)."
+        },
+        "y_label": {
+          "type": "string",
+          "description": "scatter: y-axis title (default: series[1].name)."
+        },
+        "x_format": {
+          "type": "string",
+          "description": "scatter: number format of the x axis (value_format is the y axis)."
+        },
+        "reference_lines": {
+          "enum": [
+            "mean",
+            "none"
+          ],
+          "default": "mean",
+          "description": "scatter: dashed average lines that split the plot into four areas."
+        },
+        "quadrant_labels": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "string"
+          },
+          "description": "scatter: names of the four areas made by the average lines, in order top-left, top-right, bottom-left, bottom-right (empty string = no name)."
+        },
+        "focus_quadrant": {
+          "enum": [
+            "top-left",
+            "top-right",
+            "bottom-left",
+            "bottom-right"
+          ]
+        },
+        "trendline": {
+          "type": "boolean",
+          "default": false,
+          "description": "scatter: dashed linear trendline (native, editable)."
+        },
+        "label_points": {
+          "enum": [
+            "all",
+            "highlight"
+          ],
+          "description": "scatter: which points carry their name. Default all up to 14 points, else highlighted only."
+        },
+        "marks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "category",
+              "n"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "category": {
+                "type": "string"
+              },
+              "n": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "note": {
+                "type": "string",
+                "description": "Short explanation drawn on the chart beside the dot (a few words): the chart explains itself without a sidebar."
+              }
+            }
+          },
+          "description": "Numbered dots on specific bars (single-series bar or column). Number n matches sidebar bullet n when sidebar.markers is true."
+        },
+        "outline": {
+          "type": "object",
+          "required": [
+            "categories"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "categories": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "n": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "label": {
+              "type": "string"
+            }
+          },
+          "description": "A dashed outline around adjacent bars the title or a sidebar bullet is about, with an optional numbered dot and a short label."
+        }
+      }
+    },
+    "body_kpi": {
+      "type": "object",
+      "required": [
+        "kind",
+        "items"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "kpi"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": [
+              "point",
+              "caption"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "point": {
+                "$ref": "#/$defs/point"
+              },
+              "caption": {
+                "type": "string"
+              },
+              "relation": {
+                "type": "string",
+                "description": "One line comparing the number to a benchmark, e.g. '2.4x the market average of 5.5%'. Numbers here need their own data_ref in the slide."
+              },
+              "drivers": {
+                "type": "array",
+                "maxItems": 4,
+                "items": {
+                  "type": "string"
+                },
+                "description": "What drives the number (filled) or what is missing (placeholder). 2–4 lines."
+              },
+              "drivers_header": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "drivers_header": {
+          "type": "string",
+          "description": "Optional label over the driver lines ('Why it matters', 'Behind the number'). Without it a thin rule separates them; avoid the same label on every KPI slide."
+        }
+      }
+    },
+    "body_panels": {
+      "type": "object",
+      "required": [
+        "kind",
+        "panels"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "panels"
+        },
+        "panels": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "description": "All panels prove the same lead message (B-03). Each header is a takeaway sentence (B-02).",
+          "items": {
+            "type": "object",
+            "required": [
+              "header",
+              "body"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "header": {
+                "type": "string"
+              },
+              "unit_line": {
+                "type": "string"
+              },
+              "body": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/body_chart"
+                  },
+                  {
+                    "$ref": "#/$defs/body_kpi"
+                  },
+                  {
+                    "$ref": "#/$defs/body_table"
+                  },
+                  {
+                    "$ref": "#/$defs/body_text"
+                  }
+                ]
+              },
+              "delta": {
+                "$ref": "#/$defs/point"
+              }
+            }
+          }
+        },
+        "widths": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "minItems": 2,
+          "maxItems": 4,
+          "description": "Relative panel widths, one per panel, e.g. [2, 1] for a main exhibit beside a smaller one. Omit for equal widths."
+        },
+        "connector": {
+          "enum": [
+            "none",
+            "arrow"
+          ],
+          "default": "none",
+          "description": "Arrow between panels only when the left panel causes or leads to the right one (B-09). Parallel evidence: none."
+        }
+      }
+    },
+    "body_table": {
+      "type": "object",
+      "required": [
+        "kind",
+        "table_type",
+        "columns",
+        "rows"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "table"
+        },
+        "table_type": {
+          "enum": [
+            "comparison",
+            "harvey",
+            "data",
+            "heatmap",
+            "definition"
+          ]
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "cells"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "badge": {
+                "type": "string",
+                "description": "Row id; becomes a tracker prefix on later slides (S2)."
+              },
+              "label": {
+                "type": "string"
+              },
+              "highlight": {
+                "type": "boolean"
+              },
+              "cells": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "text": {
+                      "type": "string"
+                    },
+                    "rating": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 4,
+                      "description": "Harvey ball quarters."
+                    },
+                    "point": {
+                      "$ref": "#/$defs/point"
+                    },
+                    "status": {
+                      "enum": [
+                        "pass",
+                        "watch",
+                        "fail"
+                      ],
+                      "description": "A verdict drawn as a coloured chip before the cell text (green pass, amber watch, red fail), so the pattern reads before the words. Keep the cell text to a short reason."
+                    },
+                    "status_label": {
+                      "type": "string",
+                      "description": "Chip word, 1–2 words; defaults to Pass / Watch / Fail. Use the deck's own verdict words (Holds, Partly, Fails)."
+                    }
+                  }
+                }
+              },
+              "note": {
+                "type": "string",
+                "description": "Short verdict for the row. With a slide callout, every row's note is shown in a right-hand column; the callout target row is highlighted."
+              },
+              "benchmark": {
+                "type": "boolean",
+                "description": "heatmap: a reference row (e.g. peer median), shown plain and left out of the shading. Put it first."
+              },
+              "basis": {
+                "type": "string",
+                "description": "How the row's estimate is built, one short line under the row label (B-08): '1,400 = $70K bike cost ÷ $50 margin'. Covers the estimates in that row."
+              }
+            }
+          }
+        },
+        "legend": {
+          "type": "string"
+        },
+        "verdict_header": {
+          "type": "string",
+          "description": "Header of the verdict column, which holds row notes and the callout (default 'Verdict')."
+        },
+        "low_is_better": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "heatmap: columns where a lower value is better; their shading is inverted so darker always means better."
+        }
+      }
+    },
+    "titled_item": {
+      "type": "object",
+      "required": [
+        "header"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "header": {
+          "type": "string",
+          "description": "Leads with the takeaway of this box (B-02)."
+        },
+        "detail": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5
+        },
+        "point": {
+          "$ref": "#/$defs/point"
+        },
+        "emphasis": {
+          "type": "boolean"
+        },
+        "point_caption": {
+          "type": "string",
+          "description": "Label for the item's number, e.g. 'Margin impact by 2027'."
+        },
+        "footer": {
+          "type": "string",
+          "description": "One bold line at the bottom of the box, e.g. owner and start date, or the exit gate of a step."
+        }
+      }
+    },
+    "body_framework": {
+      "type": "object",
+      "required": [
+        "kind",
+        "items"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "framework"
+        },
+        "shape": {
+          "enum": [
+            "pillars",
+            "house",
+            "tiles",
+            "wheel"
+          ]
+        },
+        "roof": {
+          "type": "string"
+        },
+        "foundation": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/titled_item"
+          }
+        }
+      }
+    },
+    "body_process": {
+      "type": "object",
+      "required": [
+        "kind",
+        "steps"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "process"
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 7,
+          "items": {
+            "$ref": "#/$defs/titled_item"
+          }
+        },
+        "from_to": {
+          "type": "boolean",
+          "description": "Render as From → To columns instead of chevrons."
+        }
+      }
+    },
+    "body_timeline": {
+      "type": "object",
+      "required": [
+        "kind",
+        "periods",
+        "rows"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "timeline"
+        },
+        "periods": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "bars"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "bars": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "start",
+                    "end"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "start": {
+                      "type": "string"
+                    },
+                    "end": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "emphasis": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "milestones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "at",
+              "label"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "at": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "body_matrix": {
+      "type": "object",
+      "required": [
+        "kind",
+        "x_axis",
+        "y_axis",
+        "items"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "matrix"
+        },
+        "x_axis": {
+          "$ref": "#/$defs/axis"
+        },
+        "y_axis": {
+          "$ref": "#/$defs/axis"
+        },
+        "quadrant_labels": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "string"
+          },
+          "description": "Order: top-left, top-right, bottom-left, bottom-right."
+        },
+        "focus_quadrant": {
+          "enum": [
+            "top-left",
+            "top-right",
+            "bottom-left",
+            "bottom-right"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "x",
+              "y"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "size": {
+                "type": "number"
+              },
+              "data_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/id"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "axis": {
+      "type": "object",
+      "required": [
+        "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "low": {
+          "type": "string",
+          "default": "Low"
+        },
+        "high": {
+          "type": "string",
+          "default": "High"
+        }
+      }
+    },
+    "body_tree": {
+      "type": "object",
+      "required": [
+        "kind",
+        "root"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "tree"
+        },
+        "root": {
+          "$ref": "#/$defs/tree_node"
+        },
+        "mece_note": {
+          "type": "string",
+          "description": "How the branches are mutually exclusive and collectively exhaustive (G-03)."
+        }
+      }
+    },
+    "tree_node": {
+      "type": "object",
+      "required": [
+        "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "operator": {
+          "enum": [
+            "+",
+            "×",
+            "÷",
+            "−",
+            "or"
+          ],
+          "description": "How the children combine into this node."
+        },
+        "point": {
+          "$ref": "#/$defs/point"
+        },
+        "emphasis": {
+          "type": "boolean"
+        },
+        "children": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "$ref": "#/$defs/tree_node"
+          }
+        }
+      }
+    },
+    "body_text": {
+      "type": "object",
+      "required": [
+        "kind",
+        "style"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "text"
+        },
+        "style": {
+          "enum": [
+            "bullets",
+            "columns",
+            "statement",
+            "quotes"
+          ]
+        },
+        "bullets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "sub": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "columns": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/titled_item"
+          }
+        },
+        "statement": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "archetype 'statement': the lead message itself is set large in the middle of the slide. No chart, no bullets.",
+          "properties": {
+            "support": {
+              "type": "string",
+              "description": "Optional one-line support under the statement (B-02: point first, then detail)."
+            },
+            "emphasis": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Phrases of the statement shown in the accent color. Must appear in lead_message.text (A-02)."
+            },
+            "split": {
+              "type": "boolean",
+              "default": false,
+              "description": "Split variant: statement on a solid accent panel on the left, support on the right."
+            }
+          }
+        },
+        "quotes": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 6,
+          "description": "archetype 'quote-interview': quote cards. Quotes are verbatim; **phrase** marks the words the title rests on.",
+          "items": {
+            "type": "object",
+            "required": [
+              "text",
+              "speaker"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "type": "string",
+                "description": "Verbatim quote, no quotation marks. With placeholder: true, what the quote needs to show."
+              },
+              "speaker": {
+                "type": "string",
+                "description": "Role and organization type, never a private person's name (e.g. 'Head of procurement, regional grocer')."
+              },
+              "header": {
+                "type": "string",
+                "description": "Optional takeaway the quote proves (B-02)."
+              },
+              "emphasis": {
+                "type": "boolean",
+                "description": "The card the title points at."
+              },
+              "source_id": {
+                "$ref": "#/$defs/id",
+                "description": "Interview notes or survey the quote comes from (A-07)."
+              },
+              "placeholder": {
+                "type": "boolean",
+                "description": "Not a quote yet (ghost or drafted): text says what quote is needed, speaker says from whom. Drawn as a dashed 'Quote needed' card, never as a quote."
+              }
+            }
+          }
+        }
+      }
+    },
+    "body_levers": {
+      "type": "object",
+      "required": [
+        "kind",
+        "items"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "levers"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "point": {
+                "$ref": "#/$defs/point"
+              },
+              "metric": {
+                "type": "string",
+                "description": "What the number measures, shown under it, e.g. 'of shoppers say it is hard to find' (B-10)."
+              }
+            }
+          }
+        },
+        "total": {
+          "$ref": "#/$defs/point",
+          "description": "Title number must equal this (A-01)."
+        },
+        "headers": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "string"
+          },
+          "description": "Column headers: [moves column, numbers column], e.g. ['Move', 'Evidence']. Required when items carry numbers (B-10)."
+        }
+      }
+    },
+    "body_case": {
+      "type": "object",
+      "required": [
+        "kind",
+        "situation",
+        "approach",
+        "impact"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "case"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "situation": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "approach": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "impact": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "point",
+              "caption"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "point": {
+                "$ref": "#/$defs/point"
+              },
+              "caption": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "situation_header": {
+          "type": "string",
+          "description": "Takeaway header for the situation column (B-02). Default 'Situation'."
+        },
+        "approach_header": {
+          "type": "string",
+          "description": "Takeaway header for the approach column (B-02). Default 'Approach'."
+        },
+        "connector": {
+          "enum": [
+            "impact_only",
+            "all"
+          ],
+          "default": "impact_only",
+          "description": "Arrows between columns (B-09). Default: only before Impact, since situation and approach are not cause and effect."
+        }
+      }
+    },
+    "data_requirement": {
+      "type": "object",
+      "required": [
+        "id",
+        "description",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "description": {
+          "type": "string",
+          "description": "e.g. 'Share of firms using gen AI in production, by sector, US, 2025'."
+        },
+        "recommended_exhibit": {
+          "type": "string",
+          "description": "e.g. 'Sorted horizontal bar, software highlighted, average row last'."
+        },
+        "metric": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "period": {
+          "type": "string"
+        },
+        "candidate_sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Where to look: user files first (D2), then named public sources."
+        },
+        "status": {
+          "enum": [
+            "needed",
+            "found_user",
+            "found_web",
+            "not_found"
+          ]
+        },
+        "data_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      }
+    },
+    "data_point": {
+      "type": "object",
+      "required": [
+        "id",
+        "slide_id",
+        "label",
+        "value",
+        "unit",
+        "source_id"
+      ],
+      "additionalProperties": false,
+      "description": "One row in the source workbook: Data point | Value | Source | URL | Excerpt | Accessed | Used in.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "slide_id": {
+          "$ref": "#/$defs/id",
+          "description": "First slide that shows this number. Reuse the same data point on later slides instead of copying it."
+        },
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "period": {
+          "type": "string"
+        },
+        "source_id": {
+          "$ref": "#/$defs/id"
+        },
+        "excerpt": {
+          "type": "string",
+          "description": "Verbatim text or table cell the value was taken from."
+        },
+        "locator": {
+          "type": "string",
+          "description": "Page, table or cell in the source."
+        },
+        "derived_from": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "For source kind derived: inputs to the calculation."
+        },
+        "formula": {
+          "type": "string"
+        },
+        "used_in": {
+          "type": "string",
+          "description": "Which slide element shows it, e.g. 'bar: Software', 'title', 'sidebar'."
+        },
+        "value_high": {
+          "type": "number",
+          "description": "Upper end of a range (value = lower end). Shown as e.g. '4–5 years'."
+        },
+        "calc": {
+          "type": "string",
+          "description": "Machine-readable formula over data point ids, e.g. '(us1 - pl1) * 100'. Becomes a live Excel formula; check.py recomputes it (B-08)."
+        },
+        "estimate": {
+          "type": "boolean",
+          "description": "true for projections, sizings and uplifts: our own estimate, not a fact. Needs calc, assumptions and a visible basis on the slide (B-08)."
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Every assumption behind an estimate, one per line. Listed in the Calculations sheet."
+        },
+        "geography": {
+          "type": "string",
+          "description": "Where the number applies (country, state, market), when the source covers more than one (V-02)."
+        },
+        "definition": {
+          "type": "string",
+          "description": "What exactly is counted when the label could mean more than one thing, e.g. 'nominal USD, calendar year, employer firms only' (V-02)."
+        },
+        "verified": {
+          "type": "object",
+          "required": [
+            "result"
+          ],
+          "additionalProperties": false,
+          "description": "Second-pass re-check (V-05): the page was opened again before rendering and the excerpt looked for. verify.py writes it; a verifier or the user may override it after reading the page.",
+          "properties": {
+            "result": {
+              "enum": [
+                "match",
+                "not_found",
+                "unreachable"
+              ]
+            },
+            "at": {
+              "type": "string",
+              "description": "Date of the re-check, YYYY-MM-DD."
+            },
+            "by": {
+              "enum": [
+                "verify.py",
+                "verifier",
+                "user"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "corroboration": {
+          "type": "array",
+          "description": "Second independent sources for the same number (V-06): required for title and exec summary numbers in deck_deep. A value that differs needs a note saying which one is used and why.",
+          "items": {
+            "type": "object",
+            "required": [
+              "source_id",
+              "value",
+              "excerpt"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "source_id": {
+                "$ref": "#/$defs/id"
+              },
+              "value": {
+                "type": "number"
+              },
+              "excerpt": {
+                "type": "string"
+              },
+              "locator": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "range": {
+          "type": "object",
+          "required": [
+            "low",
+            "high"
+          ],
+          "additionalProperties": false,
+          "description": "Plausible low and high values of an input, for the sensitivity on an estimate-model slide (B-13). In the data point's unit and scale. Leave it out when the sources give no range and none is needed: the slide shows a dash.",
+          "properties": {
+            "kind": {
+              "enum": [
+                "evidence",
+                "assumption"
+              ],
+              "description": "evidence: both ends come from the sources or other sourced data points. assumption: at least one end is ours; the slide marks it and prints the basis."
+            },
+            "low": {
+              "type": "number"
+            },
+            "high": {
+              "type": "number"
+            },
+            "basis": {
+              "type": "string",
+              "description": "Why this range, in a few words: 'peer range, 2024 survey', '±10%, wage spread across states'."
+            }
+          }
+        },
+        "decimals": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3,
+          "description": "Decimals to show wherever this number appears (1.92 stays 1.92). Use it to keep a source's precision, e.g. in compile mode; omit for the default (one decimal above 1, more below 1)."
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "user_provided",
+            "web",
+            "derived"
+          ],
+          "description": "D2: user_provided wins when it conflicts with web."
+        },
+        "name": {
+          "type": "string",
+          "description": "As printed on the slide's 'Source:' line."
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "input_id": {
+          "$ref": "#/$defs/id",
+          "description": "For user_provided: which input it came from."
+        },
+        "accessed": {
+          "type": "string",
+          "format": "date"
+        },
+        "published": {
+          "type": "string"
+        },
+        "tier": {
+          "enum": [
+            "T1",
+            "T2",
+            "T3",
+            "T4"
+          ],
+          "description": "Web sources (V-03). T1 primary: official statistics, regulators, filings, peer-reviewed papers, the company's own disclosures about itself. T2 established research firms, industry bodies, reputable surveys. T3 reporting on another source (news, summaries): trace to the primary. T4 not citable for numbers: blogs, vendor marketing about the market, SEO aggregators, AI-generated pages."
+        },
+        "cites": {
+          "type": "string",
+          "description": "T3 only: the primary source the report relies on, if it could not be reached."
+        },
+        "recency_ok": {
+          "type": "string",
+          "description": "Why a source published 4+ years ago still holds (V-04), e.g. 'latest edition; census runs every 5 years'."
+        }
+      }
+    },
+    "qa": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ran_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "rule",
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "rule": {
+                "type": "string",
+                "description": "Principle id, e.g. B-04, A-01."
+              },
+              "slide_id": {
+                "$ref": "#/$defs/id"
+              },
+              "status": {
+                "enum": [
+                  "pass",
+                  "warn",
+                  "fail"
+                ]
+              },
+              "detail": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "equation_term": {
+      "type": "object",
+      "required": [
+        "point",
+        "caption"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "enum": [
+            "+",
+            "−",
+            "×",
+            "÷",
+            "="
+          ],
+          "description": "Operator shown before this term. The last term is the result and takes '='."
+        },
+        "point": {
+          "$ref": "#/$defs/point"
+        },
+        "caption": {
+          "type": "string",
+          "description": "What the number is, in plain words (B-10). Add the source if it is not ours: '(supplier review, 2025)'."
+        }
+      }
+    },
+    "body_equation": {
+      "type": "object",
+      "required": [
+        "kind",
+        "terms"
+      ],
+      "additionalProperties": false,
+      "description": "A calculation drawn as number cards joined by operators (B-08). Use it when the slide's point is how an estimate is built: 3 or more inputs, an intermediate '=' where it helps; two inputs or only + and − fail (B-13).",
+      "properties": {
+        "kind": {
+          "const": "equation"
+        },
+        "terms": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/equation_term"
+          }
+        },
+        "assumptions_header": {
+          "type": "string",
+          "description": "Takeaway header over the assumptions (B-02)."
+        },
+        "assumptions": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "body_model": {
+      "type": "object",
+      "required": [
+        "kind",
+        "drivers",
+        "result"
+      ],
+      "additionalProperties": false,
+      "description": "An estimate shown as a model (B-13): a driver table (value, basis, range) next to a tornado of the result at each driver's low and high. The renderer recomputes the result from the data points' calc; drivers need a range on their data point.",
+      "properties": {
+        "kind": {
+          "const": "model"
+        },
+        "drivers": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 7,
+          "items": {
+            "type": "object",
+            "required": [
+              "point",
+              "label",
+              "basis"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "point": {
+                "$ref": "#/$defs/point"
+              },
+              "label": {
+                "type": "string",
+                "description": "Short driver name, 1–3 words: 'Engineers', 'Uplift per month'."
+              },
+              "basis": {
+                "type": "string",
+                "description": "Where the value comes from, a few words: 'BLS, 2024', 'assumption', 'page 4b'."
+              }
+            }
+          }
+        },
+        "result": {
+          "type": "object",
+          "required": [
+            "point",
+            "label"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "point": {
+              "$ref": "#/$defs/point"
+            },
+            "label": {
+              "type": "string"
+            },
+            "formula": {
+              "type": "string",
+              "description": "The model in words: 'build cost ÷ monthly net gain'."
+            },
+            "threshold": {
+              "type": "object",
+              "required": [
+                "point",
+                "label"
+              ],
+              "additionalProperties": false,
+              "description": "The limit, floor or test the answer is held against, drawn as a line across the tornado so the reader sees which driver crosses it. Same unit as the result.",
+              "properties": {
+                "point": {
+                  "$ref": "#/$defs/point"
+                },
+                "label": {
+                  "type": "string",
+                  "description": "1–3 words: 'Cash floor', 'Payback test'; the value is added."
+                }
+              }
+            }
+          }
+        },
+        "sensitivity_header": {
+          "type": "string",
+          "description": "Header over the tornado: the result and its unit, e.g. 'Payback, months'. Defaults to the result label."
+        }
+      }
+    },
+    "problem": {
+      "type": "object",
+      "required": [
+        "statement",
+        "decision_maker",
+        "success_criteria",
+        "deadline",
+        "one_day_answer"
+      ],
+      "additionalProperties": false,
+      "description": "Step 1 problem definition worksheet and the step 4 one-day answer (P-01). Shown on the 'question we were asked' slide and used for the closing check.",
+      "properties": {
+        "statement": {
+          "type": "string",
+          "minLength": 10,
+          "description": "One sentence: outcome-focused, specific and measurable, time-bound, set at the highest level the decision maker owns. A question, not a topic."
+        },
+        "decision_maker": {
+          "type": "string",
+          "minLength": 2,
+          "description": "Who decides and what they will decide."
+        },
+        "success_criteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          },
+          "description": "How the decision maker will judge the answer (a number, a threshold, a yes/no)."
+        },
+        "deadline": {
+          "type": "string",
+          "minLength": 2,
+          "description": "When the decision is taken."
+        },
+        "accuracy": {
+          "type": "string",
+          "description": "Precision the decision needs ('order of magnitude', '±10%')."
+        },
+        "out_of_scope": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Boundaries and off-limits options agreed at checkpoint 1."
+        },
+        "one_day_answer": {
+          "type": "object",
+          "required": [
+            "situation",
+            "complication",
+            "resolution"
+          ],
+          "additionalProperties": false,
+          "description": "Best answer before the analysis, in exactly three parts (situation · observation/complication · resolution).",
+          "properties": {
+            "situation": {
+              "type": "string",
+              "minLength": 5
+            },
+            "complication": {
+              "type": "string",
+              "minLength": 5
+            },
+            "resolution": {
+              "type": "string",
+              "minLength": 5
+            }
+          }
+        }
+      }
+    },
+    "issue_node": {
+      "type": "object",
+      "required": [
+        "id",
+        "hypothesis"
+      ],
+      "additionalProperties": false,
+      "description": "One node of the hypothesis tree. A node without parent is a level-1 branch (= a section); a node no other node names as parent is a leaf.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^[0-9]{1,2}[a-z]?[0-9]?$",
+          "description": "Index code: '2' for a branch, '2a' for its leaf. Evidence titles start with it ('2a:', T-02). Required on every kept node."
+        },
+        "parent": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "type": "string",
+          "description": "Short name for trackers and the lead slide index ('Demand')."
+        },
+        "hypothesis": {
+          "type": "string",
+          "minLength": 10,
+          "description": "A testable sentence, not a label ('Mid-market firms will pay for AP automation within 2 years')."
+        },
+        "priority": {
+          "type": "object",
+          "required": [
+            "importance",
+            "influence"
+          ],
+          "additionalProperties": false,
+          "description": "Step 3: how much the answer depends on it × whether the decision maker can move it.",
+          "properties": {
+            "importance": {
+              "enum": [
+                "high",
+                "medium",
+                "low"
+              ]
+            },
+            "influence": {
+              "enum": [
+                "high",
+                "medium",
+                "low"
+              ]
+            }
+          }
+        },
+        "cut_reason": {
+          "type": "string",
+          "description": "Set when the branch is pruned. Pruned branches go to the appendix 'what we did not pursue' slide (T-02)."
+        },
+        "workplan": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Step 4: the analysis that would prove or kill the hypothesis.",
+          "properties": {
+            "analysis": {
+              "type": "string"
+            },
+            "exhibit": {
+              "type": "string",
+              "description": "Dummied chart: archetype or chart type and axes."
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Candidate data sources."
+            },
+            "knock_out": {
+              "type": "boolean",
+              "description": "An analysis that could end the branch on its own; run these first."
+            }
+          }
+        },
+        "finding": {
+          "type": "object",
+          "required": [
+            "verdict"
+          ],
+          "additionalProperties": false,
+          "description": "Step 5–6 result. refuted and revised leaves get new titles (T-04).",
+          "properties": {
+            "verdict": {
+              "enum": [
+                "confirmed",
+                "revised",
+                "refuted"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "body_cost_curve": {
+      "type": "object",
+      "required": [
+        "kind",
+        "items",
+        "x_label",
+        "y_label"
+      ],
+      "additionalProperties": false,
+      "description": "Cost curve (archetype cost-curve): one bar per measure, width = volume, height = unit cost, sorted from cheapest; bars below zero save money. Drawn as shapes (native charts cannot vary bar width).",
+      "properties": {
+        "kind": {
+          "const": "cost_curve"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 40,
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "width",
+              "height"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "width": {
+                "$ref": "#/$defs/point"
+              },
+              "height": {
+                "$ref": "#/$defs/point"
+              },
+              "group": {
+                "type": "string",
+                "description": "Colour group, shown in the legend (max 4 groups)."
+              }
+            }
+          }
+        },
+        "x_label": {
+          "type": "string",
+          "description": "'**Metric**, unit', bottom right, e.g. '**Hours saved a month**, per customer, cumulative'."
+        },
+        "y_label": {
+          "type": "string",
+          "description": "'**Metric**, unit', top left, never rotated."
+        },
+        "price_line": {
+          "type": "object",
+          "required": [
+            "point",
+            "label"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "point": {
+              "$ref": "#/$defs/point"
+            },
+            "label": {
+              "type": "string"
+            }
+          },
+          "description": "Dashed horizontal line, e.g. a carbon price or the plan uplift."
+        },
+        "bracket": {
+          "type": "object",
+          "required": [
+            "from",
+            "to",
+            "point"
+          ],
+          "additionalProperties": false,
+          "description": "Brace over a run of bars with a pill value; must equal the title number (A-01).",
+          "properties": {
+            "from": {
+              "type": "string"
+            },
+            "to": {
+              "type": "string"
+            },
+            "point": {
+              "$ref": "#/$defs/point"
+            },
+            "label": {
+              "type": "string"
+            }
+          }
+        },
+        "tail": {
+          "type": "object",
+          "required": [
+            "label",
+            "width"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "width": {
+              "$ref": "#/$defs/point"
+            }
+          },
+          "description": "Grey block closing the curve: volume with no measure yet ('TBD')."
+        },
+        "highlight": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Bars the title names; they get the accent colour."
+        }
+      }
+    },
+    "body_org": {
+      "type": "object",
+      "required": [
+        "kind",
+        "nodes"
+      ],
+      "additionalProperties": false,
+      "description": "Org chart (archetype org-chart): same-size boxes per level, elbow connectors, roles in callouts outside the boxes, new units filled dark with a legend.",
+      "properties": {
+        "kind": {
+          "const": "org"
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 24,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "label": {
+                "type": "string",
+                "description": "Unit or role name, 6 words at most."
+              },
+              "sub": {
+                "type": "string",
+                "description": "One short line under the label."
+              },
+              "parent": {
+                "$ref": "#/$defs/id"
+              },
+              "status": {
+                "enum": [
+                  "existing",
+                  "new",
+                  "changed"
+                ],
+                "default": "existing"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 99,
+                "description": "Shown as stacked copies: one per region or team."
+              },
+              "dotted": {
+                "type": "boolean",
+                "description": "Dotted line to the parent (advisory or indirect)."
+              }
+            }
+          }
+        },
+        "side": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "attach"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "sub": {
+                "type": "string"
+              },
+              "attach": {
+                "$ref": "#/$defs/id"
+              }
+            }
+          },
+          "description": "Committees outside the hierarchy, drawn as an oval beside the node they advise."
+        },
+        "roles": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "node",
+              "bullets"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "node": {
+                "$ref": "#/$defs/id"
+              },
+              "header": {
+                "type": "string"
+              },
+              "bullets": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 5,
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "description": "'Key roles' callouts tied to a node; role text never goes inside the boxes."
+        }
+      }
+    },
+    "body_initiative": {
+      "type": "object",
+      "required": [
+        "kind",
+        "template"
+      ],
+      "additionalProperties": false,
+      "description": "Initiative one-pager (archetype initiative-one-pager). One template per deck; the title starts with the initiative's code.",
+      "properties": {
+        "kind": {
+          "const": "initiative"
+        },
+        "template": {
+          "enum": [
+            "actions_impact",
+            "description_case",
+            "pros_prereqs"
+          ]
+        },
+        "header": {
+          "type": "string",
+          "description": "actions_impact: the initiative's one-line aim, in the band under the title."
+        },
+        "rows": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "actions"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "actions": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 4,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "impact": {
+                "type": "object",
+                "required": [
+                  "text"
+                ],
+                "additionalProperties": false,
+                "description": "actions_impact: the row's expected result, shown in a right-hand column. Give a point when it is a number (it needs a data point like any other).",
+                "properties": {
+                  "point": {
+                    "$ref": "#/$defs/point"
+                  },
+                  "text": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "description": "actions_impact: label column + key actions."
+        },
+        "description": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "type": "string"
+          },
+          "description": "description_case and pros_prereqs: what the initiative is."
+        },
+        "case": {
+          "type": "object",
+          "required": [
+            "name",
+            "bullets"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "bullets": {
+              "type": "array",
+              "maxItems": 6,
+              "items": {
+                "type": "string"
+              }
+            },
+            "impact": {
+              "type": "object",
+              "required": [
+                "point",
+                "caption"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "point": {
+                  "$ref": "#/$defs/point"
+                },
+                "caption": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "pros": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "string"
+          }
+        },
+        "cons": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "string"
+          }
+        },
+        "prerequisites": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "type": "string"
+          }
+        },
+        "impact": {
+          "type": "object",
+          "required": [
+            "point",
+            "label"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "point": {
+              "$ref": "#/$defs/point"
+            },
+            "label": {
+              "type": "string"
+            }
+          },
+          "description": "Pulled-out impact pill (never buried in the text)."
+        },
+        "owner": {
+          "type": "string"
+        },
+        "timing": {
+          "type": "string"
+        },
+        "result_header": {
+          "type": "string",
+          "description": "Header of the result column (default 'Expected result')."
+        }
+      }
+    },
+    "body_map": {
+      "type": "object",
+      "required": [
+        "kind",
+        "geo",
+        "style"
+      ],
+      "additionalProperties": false,
+      "description": "Map (archetype map), drawn from Natural Earth outlines as editable shapes. World: Miller projection without Antarctica; US: Albers with Alaska and Hawaii insets.",
+      "properties": {
+        "kind": {
+          "const": "map"
+        },
+        "geo": {
+          "enum": [
+            "world",
+            "us_states"
+          ],
+          "description": "world: ISO 3166-1 alpha-3 codes. us_states: USPS codes (50 states and DC)."
+        },
+        "style": {
+          "enum": [
+            "choropleth",
+            "highlight",
+            "bubble"
+          ],
+          "description": "choropleth: regions shaded in 4–6 steps of one hue. highlight: a few regions in 1–3 groups on grey, the first in the accent. bubble: circles at region centres, area proportional to value."
+        },
+        "extent": {
+          "enum": [
+            "auto",
+            "world",
+            "europe",
+            "americas",
+            "asia"
+          ],
+          "default": "auto",
+          "description": "auto: the whole geography. The others crop a world map."
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "code"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "point": {
+                "$ref": "#/$defs/point"
+              }
+            }
+          },
+          "description": "choropleth and bubble: one entry per region with a value. A listed region without a value, or an unlisted one, is drawn as No data."
+        },
+        "breaks": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 5,
+          "items": {
+            "type": "number"
+          },
+          "description": "choropleth: class edges in the data's units (fractions for %), ascending; 3–5 edges give 4–6 classes. Omit to let the renderer pick round edges."
+        },
+        "legend_title": {
+          "type": "string"
+        },
+        "groups": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "codes"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "codes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "description": "highlight: groups shown in the legend; the first takes the accent."
+        },
+        "callouts": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "header"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "header": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "point": {
+                "$ref": "#/$defs/point"
+              },
+              "side": {
+                "enum": [
+                  "left",
+                  "right"
+                ]
+              }
+            }
+          },
+          "description": "Notes in aligned edge columns, joined to the region by an elbow leader line."
+        }
+      }
+    },
+    "body_marimekko": {
+      "type": "object",
+      "required": [
+        "kind",
+        "rows",
+        "columns"
+      ],
+      "additionalProperties": false,
+      "description": "Marimekko (archetype marimekko): variable-width 100% columns, no y axis; column width = its share, cells = shares within the column. Drawn as shapes. Pair it with a takeaway sidebar.",
+      "properties": {
+        "kind": {
+          "const": "marimekko"
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 6,
+          "items": {
+            "type": "string"
+          },
+          "description": "Row names, top to bottom, labelled once at the left (no legend)."
+        },
+        "columns": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "width",
+              "cells"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "width": {
+                "$ref": "#/$defs/point"
+              },
+              "cells": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/point"
+                },
+                "description": "One point per row, in row order; shares of the column summing to 100%."
+              }
+            }
+          }
+        },
+        "width_label": {
+          "type": "string",
+          "description": "What the column widths measure, under the chart."
+        },
+        "highlight": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "column",
+              "row"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "column": {
+                "type": "string"
+              },
+              "row": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Cells outlined in the accent colour."
+        }
+      }
+    },
+    "body_donut": {
+      "type": "object",
+      "required": [
+        "kind",
+        "items"
+      ],
+      "additionalProperties": false,
+      "description": "Donuts (archetype donut): 1–4 equal-size rings, the share from 12 o'clock clockwise in the primary colour (accent when emphasised), the rest grey, the value in the centre.",
+      "properties": {
+        "kind": {
+          "const": "donut"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "point"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "sub": {
+                "type": "string"
+              },
+              "point": {
+                "$ref": "#/$defs/point"
+              },
+              "emphasis": {
+                "type": "boolean",
+                "description": "The share the title names: ring in the accent instead of the primary colour."
+              },
+              "detail": {
+                "type": "array",
+                "maxItems": 3,
+                "items": {
+                  "type": "string"
+                },
+                "description": "2–3 short lines under the donut: what drives the share."
+              }
+            }
+          }
+        }
+      }
+    },
+    "body_landscape": {
+      "type": "object",
+      "required": [
+        "kind",
+        "segments"
+      ],
+      "additionalProperties": false,
+      "description": "Landscape (archetype landscape): segments as equal columns of name chips (no logos).",
+      "properties": {
+        "kind": {
+          "const": "landscape"
+        },
+        "segments": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "items"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 12,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "note": {
+                "type": "string",
+                "description": "One bold line under the column: what the segment shows."
+              }
+            }
+          }
+        },
+        "marked": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Names outlined and bold (e.g. players that already ship the feature)."
+        },
+        "marked_label": {
+          "type": "string",
+          "description": "What the outline means, shown in the key."
+        },
+        "us": {
+          "type": "string",
+          "description": "Our company's name, filled in the accent colour."
+        },
+        "hedge": {
+          "type": "string",
+          "default": "Examples, not exhaustive"
+        }
+      }
+    },
+    "body_from_to": {
+      "type": "object",
+      "required": [
+        "kind",
+        "from_label",
+        "to_label",
+        "rows"
+      ],
+      "additionalProperties": false,
+      "description": "From–to shift (archetype from-to): two parallel columns, the To side stronger, one arrow between the headers.",
+      "properties": {
+        "kind": {
+          "const": "from_to"
+        },
+        "from_label": {
+          "type": "string"
+        },
+        "to_label": {
+          "type": "string"
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 7,
+          "items": {
+            "type": "object",
+            "required": [
+              "from",
+              "to"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string",
+                "description": "Optional dimension name in a left column ('Data entry')."
+              },
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "from_detail": {
+                "type": "string"
+              },
+              "to_detail": {
+                "type": "string",
+                "description": "One line under the To headline: how or why."
+              }
+            }
+          }
+        }
+      }
+    },
+    "body_venn": {
+      "type": "object",
+      "required": [
+        "kind",
+        "sets"
+      ],
+      "additionalProperties": false,
+      "description": "Venn (archetype venn): 2–3 translucent circles of one hue; the overlaps stay unlabelled except the centre, explained in a notes column.",
+      "properties": {
+        "kind": {
+          "const": "venn"
+        },
+        "sets": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": {
+            "type": "string"
+          }
+        },
+        "centre": {
+          "type": "string",
+          "description": "What sits where all sets meet; the notes column's header."
+        },
+        "notes": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "decision_audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Step 2b of SKILL.md: the recommendation tested against constraints, the strongest alternative and its failure threshold. Not rendered.",
+      "required": [
+        "constraints",
+        "alternatives",
+        "failure_threshold",
+        "consistency",
+        "cases",
+        "gates"
+      ],
+      "properties": {
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "item",
+              "reflected"
+            ],
+            "properties": {
+              "item": {
+                "type": "string"
+              },
+              "reflected": {
+                "type": "boolean"
+              },
+              "effect": {
+                "type": "string"
+              },
+              "slide_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "option",
+              "verdict",
+              "why",
+              "triage"
+            ],
+            "properties": {
+              "option": {
+                "type": "string"
+              },
+              "verdict": {
+                "enum": [
+                  "rejected",
+                  "adopted",
+                  "combined"
+                ]
+              },
+              "why": {
+                "type": "string"
+              },
+              "triage": {
+                "enum": [
+                  "body",
+                  "backup",
+                  "drop"
+                ]
+              },
+              "slide_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "failure_threshold": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "driver",
+            "threshold",
+            "range",
+            "triage"
+          ],
+          "properties": {
+            "driver": {
+              "type": "string"
+            },
+            "threshold": {
+              "type": "string"
+            },
+            "range": {
+              "type": "string"
+            },
+            "triage": {
+              "enum": [
+                "body",
+                "backup",
+                "drop"
+              ]
+            },
+            "slide_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "consistency": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "headline",
+            "holds"
+          ],
+          "properties": {
+            "headline": {
+              "type": "string"
+            },
+            "holds": {
+              "type": "boolean"
+            },
+            "fix": {
+              "type": "string"
+            }
+          }
+        },
+        "gap": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "target",
+            "base_case",
+            "closers"
+          ],
+          "properties": {
+            "target": {
+              "type": "string"
+            },
+            "base_case": {
+              "type": "string"
+            },
+            "closers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "option",
+                  "size"
+                ],
+                "properties": {
+                  "option": {
+                    "type": "string"
+                  },
+                  "size": {
+                    "type": "string"
+                  },
+                  "recommended": {
+                    "type": "boolean"
+                  },
+                  "slide_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "cases": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "base",
+            "stress",
+            "holds_in_stress"
+          ],
+          "properties": {
+            "base": {
+              "type": "string"
+            },
+            "stress": {
+              "type": "string"
+            },
+            "holds_in_stress": {
+              "type": "boolean"
+            },
+            "slide_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "gates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "metric",
+              "threshold",
+              "when",
+              "response"
+            ],
+            "properties": {
+              "metric": {
+                "type": "string"
+              },
+              "threshold": {
+                "type": "string"
+              },
+              "when": {
+                "type": "string"
+              },
+              "response": {
+                "type": "string"
+              },
+              "slide_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "compile": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "references/compile.md: a finished analysis compiled into a deck without changing its meaning.",
+      "required": [
+        "source",
+        "variant",
+        "units"
+      ],
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "variant": {
+          "enum": [
+            "restyle",
+            "restructure"
+          ]
+        },
+        "units": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type",
+              "text",
+              "critical"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "source_loc": {
+                "type": "string"
+              },
+              "critical": {
+                "type": "boolean"
+              },
+              "slide_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "untraceable": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "data_point_id",
+              "critical"
+            ],
+            "properties": {
+              "data_point_id": {
+                "type": "string"
+              },
+              "critical": {
+                "type": "boolean"
+              },
+              "ack": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "corrections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "was",
+              "now",
+              "why",
+              "source_loc",
+              "evidence",
+              "affects"
+            ],
+            "properties": {
+              "unit_id": {
+                "type": "string"
+              },
+              "was": {
+                "type": "string"
+              },
+              "now": {
+                "type": "string"
+              },
+              "why": {
+                "type": "string"
+              },
+              "source_loc": {
+                "type": "string",
+                "description": "Where the source says it (slide or section)."
+              },
+              "evidence": {
+                "type": "string",
+                "description": "The excerpt, the source's own exhibit, or the recomputation that shows the error."
+              },
+              "affects": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Every slide id that carries the unit or depends on it, 'es' for the executive summary."
+              }
+            }
+          }
+        },
+        "check": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "critical_units",
+            "preserved"
+          ],
+          "properties": {
+            "critical_units": {
+              "type": "integer"
+            },
+            "preserved": {
+              "type": "integer"
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "body_bartable": {
+      "type": "object",
+      "required": [
+        "kind",
+        "columns",
+        "rows"
+      ],
+      "additionalProperties": false,
+      "description": "Rows compared on several measures, a small bar in each measure cell (bar-table: 51 pages in 43 public decks). Each bar column is scaled on its own; a benchmark row (total, median) goes first in grey.",
+      "properties": {
+        "kind": {
+          "const": "bartable"
+        },
+        "columns": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": [
+              "header"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "header": {
+                "type": "string",
+                "description": "Measure and unit: 'Shippers added, thousands'."
+              },
+              "kind": {
+                "enum": [
+                  "bar",
+                  "text"
+                ],
+                "default": "bar"
+              }
+            }
+          }
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "cells"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "highlight": {
+                "type": "boolean"
+              },
+              "benchmark": {
+                "type": "boolean",
+                "description": "Reference row (total, median): grey bars, left out of each column's scale. Put it first."
+              },
+              "cells": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "point": {
+                      "$ref": "#/$defs/point"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "label_header": {
+          "type": "string",
+          "description": "Header over the row labels, e.g. 'Segment'."
+        }
+      }
+    },
+    "body_dumbbell": {
+      "type": "object",
+      "required": [
+        "kind",
+        "names",
+        "rows"
+      ],
+      "additionalProperties": false,
+      "description": "Two values per row joined by a line (before/after, without/with, us/peer), sorted by the gap (dumbbell: 21 pages in 20 public decks).",
+      "properties": {
+        "kind": {
+          "const": "dumbbell"
+        },
+        "names": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "string"
+          },
+          "description": "Legend for the first and second dot: ['Before', 'After']."
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 9,
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "from",
+              "to"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "from": {
+                "$ref": "#/$defs/point"
+              },
+              "to": {
+                "$ref": "#/$defs/point"
+              },
+              "change": {
+                "$ref": "#/$defs/point",
+                "description": "The difference as its own data point (with calc), shown in the right column. Omit every change to drop the column."
+              },
+              "basis": {
+                "type": "string",
+                "maxLength": 70,
+                "description": "How the two values were estimated (B-08), in small text under the label."
+              },
+              "highlight": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "change_header": {
+          "type": "string",
+          "description": "Header over the change column, e.g. 'Change, hours'."
+        },
+        "sort": {
+          "enum": [
+            "gap",
+            "none"
+          ],
+          "default": "gap"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "deck_deep"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
+      "then": {
+        "required": [
+          "problem",
+          "issue_tree",
+          "sections"
+        ]
+      }
+    }
+  ]
+}

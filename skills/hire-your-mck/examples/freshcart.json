@@ -1,0 +1,1560 @@
+{
+  "spec_version": "0.1",
+  "mode": "deck_detailed",
+  "meta": {
+    "title": "Expanding FreshCart's private-label range",
+    "subtitle": "Discussion document for the CEO",
+    "company_name": "FreshCart",
+    "audience": "CEO",
+    "purpose": "Decide whether to expand the private-label range",
+    "date": "2026-11-05",
+    "language": "en-US",
+    "confidentiality": "Fictional company; numbers from provided research",
+    "theme": "navy"
+  },
+  "inputs": [
+    {
+      "id": "in-1",
+      "kind": "pasted_research",
+      "label": "User-provided research on FreshCart private label",
+      "content": "- Private label is 18% of our sales vs. 26% for the US grocery average (2025).\n- Private-label gross margin is 38% vs. 29% for national brands in our stores.\n- Our private-label sales grew 9% a year 2022–25; national brands grew 2%.\n- Shopper survey (n=1,200, 2025): 64% would buy more private label if quality matched; 41% say our private label is 'hard to find' in store.\n- Category gaps: we have no private label in snacks (7% of sales) and frozen (9% of sales); dairy private-label share is 31%.\n- Two peers that pushed private label to 30% of sales took 4–5 years and invested about $40M each in product development and packaging.\n- Supplier capacity: our current co-manufacturers can add about 1.5 points of private-label share per year."
+    }
+  ],
+  "storyline": {
+    "governing_thought": "FreshCart should raise private label to the US average of 26% within about five years, through entry into snacks and frozen, improvement in product quality and shelf visibility, and new supplier capacity",
+    "exec_summary": [
+      {
+        "id": "1",
+        "text": "Private label is our most profitable, fastest-growing range, and closing its gap to the US average would lift gross margin by about 0.7 percentage points",
+        "supports": [
+          "1",
+          "2",
+          "2b"
+        ],
+        "sub_points": [
+          {
+            "text": "Private label makes up 18% of our sales, against a US grocery average of 26%",
+            "slide_id": "1"
+          },
+          {
+            "text": "Its gross margin is 9 percentage points above national brands (38% compared with 29%), and its sales grew 4.5 times as fast in 2022–25",
+            "slide_id": "2"
+          },
+          {
+            "text": "Moving 8% of sales from national brands to private label at today's margins adds about 0.7 percentage points of gross margin",
+            "slide_id": "2b"
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "text": "Shoppers want more private label, and snacks and frozen offer the most room because we sell none there",
+        "supports": [
+          "3",
+          "4"
+        ],
+        "sub_points": [
+          {
+            "text": "64% of shoppers would buy more private label if its quality matched national brands, and 41% say it is hard to find in store",
+            "slide_id": "3"
+          },
+          {
+            "text": "We sell no private label in snacks and frozen, which together make up 16% of our sales",
+            "slide_id": "4"
+          },
+          {
+            "text": "In dairy, where we do offer it, private label already holds 31% of category sales",
+            "slide_id": "4"
+          }
+        ]
+      },
+      {
+        "id": "3",
+        "text": "Peers needed years and about $40M each, and our current suppliers set a slow pace, so we should start four moves now",
+        "supports": [
+          "5",
+          "6",
+          "7"
+        ],
+        "sub_points": [
+          {
+            "text": "Two peers took 4–5 years and invested about $40M each to raise private label to 30% of sales",
+            "slide_id": "5"
+          },
+          {
+            "text": "With current co-manufacturers alone, our private label reaches the US average only in 2031",
+            "slide_id": "6"
+          },
+          {
+            "text": "Four moves: entry into snacks and frozen, better product quality, more visible shelf presence and new co-manufacturers",
+            "slide_id": "7"
+          }
+        ]
+      }
+    ],
+    "next_steps": [
+      {
+        "action": "Build the snacks and frozen range plan and quality benchmarks vs. national brands",
+        "owner": "Merchandising",
+        "timing": "Q1 2027"
+      },
+      {
+        "action": "Run a shelf-visibility pilot (placement, signage, packaging) in a set of stores",
+        "owner": "Store operations",
+        "timing": "Q1–Q2 2027"
+      },
+      {
+        "action": "Source and qualify new co-manufacturers for snacks and frozen",
+        "owner": "Procurement",
+        "timing": "H1 2027"
+      },
+      {
+        "action": "Approve a five-year program budget and share targets",
+        "owner": "CEO and CFO",
+        "timing": "Q2 2027"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "1",
+      "title": "Why private label",
+      "exec_item_id": "1",
+      "tracker_label": "Case"
+    },
+    {
+      "id": "2",
+      "title": "Where the demand is",
+      "exec_item_id": "2",
+      "tracker_label": "Demand"
+    },
+    {
+      "id": "3",
+      "title": "What it takes",
+      "exec_item_id": "3",
+      "tracker_label": "Plan"
+    }
+  ],
+  "slides": [
+    {
+      "id": "c",
+      "role": "cover",
+      "status": "filled"
+    },
+    {
+      "id": "es",
+      "role": "exec_summary",
+      "status": "filled",
+      "archetype": "exec-summary",
+      "message_type": "navigation"
+    },
+    {
+      "id": "1",
+      "role": "content",
+      "section_id": "1",
+      "status": "filled",
+      "lead_message": {
+        "text": "At 18% of sales, our private label trails the US grocery average of 26% by 8 percentage points",
+        "numbers": [
+          {
+            "text": "18%",
+            "data_ref": "pl1"
+          },
+          {
+            "text": "26%",
+            "data_ref": "us1"
+          },
+          {
+            "text": "8 percentage points",
+            "data_ref": "gap1"
+          }
+        ],
+        "clauses": 1
+      },
+      "message_type": "item",
+      "archetype": "kpi-big-numbers",
+      "rationale": "A is smaller than B with 3 items or fewer -> kpi-big-numbers (bar-ranking alternative)",
+      "unit_line": "**Private-label share of sales**, %, 2025",
+      "body": {
+        "kind": "kpi",
+        "items": [
+          {
+            "point": {
+              "data_ref": "pl1"
+            },
+            "caption": "FreshCart private-label share of sales",
+            "relation": "Below the US grocery average",
+            "drivers": [
+              "No private label at all in snacks or frozen, two sizable categories",
+              "Shoppers report our range is hard to find in store",
+              "Dairy already runs above the US average, so the shortfall sits in other aisles"
+            ]
+          },
+          {
+            "point": {
+              "data_ref": "us1"
+            },
+            "caption": "US grocery average",
+            "relation": "The market's own level, not a stretch target",
+            "drivers": [
+              "Average across US grocers in 2025",
+              "Peers that pushed to 30% show the average is not a ceiling",
+              "Reaching it is catch-up, not a bet on an unproven model"
+            ]
+          },
+          {
+            "point": {
+              "data_ref": "gap1"
+            },
+            "caption": "FreshCart vs. US average, percentage points",
+            "relation": "The size of the prize to close",
+            "drivers": [
+              "Every percentage point of sales we shift earns the private-label margin premium (next pages)",
+              "At today's supplier capacity, closing it takes more than five years",
+              "Snacks and frozen alone hold most of the white space"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "role": "content",
+      "section_id": "1",
+      "status": "filled",
+      "lead_message": {
+        "text": "With 9 percentage points more margin and 4.5 times the growth of national brands, private label is our strongest profit lever",
+        "numbers": [
+          {
+            "text": "9 percentage points",
+            "data_ref": "mgd2"
+          },
+          {
+            "text": "4.5 times",
+            "data_ref": "grm2"
+          }
+        ],
+        "clauses": 1,
+        "highlights": [
+          "Private label"
+        ]
+      },
+      "message_type": "item",
+      "archetype": "multi-chart-panel",
+      "rationale": "One claim, two pieces of evidence, two clauses -> multi-chart-panel",
+      "layout": {
+        "variant": "split_2"
+      },
+      "body": {
+        "kind": "panels",
+        "panels": [
+          {
+            "header": "Each private-label dollar keeps 9 more cents of gross margin",
+            "unit_line": "**Gross margin**, % of sales, FreshCart stores, current",
+            "delta": {
+              "data_ref": "mgd2"
+            },
+            "body": {
+              "kind": "chart",
+              "chart_type": "column",
+              "categories": [
+                "National brands",
+                "Private label"
+              ],
+              "series": [
+                {
+                  "name": "Gross margin",
+                  "points": [
+                    {
+                      "data_ref": "mg2b"
+                    },
+                    {
+                      "data_ref": "mg2a"
+                    }
+                  ]
+                }
+              ],
+              "sort": "none",
+              "highlight": [
+                "Private label"
+              ],
+              "value_format": "0%",
+              "compare": [
+                "National brands"
+              ]
+            }
+          },
+          {
+            "header": "Private-label sales also grow 4.5 times as fast as national brands",
+            "unit_line": "**Sales growth**, CAGR %, FreshCart, 2022–25",
+            "delta": {
+              "data_ref": "grm2"
+            },
+            "body": {
+              "kind": "chart",
+              "chart_type": "column",
+              "categories": [
+                "National brands",
+                "Private label"
+              ],
+              "series": [
+                {
+                  "name": "Sales CAGR 2022–25",
+                  "points": [
+                    {
+                      "data_ref": "gr2b"
+                    },
+                    {
+                      "data_ref": "gr2a"
+                    }
+                  ]
+                }
+              ],
+              "sort": "none",
+              "highlight": [
+                "Private label"
+              ],
+              "value_format": "0%",
+              "compare": [
+                "National brands"
+              ]
+            }
+          }
+        ]
+      },
+      "footnotes": [
+        "Gross margin measured in FreshCart stores; growth is FreshCart sales, not the US market"
+      ]
+    },
+    {
+      "id": "2b",
+      "role": "content",
+      "section_id": "1",
+      "status": "filled",
+      "lead_message": {
+        "text": "Closing the share gap at today's margins would lift our blended gross margin by about 0.7 percentage points",
+        "numbers": [
+          {
+            "text": "0.7 percentage points",
+            "data_ref": "upl1"
+          }
+        ],
+        "clauses": 1
+      },
+      "message_type": "component",
+      "archetype": "calculation-bridge",
+      "rationale": "The number is our own estimate and needs its formula shown -> calculation-bridge (B-08)",
+      "unit_line": "**Blended gross margin uplift**, percentage points of sales, at current margins",
+      "body": {
+        "kind": "equation",
+        "terms": [
+          {
+            "point": {
+              "data_ref": "mg2a"
+            },
+            "caption": "gross margin on private label (p. 4)"
+          },
+          {
+            "op": "−",
+            "point": {
+              "data_ref": "mg2b"
+            },
+            "caption": "gross margin on national brands (p. 4)"
+          },
+          {
+            "op": "=",
+            "point": {
+              "data_ref": "mgd2"
+            },
+            "caption": "higher gross margin on each dollar moved"
+          },
+          {
+            "op": "×",
+            "point": {
+              "data_ref": "shf2b"
+            },
+            "caption": "of sales moves to private label, closing the gap to the US average"
+          },
+          {
+            "op": "=",
+            "point": {
+              "data_ref": "upl1"
+            },
+            "caption": "higher blended gross margin for FreshCart, before launch costs"
+          }
+        ],
+        "assumptions_header": "The estimate rests on four assumptions",
+        "assumptions": [
+          "The shifted sales come from national brands in the same aisles, not from new shoppers or new spend",
+          "Private-label and national-brand gross margins stay at today's 38% and 29%",
+          "Total sales stay at today's level, so the uplift comes from the change in mix alone",
+          "Launch costs such as product development and packaging are not netted out; peers spent about $40M each (p. 8)"
+        ]
+      },
+      "footnotes": [
+        "Estimate by the team from the research provided; the live formula is in the Calculations sheet of the source workbook"
+      ]
+    },
+    {
+      "id": "3",
+      "role": "content",
+      "section_id": "2",
+      "status": "filled",
+      "lead_message": {
+        "text": "Demand is there: 64% of shoppers would buy more private label if its quality matched national brands",
+        "numbers": [
+          {
+            "text": "64%",
+            "data_ref": "sv3a"
+          }
+        ],
+        "highlights": [
+          "Would buy more if quality matched"
+        ],
+        "clauses": 1
+      },
+      "message_type": "frequency",
+      "archetype": "survey-bars",
+      "rationale": "How respondents answered -> survey-bars",
+      "unit_line": "**Share of FreshCart shoppers agreeing**, % of respondents, n = 1,200, 2025",
+      "layout": {
+        "variant": "takeaway_sidebar",
+        "sidebar": {
+          "kind": "bullets",
+          "header": "Quality unlocks demand; visibility keeps it from leaking away",
+          "bullets": [
+            "**Would buy more:** quality is the condition shoppers set, so product development comes first",
+            "**Hard to find:** part of today's demand is lost at the shelf before quality is ever tested; a fix in layout, signage and packaging",
+            "**Together:** both answers point to the same program, better products that shoppers can see"
+          ]
+        }
+      },
+      "body": {
+        "kind": "chart",
+        "chart_type": "survey_bar",
+        "categories": [
+          "Would buy more if quality matched",
+          "Say our private label is hard to find"
+        ],
+        "series": [
+          {
+            "name": "Share of respondents",
+            "points": [
+              {
+                "data_ref": "sv3a"
+              },
+              {
+                "data_ref": "sv3b"
+              }
+            ]
+          }
+        ],
+        "sort": "desc",
+        "highlight": [
+          "Would buy more if quality matched"
+        ],
+        "value_format": "0%"
+      },
+      "footnotes": [
+        "FreshCart shopper survey, 2025; respondents could agree with both statements"
+      ]
+    },
+    {
+      "id": "4",
+      "role": "content",
+      "section_id": "2",
+      "status": "filled",
+      "lead_message": {
+        "text": "Snacks and frozen are our largest white space: we sell no private label there, while dairy reaches 31%",
+        "numbers": [
+          {
+            "text": "31%",
+            "data_ref": "dy4"
+          }
+        ],
+        "highlights": [
+          "Snacks",
+          "Frozen"
+        ],
+        "clauses": 1
+      },
+      "message_type": "item",
+      "archetype": "bar-ranking",
+      "rationale": "Ranking of categories by private-label share, gap to benchmark -> bar-ranking",
+      "unit_line": "**Private-label share of category sales**, %, FreshCart, latest; US grocery average 2025",
+      "layout": {
+        "variant": "takeaway_sidebar",
+        "sidebar": {
+          "kind": "bullets",
+          "header": "Two whole aisles start from zero",
+          "bullets": [
+            "**Snacks and frozen:** 16% of sales, no own brand",
+            "**Dairy:** shoppers buy our brand where it exists"
+          ],
+          "rows": [
+            {
+              "label": "Expected impact if snacks and frozen reach 26%",
+              "basis": "16% of sales × 26% share, in pp of total sales",
+              "point": {
+                "data_ref": "imp4"
+              },
+              "highlight": true
+            },
+            {
+              "label": "Share of our 8 pp gap this closes",
+              "basis": "4.2 pp ÷ 8 pp",
+              "point": {
+                "data_ref": "cl4"
+              }
+            }
+          ],
+          "markers": true
+        }
+      },
+      "body": {
+        "kind": "chart",
+        "chart_type": "bar",
+        "categories": [
+          "Dairy",
+          "All categories",
+          "Snacks",
+          "Frozen"
+        ],
+        "series": [
+          {
+            "name": "Private-label share",
+            "points": [
+              {
+                "data_ref": "dy4"
+              },
+              {
+                "data_ref": "pl4"
+              },
+              {
+                "data_ref": "sn4"
+              },
+              {
+                "data_ref": "fz4"
+              }
+            ]
+          }
+        ],
+        "sort": "desc",
+        "highlight": [
+          "Snacks",
+          "Frozen"
+        ],
+        "benchmark": {
+          "label": "US grocery average",
+          "point": {
+            "data_ref": "us4"
+          }
+        },
+        "value_format": "0%",
+        "outline": {
+          "categories": [
+            "Snacks",
+            "Frozen"
+          ],
+          "n": 1
+        },
+        "marks": [
+          {
+            "category": "Dairy",
+            "n": 2
+          }
+        ],
+        "compare": [
+          "Dairy"
+        ]
+      },
+      "footnotes": [
+        "Dairy share is within the dairy category; the US average is across all grocery categories"
+      ]
+    },
+    {
+      "id": "5",
+      "role": "content",
+      "section_id": "3",
+      "status": "filled",
+      "lead_message": {
+        "text": "Two peers needed up to five years and about $40M each to lift private label to 30% of sales",
+        "numbers": [
+          {
+            "text": "five",
+            "data_ref": "py5"
+          },
+          {
+            "text": "$40M",
+            "data_ref": "pi5"
+          },
+          {
+            "text": "30%",
+            "data_ref": "pe5"
+          }
+        ],
+        "clauses": 1
+      },
+      "message_type": "item",
+      "archetype": "case-example",
+      "rationale": "Worked elsewhere / peer benchmark -> case-example",
+      "body": {
+        "kind": "case",
+        "subject": "Two US grocery peers that pushed private label to 30% of sales",
+        "situation": [
+          "Both set a private-label target above today's US grocery average",
+          "Both treated private label as a growth lever and set 30% of sales as the goal",
+          "Gains came over several years, not in one launch cycle"
+        ],
+        "approach": [
+          "Invested in product development so quality could match national brands",
+          "Invested in packaging so the range stands out on the shelf",
+          "Funded the program for 4–5 years rather than as a one-off project"
+        ],
+        "impact": [
+          {
+            "point": {
+              "data_ref": "pe5"
+            },
+            "caption": "private-label share of sales reached"
+          },
+          {
+            "point": {
+              "data_ref": "pi5"
+            },
+            "caption": "invested by each in product and packaging"
+          },
+          {
+            "point": {
+              "data_ref": "py5"
+            },
+            "caption": "years at most (4–5 years) to get there"
+          }
+        ]
+      },
+      "so_what": "Our goal, the US average, is below their 30%, but it needs the same multi-year funding",
+      "so_what_style": "bar",
+      "footnotes": [
+        "Peer names and starting shares were not part of the research provided"
+      ]
+    },
+    {
+      "id": "6",
+      "role": "content",
+      "section_id": "3",
+      "status": "filled",
+      "lead_message": {
+        "text": "With current suppliers alone, our private label would reach the US average of 26% only in 2031",
+        "numbers": [
+          {
+            "text": "26%",
+            "data_ref": "us6"
+          }
+        ],
+        "highlights": [
+          "2031"
+        ],
+        "clauses": 1
+      },
+      "message_type": "time-series",
+      "archetype": "column-time-series",
+      "rationale": "Change over time, 7 periods -> column-time-series",
+      "unit_line": "**FreshCart private-label share of sales**, %, 2025 actual, 2026–31 projected at current co-manufacturer capacity",
+      "layout": {
+        "variant": "takeaway_sidebar",
+        "sidebar": {
+          "kind": "bullets",
+          "header": "The supply base, not demand, sets the pace",
+          "bullets": [
+            "**Pace:** current co-manufacturers add about 1.5 percentage points of share a year, so the gap of 8 percentage points takes more than five years",
+            "**2031:** the first year above the US average, later than the 4–5 years two peers took to reach a higher 30%",
+            "**To go faster:** add co-manufacturers for snacks and frozen, where we have no supply base today"
+          ]
+        }
+      },
+      "body": {
+        "kind": "chart",
+        "chart_type": "column",
+        "categories": [
+          "2025",
+          "2026",
+          "2027",
+          "2028",
+          "2029",
+          "2030",
+          "2031"
+        ],
+        "series": [
+          {
+            "name": "Private-label share",
+            "points": [
+              {
+                "data_ref": "p2025"
+              },
+              {
+                "data_ref": "p2026"
+              },
+              {
+                "data_ref": "p2027"
+              },
+              {
+                "data_ref": "p2028"
+              },
+              {
+                "data_ref": "p2029"
+              },
+              {
+                "data_ref": "p2030"
+              },
+              {
+                "data_ref": "p2031"
+              }
+            ]
+          }
+        ],
+        "sort": "none",
+        "highlight": [
+          "2031"
+        ],
+        "benchmark": {
+          "label": "US grocery average, 2025",
+          "point": {
+            "data_ref": "us6"
+          }
+        },
+        "value_format": "0.0%"
+      },
+      "footnotes": [
+        "Supplier capacity from the research provided: current co-manufacturers can add about 1.5 pp of share a year; US average held at its 2025 level"
+      ],
+      "basis": {
+        "header": "How we projected it",
+        "terms": [
+          {
+            "point": {
+              "data_ref": "p2025"
+            },
+            "caption": "private-label share of sales, 2025 actual"
+          },
+          {
+            "op": "+",
+            "point": {
+              "data_ref": "add6"
+            },
+            "caption": "added 2026–31: 1.5 pp a year¹ × 6 years"
+          },
+          {
+            "op": "=",
+            "point": {
+              "data_ref": "p2031"
+            },
+            "caption": "share in 2031, the first year above the US average"
+          }
+        ]
+      }
+    },
+    {
+      "id": "7",
+      "role": "content",
+      "section_id": "3",
+      "status": "filled",
+      "lead_message": {
+        "text": "Four moves, started together, can bring our private label to the US average in about five years",
+        "count_word": 4,
+        "clauses": 1
+      },
+      "message_type": "argument",
+      "archetype": "numbered-levers",
+      "rationale": "N things to do -> numbered-levers",
+      "unit_line": "**Private-label program**, moves and the evidence behind each",
+      "body": {
+        "kind": "levers",
+        "items": [
+          {
+            "code": "1",
+            "text": "Launch private label in snacks and frozen, the two categories where we offer none today",
+            "point": {
+              "data_ref": "sf7"
+            },
+            "metric": "of our sales is in categories with no private label"
+          },
+          {
+            "code": "2",
+            "text": "Bring product quality up to national-brand level before scaling the range",
+            "point": {
+              "data_ref": "sv7a"
+            },
+            "metric": "of shoppers would buy more if quality matched"
+          },
+          {
+            "code": "3",
+            "text": "Make the range easy to find through shelf placement, signage and packaging",
+            "point": {
+              "data_ref": "sv7b"
+            },
+            "metric": "of shoppers say our private label is hard to find"
+          },
+          {
+            "code": "4",
+            "text": "Add co-manufacturers for the new categories to speed up growth",
+            "point": {
+              "data_ref": "cap7"
+            },
+            "metric": "of share a year is all current suppliers can add"
+          }
+        ],
+        "headers": [
+          "Move",
+          "Why it matters"
+        ]
+      },
+      "so_what": "Decision today: fund a five-year program; the two peers each invested about $40M over 4–5 years",
+      "so_what_style": "bar",
+      "footnotes": [
+        "Moves 1 and 4 set the pace; moves 2 and 3 decide whether new volume sticks"
+      ]
+    },
+    {
+      "id": "end",
+      "role": "end_page",
+      "status": "filled"
+    }
+  ],
+  "data_points": [
+    {
+      "id": "pl1",
+      "slide_id": "1",
+      "label": "FreshCart private-label share of sales",
+      "value": 0.18,
+      "unit": "%",
+      "period": "2025",
+      "source_id": "s1",
+      "excerpt": "Private label is 18% of our sales",
+      "locator": "Pasted research, bullet 1",
+      "used_in": "KPI tile 1, title"
+    },
+    {
+      "id": "us1",
+      "slide_id": "1",
+      "label": "US grocery average private-label share of sales",
+      "value": 0.26,
+      "unit": "%",
+      "period": "2025",
+      "source_id": "s1",
+      "excerpt": "26% for the US grocery average (2025)",
+      "locator": "Pasted research, bullet 1",
+      "used_in": "KPI tile 2, title"
+    },
+    {
+      "id": "gap1",
+      "slide_id": "1",
+      "label": "FreshCart vs. US average, private-label share",
+      "value": -8,
+      "unit": "pp",
+      "period": "2025",
+      "source_id": "s2",
+      "derived_from": [
+        "pl1",
+        "us1"
+      ],
+      "formula": "(0.18 − 0.26) × 100 = −8 pp",
+      "used_in": "KPI tile 3, title",
+      "calc": "(pl1 - us1) * 100"
+    },
+    {
+      "id": "upl1",
+      "slide_id": "2b",
+      "label": "Blended gross margin uplift if 8% of sales moves from national brands to private label",
+      "value": 0.72,
+      "unit": "pp",
+      "period": "at current margins",
+      "source_id": "s2",
+      "derived_from": [
+        "shf2b",
+        "mgd2"
+      ],
+      "formula": "8% of sales × 9 pp margin premium = 0.72 pp",
+      "used_in": "equation result, title",
+      "calc": "shf2b * mgd2",
+      "estimate": true,
+      "assumptions": [
+        "The shifted sales come from national brands in the same aisles, not from new shoppers or new spend",
+        "Private-label and national-brand gross margins stay at today's 38% and 29%",
+        "Total sales stay at today's level, so the uplift comes from the change in mix alone",
+        "Launch costs such as product development and packaging are not netted out; peers spent about $40M each (p. 8)"
+      ]
+    },
+    {
+      "id": "mg2a",
+      "slide_id": "2",
+      "label": "Private-label gross margin",
+      "value": 0.38,
+      "unit": "%",
+      "period": "current",
+      "source_id": "s1",
+      "excerpt": "Private-label gross margin is 38%",
+      "locator": "Pasted research, bullet 2",
+      "used_in": "panel 1: Private label"
+    },
+    {
+      "id": "mg2b",
+      "slide_id": "2",
+      "label": "National-brand gross margin",
+      "value": 0.29,
+      "unit": "%",
+      "period": "current",
+      "source_id": "s1",
+      "excerpt": "29% for national brands in our stores",
+      "locator": "Pasted research, bullet 2",
+      "used_in": "panel 1: National brands"
+    },
+    {
+      "id": "mgd2",
+      "slide_id": "2",
+      "label": "Gross-margin premium of private label",
+      "value": 9,
+      "unit": "pp",
+      "period": "current",
+      "source_id": "s2",
+      "derived_from": [
+        "mg2a",
+        "mg2b"
+      ],
+      "formula": "(0.38 − 0.29) × 100 = 9 pp",
+      "used_in": "panel 1 delta, title",
+      "calc": "(mg2a - mg2b) * 100"
+    },
+    {
+      "id": "gr2a",
+      "slide_id": "2",
+      "label": "FreshCart private-label sales growth",
+      "value": 0.09,
+      "unit": "%",
+      "period": "2022–25 CAGR",
+      "source_id": "s1",
+      "excerpt": "Our private-label sales grew 9% a year 2022–25",
+      "locator": "Pasted research, bullet 3",
+      "used_in": "panel 2: Private label"
+    },
+    {
+      "id": "gr2b",
+      "slide_id": "2",
+      "label": "FreshCart national-brand sales growth",
+      "value": 0.02,
+      "unit": "%",
+      "period": "2022–25 CAGR",
+      "source_id": "s1",
+      "excerpt": "national brands grew 2%",
+      "locator": "Pasted research, bullet 3",
+      "used_in": "panel 2: National brands"
+    },
+    {
+      "id": "grm2",
+      "slide_id": "2",
+      "label": "Private-label growth vs. national brands",
+      "value": 4.5,
+      "unit": "x",
+      "period": "2022–25",
+      "source_id": "s2",
+      "derived_from": [
+        "gr2a",
+        "gr2b"
+      ],
+      "formula": "0.09 / 0.02 = 4.5x",
+      "used_in": "panel 2 delta, title",
+      "calc": "gr2a / gr2b"
+    },
+    {
+      "id": "sv3a",
+      "slide_id": "3",
+      "label": "Shoppers who would buy more private label if quality matched",
+      "value": 0.64,
+      "unit": "%",
+      "period": "2025",
+      "source_id": "s1",
+      "excerpt": "64% would buy more private label if quality matched",
+      "locator": "Pasted research, bullet 4 (shopper survey, n=1,200)",
+      "used_in": "bar: Would buy more"
+    },
+    {
+      "id": "sv3b",
+      "slide_id": "3",
+      "label": "Shoppers who say our private label is hard to find in store",
+      "value": 0.41,
+      "unit": "%",
+      "period": "2025",
+      "source_id": "s1",
+      "excerpt": "41% say our private label is 'hard to find' in store",
+      "locator": "Pasted research, bullet 4 (shopper survey, n=1,200)",
+      "used_in": "bar: Hard to find"
+    },
+    {
+      "id": "n3",
+      "slide_id": "3",
+      "label": "Survey sample size",
+      "value": 1200,
+      "unit": "respondents",
+      "period": "2025",
+      "source_id": "s1",
+      "excerpt": "Shopper survey (n=1,200, 2025)",
+      "locator": "Pasted research, bullet 4",
+      "used_in": "unit line"
+    },
+    {
+      "id": "dy4",
+      "slide_id": "4",
+      "label": "Dairy private-label share",
+      "value": 0.31,
+      "unit": "%",
+      "period": "current",
+      "source_id": "s1",
+      "excerpt": "dairy private-label share is 31%",
+      "locator": "Pasted research, bullet 5",
+      "used_in": "bar: Dairy, title"
+    },
+    {
+      "id": "pl4",
+      "slide_id": "4",
+      "label": "FreshCart private-label share, all categories",
+      "value": 0.18,
+      "unit": "%",
+      "period": "2025",
+      "source_id": "s1",
+      "excerpt": "Private label is 18% of our sales",
+      "locator": "Pasted research, bullet 1",
+      "used_in": "bar: All categories"
+    },
+    {
+      "id": "sn4",
+      "slide_id": "4",
+      "label": "Snacks private-label share",
+      "value": 0,
+      "unit": "%",
+      "period": "current",
+      "source_id": "s1",
+      "excerpt": "we have no private label in snacks",
+      "locator": "Pasted research, bullet 5",
+      "used_in": "bar: Snacks"
+    },
+    {
+      "id": "fz4",
+      "slide_id": "4",
+      "label": "Frozen private-label share",
+      "value": 0,
+      "unit": "%",
+      "period": "current",
+      "source_id": "s1",
+      "excerpt": "we have no private label in ... frozen",
+      "locator": "Pasted research, bullet 5",
+      "used_in": "bar: Frozen"
+    },
+    {
+      "id": "us4",
+      "slide_id": "4",
+      "label": "US grocery average private-label share",
+      "value": 0.26,
+      "unit": "%",
+      "period": "2025",
+      "source_id": "s1",
+      "excerpt": "26% for the US grocery average (2025)",
+      "locator": "Pasted research, bullet 1",
+      "used_in": "benchmark bar"
+    },
+    {
+      "id": "ss4",
+      "slide_id": "4",
+      "label": "Snacks share of FreshCart sales",
+      "value": 0.07,
+      "unit": "%",
+      "period": "current",
+      "source_id": "s1",
+      "excerpt": "snacks (7% of sales)",
+      "locator": "Pasted research, bullet 5",
+      "used_in": "sidebar bullet text"
+    },
+    {
+      "id": "fs4",
+      "slide_id": "4",
+      "label": "Frozen share of FreshCart sales",
+      "value": 0.09,
+      "unit": "%",
+      "period": "current",
+      "source_id": "s1",
+      "excerpt": "frozen (9% of sales)",
+      "locator": "Pasted research, bullet 5",
+      "used_in": "sidebar bullet text"
+    },
+    {
+      "id": "pe5",
+      "slide_id": "5",
+      "label": "Peer private-label share reached",
+      "value": 0.3,
+      "unit": "%",
+      "period": "after 4–5 years",
+      "source_id": "s1",
+      "excerpt": "Two peers that pushed private label to 30% of sales",
+      "locator": "Pasted research, bullet 6",
+      "used_in": "impact tile 1, title"
+    },
+    {
+      "id": "pi5",
+      "slide_id": "5",
+      "label": "Peer investment in product development and packaging, each",
+      "value": 40,
+      "unit": "$M",
+      "period": "over 4–5 years",
+      "source_id": "s1",
+      "excerpt": "invested about $40M each in product development and packaging",
+      "locator": "Pasted research, bullet 6",
+      "used_in": "impact tile 2, title"
+    },
+    {
+      "id": "py5",
+      "slide_id": "5",
+      "label": "Years peers took (upper end of 4–5)",
+      "value": 5,
+      "unit": "years",
+      "period": "",
+      "source_id": "s1",
+      "excerpt": "took 4–5 years",
+      "locator": "Pasted research, bullet 6",
+      "used_in": "impact tile 3, title"
+    },
+    {
+      "id": "p2025",
+      "slide_id": "6",
+      "label": "FreshCart private-label share, 2025 actual",
+      "value": 0.18,
+      "unit": "%",
+      "period": "2025",
+      "source_id": "s1",
+      "excerpt": "Private label is 18% of our sales",
+      "locator": "Pasted research, bullet 1",
+      "used_in": "column: 2025"
+    },
+    {
+      "id": "p2026",
+      "slide_id": "6",
+      "label": "Projected private-label share at current supplier pace, 2026",
+      "value": 0.195,
+      "unit": "%",
+      "period": "2026",
+      "source_id": "s2",
+      "derived_from": [
+        "p2025",
+        "cap6"
+      ],
+      "formula": "0.18 + 1 × 0.015 = 0.195",
+      "used_in": "column: 2026",
+      "calc": "p2025 + 1 * cap6 / 100",
+      "estimate": true,
+      "assumptions": [
+        "Current co-manufacturers keep adding about 1.5 percentage points of share a year (supplier capacity in the research provided)",
+        "No new co-manufacturers or new categories are added",
+        "The US average stays at its 2025 level of 26%"
+      ]
+    },
+    {
+      "id": "p2027",
+      "slide_id": "6",
+      "label": "Projected private-label share at current supplier pace, 2027",
+      "value": 0.21,
+      "unit": "%",
+      "period": "2027",
+      "source_id": "s2",
+      "derived_from": [
+        "p2025",
+        "cap6"
+      ],
+      "formula": "0.18 + 2 × 0.015 = 0.21",
+      "used_in": "column: 2027",
+      "calc": "p2025 + 2 * cap6 / 100",
+      "estimate": true,
+      "assumptions": [
+        "Current co-manufacturers keep adding about 1.5 percentage points of share a year (supplier capacity in the research provided)",
+        "No new co-manufacturers or new categories are added",
+        "The US average stays at its 2025 level of 26%"
+      ]
+    },
+    {
+      "id": "p2028",
+      "slide_id": "6",
+      "label": "Projected private-label share at current supplier pace, 2028",
+      "value": 0.225,
+      "unit": "%",
+      "period": "2028",
+      "source_id": "s2",
+      "derived_from": [
+        "p2025",
+        "cap6"
+      ],
+      "formula": "0.18 + 3 × 0.015 = 0.225",
+      "used_in": "column: 2028",
+      "calc": "p2025 + 3 * cap6 / 100",
+      "estimate": true,
+      "assumptions": [
+        "Current co-manufacturers keep adding about 1.5 percentage points of share a year (supplier capacity in the research provided)",
+        "No new co-manufacturers or new categories are added",
+        "The US average stays at its 2025 level of 26%"
+      ]
+    },
+    {
+      "id": "p2029",
+      "slide_id": "6",
+      "label": "Projected private-label share at current supplier pace, 2029",
+      "value": 0.24,
+      "unit": "%",
+      "period": "2029",
+      "source_id": "s2",
+      "derived_from": [
+        "p2025",
+        "cap6"
+      ],
+      "formula": "0.18 + 4 × 0.015 = 0.24",
+      "used_in": "column: 2029",
+      "calc": "p2025 + 4 * cap6 / 100",
+      "estimate": true,
+      "assumptions": [
+        "Current co-manufacturers keep adding about 1.5 percentage points of share a year (supplier capacity in the research provided)",
+        "No new co-manufacturers or new categories are added",
+        "The US average stays at its 2025 level of 26%"
+      ]
+    },
+    {
+      "id": "p2030",
+      "slide_id": "6",
+      "label": "Projected private-label share at current supplier pace, 2030",
+      "value": 0.255,
+      "unit": "%",
+      "period": "2030",
+      "source_id": "s2",
+      "derived_from": [
+        "p2025",
+        "cap6"
+      ],
+      "formula": "0.18 + 5 × 0.015 = 0.255",
+      "used_in": "column: 2030",
+      "calc": "p2025 + 5 * cap6 / 100",
+      "estimate": true,
+      "assumptions": [
+        "Current co-manufacturers keep adding about 1.5 percentage points of share a year (supplier capacity in the research provided)",
+        "No new co-manufacturers or new categories are added",
+        "The US average stays at its 2025 level of 26%"
+      ]
+    },
+    {
+      "id": "p2031",
+      "slide_id": "6",
+      "label": "Projected private-label share at current supplier pace, 2031",
+      "value": 0.27,
+      "unit": "%",
+      "period": "2031",
+      "source_id": "s2",
+      "derived_from": [
+        "p2025",
+        "add6"
+      ],
+      "formula": "18% + 9 pp = 27%",
+      "used_in": "column: 2031",
+      "calc": "p2025 + add6 / 100",
+      "estimate": true,
+      "assumptions": [
+        "Current co-manufacturers keep adding about 1.5 percentage points of share a year (supplier capacity in the research provided)",
+        "No new co-manufacturers or new categories are added",
+        "The US average stays at its 2025 level of 26%"
+      ]
+    },
+    {
+      "id": "cap6",
+      "slide_id": "6",
+      "label": "Private-label share our current co-manufacturers can add per year",
+      "value": 1.5,
+      "unit": "pp",
+      "period": "per year",
+      "source_id": "s1",
+      "excerpt": "our current co-manufacturers can add about 1.5 points of private-label share per year",
+      "locator": "Pasted research, bullet 7",
+      "used_in": "sidebar bullet text, input to projection"
+    },
+    {
+      "id": "us6",
+      "slide_id": "6",
+      "label": "US grocery average private-label share",
+      "value": 0.26,
+      "unit": "%",
+      "period": "2025",
+      "source_id": "s1",
+      "excerpt": "26% for the US grocery average (2025)",
+      "locator": "Pasted research, bullet 1",
+      "used_in": "benchmark, title"
+    },
+    {
+      "id": "sf7",
+      "slide_id": "7",
+      "label": "Share of FreshCart sales in categories with no private label (snacks + frozen)",
+      "value": 0.16,
+      "unit": "%",
+      "period": "current",
+      "source_id": "s2",
+      "derived_from": [
+        "ss7",
+        "fs7"
+      ],
+      "formula": "0.07 + 0.09 = 0.16",
+      "used_in": "lever L1",
+      "calc": "ss7 + fs7"
+    },
+    {
+      "id": "ss7",
+      "slide_id": "7",
+      "label": "Snacks share of FreshCart sales",
+      "value": 0.07,
+      "unit": "%",
+      "period": "current",
+      "source_id": "s1",
+      "excerpt": "snacks (7% of sales)",
+      "locator": "Pasted research, bullet 5",
+      "used_in": "input to L1"
+    },
+    {
+      "id": "fs7",
+      "slide_id": "7",
+      "label": "Frozen share of FreshCart sales",
+      "value": 0.09,
+      "unit": "%",
+      "period": "current",
+      "source_id": "s1",
+      "excerpt": "frozen (9% of sales)",
+      "locator": "Pasted research, bullet 5",
+      "used_in": "input to L1"
+    },
+    {
+      "id": "sv7a",
+      "slide_id": "7",
+      "label": "Shoppers who would buy more private label if quality matched",
+      "value": 0.64,
+      "unit": "%",
+      "period": "2025",
+      "source_id": "s1",
+      "excerpt": "64% would buy more private label if quality matched",
+      "locator": "Pasted research, bullet 4",
+      "used_in": "lever L2"
+    },
+    {
+      "id": "sv7b",
+      "slide_id": "7",
+      "label": "Shoppers who say our private label is hard to find",
+      "value": 0.41,
+      "unit": "%",
+      "period": "2025",
+      "source_id": "s1",
+      "excerpt": "41% say our private label is 'hard to find' in store",
+      "locator": "Pasted research, bullet 4",
+      "used_in": "lever L3"
+    },
+    {
+      "id": "cap7",
+      "slide_id": "7",
+      "label": "Share current co-manufacturers can add per year",
+      "value": 1.5,
+      "unit": "pp",
+      "period": "per year",
+      "source_id": "s1",
+      "excerpt": "can add about 1.5 points of private-label share per year",
+      "locator": "Pasted research, bullet 7",
+      "used_in": "lever L4"
+    },
+    {
+      "id": "pi7",
+      "slide_id": "7",
+      "label": "Peer investment, each",
+      "value": 40,
+      "unit": "$M",
+      "period": "over 4–5 years",
+      "source_id": "s1",
+      "excerpt": "invested about $40M each",
+      "locator": "Pasted research, bullet 6",
+      "used_in": "bottom line text"
+    },
+    {
+      "id": "shf2b",
+      "slide_id": "2b",
+      "label": "Share of total sales moved from national brands to private label",
+      "value": 0.08,
+      "unit": "%",
+      "period": "at target",
+      "source_id": "s2",
+      "derived_from": [
+        "gap1"
+      ],
+      "calc": "-gap1 / 100",
+      "formula": "Gap to the US average: 8 pp of sales = 8% of total sales",
+      "used_in": "equation term 1"
+    },
+    {
+      "id": "imp4",
+      "slide_id": "4",
+      "label": "Private-label share of total sales added if snacks and frozen reach the US average",
+      "value": 4.16,
+      "unit": "pp",
+      "period": "at target",
+      "source_id": "s2",
+      "derived_from": [
+        "ss4",
+        "fs4",
+        "us4"
+      ],
+      "calc": "(ss4 + fs4) * us4 * 100",
+      "formula": "(7% + 9%) × 26% = 4.2 pp",
+      "estimate": true,
+      "assumptions": [
+        "Snacks and frozen reach the 26% US average share within their own categories",
+        "The two categories stay at 16% of our total sales",
+        "The rest of the range keeps today's private-label share"
+      ],
+      "used_in": "sidebar row 1"
+    },
+    {
+      "id": "cl4",
+      "slide_id": "4",
+      "label": "Share of the gap to the US average closed by snacks and frozen",
+      "value": 0.52,
+      "unit": "%",
+      "period": "at target",
+      "source_id": "s2",
+      "derived_from": [
+        "imp4",
+        "us4",
+        "pl4"
+      ],
+      "calc": "imp4 / ((us4 - pl4) * 100)",
+      "formula": "4.16 pp ÷ 8 pp = 52%",
+      "estimate": true,
+      "assumptions": [
+        "Snacks and frozen reach the 26% US average share within their own categories",
+        "The two categories stay at 16% of our total sales",
+        "The rest of the range keeps today's private-label share"
+      ],
+      "used_in": "sidebar row 2"
+    },
+    {
+      "id": "add6",
+      "slide_id": "6",
+      "label": "Private-label share added by current co-manufacturers, 2026–31",
+      "value": 9,
+      "unit": "pp",
+      "period": "2026–31",
+      "source_id": "s2",
+      "derived_from": [
+        "cap6"
+      ],
+      "calc": "6 * cap6",
+      "formula": "1.5 pp a year × 6 years = 9 pp",
+      "estimate": true,
+      "assumptions": [
+        "Current co-manufacturers keep adding about 1.5 percentage points of share a year (supplier capacity in the research provided)",
+        "No new co-manufacturers or new categories are added",
+        "The US average stays at its 2025 level of 26%"
+      ],
+      "used_in": "basis strip"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "kind": "user_provided",
+      "name": "FreshCart research provided by the user",
+      "input_id": "in-1"
+    },
+    {
+      "id": "s2",
+      "kind": "derived",
+      "name": "Team analysis of FreshCart research"
+    }
+  ],
+  "decision_audit": {
+    "constraints": [
+      {
+        "item": "Launch cost: peers spent about $40M each over several years",
+        "reflected": true,
+        "effect": "the plan budgets the same scale of investment; the peer case and the plan say so",
+        "slide_ids": [
+          "5",
+          "7"
+        ]
+      },
+      {
+        "item": "Current suppliers can add only about 1.5 percentage points of share a year",
+        "reflected": true,
+        "effect": "sets the five-year path to 26% and is why new supplier capacity is one of the four moves",
+        "slide_ids": [
+          "6",
+          "7"
+        ]
+      },
+      {
+        "item": "The 0.7-percentage-point margin gain is before launch costs",
+        "reflected": false,
+        "effect": "the margin slide says the gain is before launch costs; the deck does not net the $40M against it",
+        "slide_ids": [
+          "2b"
+        ]
+      }
+    ],
+    "alternatives": [
+      {
+        "option": "Grow private label only in the aisles where we already sell it, without entering snacks and frozen",
+        "verdict": "rejected",
+        "why": "snacks and frozen are sizable categories where we sell no private label, so most of the gap to 26% sits there",
+        "triage": "body",
+        "slide_ids": [
+          "4"
+        ]
+      }
+    ],
+    "failure_threshold": {
+      "driver": "private-label share added each year, set by supplier capacity",
+      "threshold": "below about 1.5 percentage points a year, 26% is not reached within five years",
+      "range": "base path 18% (2025) to 27% (2031) at 1.5 percentage points a year, from slide 6; low and high not sized",
+      "triage": "body",
+      "slide_ids": [
+        "6"
+      ]
+    },
+    "consistency": {
+      "headline": "FreshCart should raise private label to the US average of 26% within about five years",
+      "holds": true,
+      "fix": ""
+    },
+    "cases": {
+      "base": "share reaches 26% around 2030-31 and gross margin rises about 0.7 percentage points before launch costs",
+      "stress": "capacity adds half as much each year: about 22% by 2030 and roughly half the margin gain; still worth starting now",
+      "holds_in_stress": true,
+      "slide_ids": [
+        "2b",
+        "6"
+      ]
+    },
+    "gates": [
+      {
+        "metric": "private-label share of sales",
+        "threshold": "below 21% at the end of 2027 (the path on slide 6)",
+        "when": "annual plan review, end of 2027",
+        "response": "hold the frozen launch and fix supplier capacity first",
+        "slide_ids": [
+          "6",
+          "7"
+        ]
+      },
+      {
+        "metric": "co-manufacturer capacity under contract",
+        "threshold": "less than 1.5 percentage points of share a year by the end of 2026",
+        "when": "supplier review, Q4 2026",
+        "response": "add a second co-manufacturer before entering frozen",
+        "slide_ids": [
+          "7"
+        ]
+      }
+    ]
+  }
+}
