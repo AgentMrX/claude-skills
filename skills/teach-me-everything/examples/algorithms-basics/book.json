@@ -1,0 +1,265 @@
+{
+ "meta": {
+  "id": "algo-basics-sample",
+  "title": "Algorithm analysis basics",
+  "subtitle": "Growth rates, counting loop steps, insertion sort and the master theorem: a sample book made with the teach-me-everything skill.",
+  "subject": "Design and Analysis of Algorithms",
+  "audience": "First course in algorithms",
+  "language": "en",
+  "basedOn": "topic",
+  "purpose": "course",
+  "created": "2026-12-12",
+  "disclaimer": "Generated with AI from the sources listed. Check anything important against your course material."
+ },
+ "features": {
+  "levels": true,
+  "examples": true,
+  "stepByStep": true,
+  "linking": true,
+  "patterns": true,
+  "interactives": true,
+  "quizzes": true,
+  "flashcards": true,
+  "test": true,
+  "glance": true,
+  "citations": true,
+  "map": true
+ },
+ "levels": [
+  "simple",
+  "detailed",
+  "eli5"
+ ],
+ "settings": {
+  "minExamples": 3
+ },
+ "order": [
+  "growth-rates",
+  "counting-steps",
+  "insertion-sort",
+  "master-theorem"
+ ],
+ "sources": [
+  {
+   "id": "clrs",
+   "title": "Introduction to Algorithms, 4th edition",
+   "author": "Cormen, Leiserson, Rivest and Stein",
+   "year": "2022",
+   "url": "https://search.worldcat.org/title/Introduction-to-algorithms/oclc/1264174621",
+   "note": "MIT Press, ISBN 9780262046305. The standard textbook; chapter 3 covers asymptotic notation, chapter 4 recurrences."
+  },
+  {
+   "id": "nist-bigo",
+   "title": "big-O notation (Dictionary of Algorithms and Data Structures)",
+   "author": "NIST",
+   "url": "https://xlinux.nist.gov/dads//HTML/bigOnotation.html"
+  },
+  {
+   "id": "wiki-bigo",
+   "title": "Big O notation",
+   "author": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Big_O_notation"
+  },
+  {
+   "id": "wiki-ins",
+   "title": "Insertion sort",
+   "author": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Insertion_sort"
+  },
+  {
+   "id": "wiki-master",
+   "title": "Master theorem (analysis of algorithms)",
+   "author": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Master_theorem_(analysis_of_algorithms)"
+  }
+ ],
+ "test": {
+  "pattern": "custom",
+  "title": "Unit test paper (sample exam pattern)",
+  "durationMin": 30,
+  "instructions": [
+   "Section A: 8 objective questions, 1 mark each, **−0.25** for a wrong answer.",
+   "Section B: 4 numerical questions, 2 marks each, no negative marking.",
+   "Section C: 2 written questions, 5 marks each."
+  ],
+  "sections": [
+   {
+    "name": "Section A · Objective",
+    "types": [
+     "mcq",
+     "multi"
+    ],
+    "count": 8,
+    "marks": 1,
+    "negative": 0.25
+   },
+   {
+    "name": "Section B · Numerical",
+    "types": [
+     "numeric"
+    ],
+    "count": 4,
+    "marks": 2
+   },
+   {
+    "name": "Section C · Written",
+    "types": [
+     "short"
+    ],
+    "count": 2,
+    "marks": 5
+   }
+  ]
+ },
+ "bank": [
+  {
+   "topic": "growth-rates",
+   "type": "mcq",
+   "q": "With respect to Big-O, the running time with frequency count $6n^2 + 135$ is:",
+   "options": [
+    "$O(n^3)$",
+    "$\\Omega(n^3)$",
+    "$O(n^2)$",
+    "$O(135)$"
+   ],
+   "answer": 2,
+   "why": "The dominant term is $6n^2$; drop the 6 to get the tight bound $O(n^2)$.",
+   "wrong": [
+    "True but loose; the *most appropriate* (tight) bound is $O(n^2)$.",
+    "False: $n^2$ does not grow at least as fast as $n^3$.",
+    null,
+    "The constant term stops mattering for large $n$."
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "topic": "counting-steps",
+   "type": "mcq",
+   "q": "What is the order of this loop?\n\n`for (i = n; i >= 1; i = i / 2) statement;`",
+   "options": [
+    "$O(n)$",
+    "$O(\\log n)$",
+    "$O(n/2)$",
+    "$O(\\log \\log n)$"
+   ],
+   "answer": 1,
+   "why": "$i$ halves every pass: $n, n/2, n/4, \\dots, 1$, which takes about $\\log_2 n$ passes.",
+   "wrong": [
+    "Halving is logarithmic, not linear.",
+    null,
+    "Halving the *variable* is not the same as running $n/2$ times.",
+    "That needs $i = \\sqrt{i}$ each pass."
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "topic": "master-theorem",
+   "type": "mcq",
+   "q": "Solve $T(n) = T(n/2) + 1$.",
+   "options": [
+    "$\\Theta(1)$",
+    "$\\Theta(\\log n)$",
+    "$\\Theta(n)$",
+    "$\\Theta(n \\log n)$"
+   ],
+   "answer": 1,
+   "why": "$a = 1$, $b = 2$, $c = 0$: $b^c = 1 = a$, so Case 2 gives $\\Theta(n^0 \\log n) = \\Theta(\\log n)$. This is binary search.",
+   "wrong": [
+    "There are $\\log n$ levels, each costing 1.",
+    null,
+    "Only one subproblem per level, so the work does not add up to $n$.",
+    "Each level costs 1, not $n$."
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "topic": "insertion-sort",
+   "type": "mcq",
+   "q": "Which input makes insertion sort run in $O(n)$ time?",
+   "options": [
+    "Reverse-sorted",
+    "Already sorted",
+    "Random order",
+    "All elements different"
+   ],
+   "answer": 1,
+   "why": "On sorted input each key is compared once with its left neighbour and never shifted: $n - 1$ comparisons.",
+   "wrong": [
+    "Reverse-sorted is the worst case: $n(n-1)/2$ comparisons.",
+    null,
+    "Random order averages about $n^2/4$ comparisons.",
+    "Distinct values say nothing about order."
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "topic": "insertion-sort",
+   "type": "numeric",
+   "q": "How many comparisons does insertion sort make on an already sorted array of 10 elements?",
+   "answer": 9,
+   "tolerance": 0,
+   "why": "Each of the 9 keys (positions 2 to 10) is compared once with its left neighbour and stays put.",
+   "difficulty": "easy"
+  },
+  {
+   "topic": "counting-steps",
+   "type": "numeric",
+   "q": "How many times does the loop body run?\n\n```\na = 1\nwhile a < 1024:\n    a = a * 2\n```",
+   "answer": 10,
+   "tolerance": 0,
+   "why": "$a$ takes the values $1, 2, 4, \\dots, 512$ inside the loop: that is $2^0$ to $2^9$, so 10 passes. In general about $\\log_2 n$.",
+   "difficulty": "medium"
+  },
+  {
+   "topic": "counting-steps",
+   "type": "numeric",
+   "q": "For $n = 64$, how many times does `for (i = n; i >= 1; i = i / 2)` run (integer division)?",
+   "answer": 7,
+   "tolerance": 0,
+   "why": "$i = 64, 32, 16, 8, 4, 2, 1$: 7 values, which is $\\log_2 64 + 1$.",
+   "difficulty": "medium"
+  },
+  {
+   "topic": "master-theorem",
+   "type": "numeric",
+   "q": "$T(n) = 4T(n/2) + n$ solves to $\\Theta(n^k)$. What is $k$?",
+   "answer": 2,
+   "tolerance": 0,
+   "why": "$a = 4 > b^c = 2^1 = 2$, so Case 1: $n^{\\log_2 4} = n^2$.",
+   "difficulty": "medium"
+  },
+  {
+   "topic": "insertion-sort",
+   "type": "short",
+   "q": "Trace insertion sort on $5, 2, 4, 6, 1, 3$. Write the array after every pass.",
+   "model": "Pass 1 (key 2): 2 5 4 6 1 3\n\nPass 2 (key 4): 2 4 5 6 1 3\n\nPass 3 (key 6): 2 4 5 6 1 3 (no shift)\n\nPass 4 (key 1): 1 2 4 5 6 3\n\nPass 5 (key 3): 1 2 3 4 5 6",
+   "points": [
+    "Pass 1 and 2 correct",
+    "Pass 3 shows that 6 does not move",
+    "Pass 4 moves 1 to the front",
+    "Pass 5 gives the sorted array"
+   ],
+   "marks": 5
+  },
+  {
+   "topic": "master-theorem",
+   "type": "mcq",
+   "q": "Which recurrence describes merge sort?",
+   "options": [
+    "$T(n) = T(n-1) + n$",
+    "$T(n) = 2T(n/2) + n$",
+    "$T(n) = 2T(n-1) + 1$",
+    "$T(n) = T(n/2) + 1$"
+   ],
+   "answer": 1,
+   "why": "Merge sort splits into 2 halves and merges in linear time.",
+   "wrong": [
+    "That is insertion-sort-like recursion (one element at a time).",
+    null,
+    "That is Tower of Hanoi.",
+    "That is binary search."
+   ],
+   "difficulty": "easy"
+  }
+ ]
+}

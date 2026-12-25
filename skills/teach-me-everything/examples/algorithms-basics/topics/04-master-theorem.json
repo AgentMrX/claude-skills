@@ -1,0 +1,308 @@
+{
+ "id": "master-theorem",
+ "title": "Recurrences and the master theorem",
+ "uses": [
+  "growth-rates",
+  "counting-steps"
+ ],
+ "summary": "Solve divide-and-conquer recurrences $T(n) = aT(n/b) + f(n)$ in three lines.",
+ "minutes": 25,
+ "goals": [
+  "Read $a$, $b$ and $f(n)$ off a recurrence",
+  "Pick the right case by comparing $a$ with $b^c$",
+  "Know when the master theorem does not apply"
+ ],
+ "blocks": [
+  {
+   "type": "text",
+   "simple": "A divide-and-conquer algorithm splits a problem of size $n$ into $a$ smaller problems of size $n/b$, solves them recursively, and spends $f(n)$ extra work splitting and combining. Its running time satisfies a **recurrence** [^wiki-master]:",
+   "detailed": "A divide-and-conquer algorithm splits a problem of size $n$ into $a$ subproblems of size $n/b$, solves each recursively, and spends $f(n)$ time dividing and combining. Its running time satisfies the recurrence below. The **master theorem** solves it by comparing $f(n)$ with $n^{\\log_b a}$, the total work done at the leaves of the recursion tree [^wiki-master] [^clrs:Ch. 4].",
+   "eli5": "You have a giant pizza to cut for a party. You cut it into pieces, then ask friends to cut *their* pieces smaller, and so on. The master theorem tells you whether most of the work happens at the start (the first big cut), at the end (lots of tiny cuts), or is spread evenly."
+  },
+  {
+   "type": "math",
+   "id": "form",
+   "label": "general form",
+   "tex": "T(n) = a\\,T\\!\\left(\\frac{n}{b}\\right) + f(n), \\qquad a \\ge 1,\\ b > 1",
+   "say": "T of n equals a times T of n over b, plus f of n, where a is at least 1 and b is greater than 1"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Symbol",
+    "Meaning",
+    "Merge sort"
+   ],
+   "rows": [
+    [
+     "$a$",
+     "number of subproblems",
+     "2"
+    ],
+    [
+     "$b$",
+     "factor the size shrinks by",
+     "2"
+    ],
+    [
+     "$f(n)$",
+     "work to split and combine",
+     "$n$ (merging)"
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "The three cases (for $f(n) = \\Theta(n^c)$)"
+  },
+  {
+   "type": "table",
+   "id": "cases",
+   "head": [
+    "Case",
+    "Condition",
+    "Answer",
+    "Who wins"
+   ],
+   "rows": [
+    [
+     "1",
+     "$c < \\log_b a$  (same as $a > b^c$)",
+     "$\\Theta(n^{\\log_b a})$",
+     "the leaves"
+    ],
+    [
+     "2",
+     "$c = \\log_b a$  (same as $a = b^c$)",
+     "$\\Theta(n^c \\log n)$",
+     "a tie: every level"
+    ],
+    [
+     "3",
+     "$c > \\log_b a$  (same as $a < b^c$)",
+     "$\\Theta(n^c)$",
+     "the root"
+    ]
+   ]
+  },
+  {
+   "type": "widget",
+   "widget": "master-tree",
+   "title": "Play with $a$, $b$ and $c$",
+   "props": {
+    "a": 2,
+    "b": 2,
+    "c": 1
+   },
+   "caption": "The bars show how the cost of each level of the recursion tree compares with the top level. Shrinking bars mean the root wins (Case 3), growing bars mean the leaves win (Case 1), equal bars mean Case 2."
+  },
+  {
+   "type": "callout",
+   "kind": "trick",
+   "title": "Skip the logarithm",
+   "text": "Instead of computing $\\log_b a$, compare $a$ with $b^c$. $a > b^c$ → Case 1; $a = b^c$ → Case 2; $a < b^c$ → Case 3. For $9T(n/3) + n$: $9 > 3^1$, so Case 1.",
+   "glance": "Compare $a$ with $b^c$: bigger → Case 1, equal → Case 2, smaller → Case 3."
+  },
+  {
+   "type": "callout",
+   "kind": "mistake",
+   "title": "When it does not apply",
+   "text": "The size must shrink by **division**. $T(n) = T(n-1) + n$ or $2T(n-1) + 1$ shrink by subtraction: use substitution instead. Two different sizes like $T(n/3) + T(2n/3) + n$ need the recursion-tree method."
+  },
+  {
+   "type": "details",
+   "summary": "Go deeper: the extended Case 2 with logs",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "If $f(n) = \\Theta(n^{\\log_b a} \\log^k n)$ with $k \\ge 0$, then $T(n) = \\Theta(n^{\\log_b a} \\log^{k+1} n)$: multiply by one more $\\log n$ [^wiki-master]. Example: $2T(n/2) + n\\log n$ has $a = b^c = 2$, $k = 1$, so $T(n) = \\Theta(n \\log^2 n)$."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": "Merge sort",
+   "difficulty": "basic",
+   "problem": "Solve $T(n) = 2T(n/2) + n$.",
+   "steps": [
+    {
+     "text": "Read off $a = 2$, $b = 2$, $f(n) = n$, so $c = 1$.",
+     "uses": [
+      "master-theorem#form"
+     ]
+    },
+    {
+     "text": "Compare $a = 2$ with $b^c = 2^1 = 2$: equal, so **Case 2**.",
+     "why": "Equal means every level of the recursion tree does the same amount of work, $n$."
+    },
+    {
+     "text": "Case 2 answer: $\\Theta(n^c \\log n) = \\Theta(n \\log n)$.",
+     "uses": [
+      "growth-rates"
+     ]
+    }
+   ],
+   "answer": "$\\Theta(n \\log n)$"
+  },
+  {
+   "title": "The root wins",
+   "difficulty": "standard",
+   "problem": "Solve $T(n) = 16T(n/4) + 5n^3$.",
+   "steps": [
+    {
+     "text": "$a = 16$, $b = 4$, $f(n) = 5n^3$, so $c = 3$ (the 5 is a constant factor)."
+    },
+    {
+     "text": "$b^c = 4^3 = 64$, and $a = 16 < 64$, so **Case 3**.",
+     "why": "Equivalently $\\log_4 16 = 2 < 3$."
+    },
+    {
+     "text": "Regularity check: $a f(n/b) = 16 \\cdot 5 (n/4)^3 = \\frac{16}{64} \\cdot 5n^3 = \\frac{1}{4} f(n)$, and $\\frac14 < 1$ ✓",
+     "why": "Case 3 needs each level to cost a constant fraction less than the level above. For polynomial $f$ this always holds, but exams like you to show it."
+    },
+    {
+     "text": "Answer: $\\Theta(f(n)) = \\Theta(n^3)$."
+    }
+   ],
+   "answer": "$\\Theta(n^3)$"
+  },
+  {
+   "title": "The leaves win",
+   "difficulty": "exam",
+   "problem": "Solve $T(n) = 9T(n/3) + n$, and explain which part of the recursion tree dominates.",
+   "steps": [
+    {
+     "text": "$a = 9$, $b = 3$, $c = 1$. Compare $a = 9$ with $b^c = 3$: $9 > 3$, so **Case 1**."
+    },
+    {
+     "text": "Compute the leaf exponent: $\\log_3 9 = 2$, so the answer is $\\Theta(n^2)$.",
+     "why": "$3^2 = 9$."
+    },
+    {
+     "text": "Level $i$ of the tree has $9^i$ nodes of size $n/3^i$, costing $9^i \\cdot n/3^i = 3^i n$ in total. The cost **triples** every level, so the bottom level dominates.",
+     "why": "A growing geometric series is dominated by its last term."
+    },
+    {
+     "text": "Since $n^2$ grows faster than the root's $n$, the leaves decide the answer.",
+     "uses": [
+      "growth-rates#order"
+     ]
+    }
+   ],
+   "answer": "$\\Theta(n^2)$: the leaves dominate."
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "q": "Solve $T(n) = 7T(n/7) + n$.",
+   "options": [
+    "$\\Theta(n)$",
+    "$\\Theta(n \\log n)$",
+    "$\\Theta(n^2)$",
+    "$\\Theta(n^7)$"
+   ],
+   "answer": 1,
+   "why": "$a = 7 = b^c = 7^1$: Case 2, so $\\Theta(n \\log n)$.",
+   "wrong": [
+    "Misses the $\\log n$ levels that each cost $n$.",
+    null,
+    "Each level costs exactly $n$; nothing is quadratic.",
+    "$a$ is the number of subproblems, not an exponent."
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "type": "mcq",
+   "q": "Solve $T(n) = 8T(n/2) + n^3$.",
+   "options": [
+    "$\\Theta(n^3)$",
+    "$\\Theta(n^3 \\log n)$",
+    "$\\Theta(n^4)$",
+    "$\\Theta(n^2)$"
+   ],
+   "answer": 1,
+   "why": "$a = 8$ and $b^c = 2^3 = 8$: equal, Case 2, $\\Theta(n^3 \\log n)$.",
+   "wrong": [
+    "That would be Case 3, but $a$ equals $b^c$ here.",
+    null,
+    "No case produces $n^4$ here.",
+    "$n^{\\log_2 8} = n^3$, not $n^2$."
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "type": "numeric",
+   "q": "$T(n) = 8T(n/2) + n^2$ solves to $\\Theta(n^k)$. What is $k$?",
+   "answer": 3,
+   "tolerance": 0,
+   "why": "$a = 8 > b^c = 4$: Case 1, $n^{\\log_2 8} = n^3$.",
+   "difficulty": "medium"
+  },
+  {
+   "type": "mcq",
+   "q": "Which recurrence can the master theorem **not** solve?",
+   "options": [
+    "$T(n) = 2T(n/2) + n$",
+    "$T(n) = T(n/2) + 1$",
+    "$T(n) = T(n-1) + 1$",
+    "$T(n) = 4T(n/2) + n^2$"
+   ],
+   "answer": 2,
+   "why": "In $T(n-1)$ the size shrinks by subtraction, not division by $b > 1$.",
+   "wrong": [
+    "Merge sort: Case 2.",
+    "Binary search: Case 2.",
+    null,
+    "$a = 4 = 2^2$: Case 2."
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "type": "short",
+   "q": "Using the recursion tree, explain why Case 2 has an extra $\\log n$ factor.",
+   "model": "In Case 2, $a = b^c$, so every level of the recursion tree does the same amount of work: level $i$ has $a^i$ nodes, each costing $(n/b^i)^c$, and $a^i / b^{ic} = 1$. The tree has about $\\log_b n$ levels, so the total is $f(n)$ times $\\log_b n$, which is $\\Theta(n^c \\log n)$.",
+   "points": [
+    "Every level costs the same (about $f(n)$)",
+    "There are about $\\log_b n$ levels",
+    "Total = level cost × number of levels"
+   ]
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "Master theorem form",
+   "back": "$T(n) = aT(n/b) + f(n)$ with $a \\ge 1$, $b > 1$."
+  },
+  {
+   "front": "Quick case test with $f(n) = n^c$",
+   "back": "$a > b^c$ → Case 1 $\\Theta(n^{\\log_b a})$. $a = b^c$ → Case 2 $\\Theta(n^c\\log n)$. $a < b^c$ → Case 3 $\\Theta(n^c)$."
+  },
+  {
+   "front": "$T(n) = 2T(n/2) + n$",
+   "back": "$\\Theta(n \\log n)$ (merge sort, Case 2)."
+  },
+  {
+   "front": "Can the master theorem solve $T(n) = T(n-1) + n$?",
+   "back": "No: the size shrinks by subtraction. Use substitution: $\\Theta(n^2)$."
+  }
+ ],
+ "keyPoints": [
+  "Read off $a$, $b$, $c$; compare $a$ with $b^c$.",
+  "Case 1 leaves win: $n^{\\log_b a}$. Case 2 tie: $n^c \\log n$. Case 3 root wins: $n^c$.",
+  "Only for sizes that shrink by division, with equal-sized subproblems.",
+  "Extended Case 2: $f = n^{\\log_b a}\\log^k n$ gives one extra $\\log n$."
+ ],
+ "formulas": [
+  {
+   "tex": "T(n) = aT(n/b) + f(n)",
+   "label": "master form"
+  },
+  {
+   "tex": "a \\gtreqless b^c \\Rightarrow \\text{Case } 1, 2, 3",
+   "say": "a greater than, equal to, or less than b to the power c gives Case 1, 2 or 3",
+   "label": "quick test"
+  }
+ ]
+}

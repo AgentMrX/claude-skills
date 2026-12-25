@@ -1,0 +1,371 @@
+{
+ "id": "insertion-sort",
+ "title": "Insertion sort",
+ "uses": [
+  "counting-steps",
+  "growth-rates"
+ ],
+ "summary": "Sort like you sort playing cards: take the next card and slide it left past every bigger one.",
+ "minutes": 20,
+ "goals": [
+  "Trace insertion sort pass by pass, the way exams ask",
+  "Count comparisons and shifts in the best and worst case",
+  "Explain why it is stable, in-place and adaptive"
+ ],
+ "blocks": [
+  {
+   "type": "text",
+   "simple": "Insertion sort keeps a **sorted part** at the left of the array. On each pass it takes the next element (the **key**) and shifts every bigger element of the sorted part one place right, then drops the key into the gap [^wiki-ins].",
+   "detailed": "Insertion sort keeps a **sorted part** $A[1..i-1]$ at the left. Pass $i$ saves $A[i]$ as the **key**, then walks left with $j$, shifting each element bigger than the key one place right. When it meets an element that is not bigger (or runs off the start), the gap is at $j + 1$ and the key goes there. After pass $i$ the first $i$ elements are sorted. That statement is the **loop invariant**, and it is how you prove the algorithm correct [^clrs:Ch. 2].",
+   "eli5": "You are holding some cards in order. Someone hands you a new card. You slide it in from the right, moving past every card that is bigger, until it fits. Do that for every new card and your whole hand ends up sorted."
+  },
+  {
+   "type": "code",
+   "lang": "pseudo",
+   "title": "1-based, as in most textbooks",
+   "code": "Algorithm INSERTION-SORT(A, n)\n  for i ← 2 to n do\n    key ← A[i];  j ← i − 1\n    while j ≥ 1 and A[j] > key do\n      A[j+1] ← A[j];  j ← j − 1\n    A[j+1] ← key"
+  },
+  {
+   "type": "widget",
+   "widget": "stepper",
+   "id": "ins-sim",
+   "title": "Step through it",
+   "props": {
+    "recorder": "insertion",
+    "view": "bars",
+    "base": 1,
+    "code": [
+     "Algorithm INSERTION-SORT(A, n)",
+     "  for i ← 2 to n do",
+     "    key ← A[i];  j ← i − 1",
+     "    while j ≥ 1 and A[j] > key do",
+     "      A[j+1] ← A[j];  j ← j − 1",
+     "    A[j+1] ← key"
+    ],
+    "inputs": [
+     {
+      "name": "values",
+      "label": "Values (numbers, or one word)",
+      "type": "list",
+      "value": "4 3 2 10 12 1 5 6",
+      "grow": true
+     },
+     {
+      "name": "order",
+      "label": "Order",
+      "type": "select",
+      "options": [
+       {
+        "value": "asc",
+        "label": "Ascending"
+       },
+       {
+        "value": "desc",
+        "label": "Descending"
+       }
+      ],
+      "value": "asc"
+     }
+    ],
+    "presets": [
+     {
+      "label": "4 3 2 10 12 1 5 6",
+      "values": {
+       "values": "4 3 2 10 12 1 5 6",
+       "order": "asc"
+      }
+     },
+     {
+      "label": "34 8 64 51 32 21",
+      "values": {
+       "values": "34 8 64 51 32 21",
+       "order": "asc"
+      }
+     },
+     {
+      "label": "Worst case: 8 7 6 5 4 3 2 1",
+      "values": {
+       "values": "8 7 6 5 4 3 2 1",
+       "order": "asc"
+      }
+     },
+     {
+      "label": "Best case: 1 2 3 4 5 6",
+      "values": {
+       "values": "1 2 3 4 5 6",
+       "order": "asc"
+      }
+     },
+     {
+      "label": "A word: EDUCATION",
+      "values": {
+       "values": "EDUCATION",
+       "order": "asc"
+      }
+     },
+     {
+      "label": "Descending: 3 9 6 5 23 14 2 7 1",
+      "values": {
+       "values": "3 9 6 5 23 14 2 7 1",
+       "order": "desc"
+      }
+     }
+    ],
+    "traceHead": [
+     "Pass",
+     "Key",
+     "Array after the pass"
+    ]
+   },
+   "caption": "Press Play, or use the ▶ button (or the arrow keys) to step. The highlighted pseudocode line is the one running; the table grows into the answer you would write in an exam."
+  },
+  {
+   "type": "callout",
+   "kind": "exam",
+   "text": "When asked to *show the passes*, write the array after every pass and mark the sorted part, exactly like the trace table above. State the key for each pass.",
+   "glance": "Show every pass: the key, and the array after the pass with the sorted part marked."
+  },
+  {
+   "type": "table",
+   "id": "cases",
+   "head": [
+    "Case",
+    "Input",
+    "Comparisons",
+    "Growth"
+   ],
+   "rows": [
+    [
+     "Best",
+     "already sorted",
+     "$n - 1$",
+     "$O(n)$"
+    ],
+    [
+     "Worst",
+     "reverse sorted",
+     "$\\frac{n(n-1)}{2}$",
+     "$O(n^2)$"
+    ],
+    [
+     "Average",
+     "random",
+     "$\\approx \\frac{n^2}{4}$",
+     "$O(n^2)$"
+    ]
+   ],
+   "caption": "The worst case is the triangle sum from [[counting-steps#triangle]]: key $i$ is compared with all $i - 1$ elements before it."
+  },
+  {
+   "type": "text",
+   "only": [
+    "detailed"
+   ],
+   "text": "**Why the worst case is $n(n-1)/2$.** On reverse-sorted input, pass $i$ compares the key with every one of the $i - 1$ elements to its left and shifts all of them. Summing over $i = 2, \\dots, n$ gives $1 + 2 + \\dots + (n-1) = \\frac{n(n-1)}{2}$. The best case does one comparison per pass and no shifts: $n - 1$ comparisons."
+  },
+  {
+   "type": "list",
+   "items": [
+    "**In-place:** only a few extra variables, $O(1)$ extra memory.",
+    "**Stable:** equal elements keep their order, because we only shift elements that are *strictly* bigger.",
+    "**Adaptive:** nearly sorted input is fast; each element moves only a little.",
+    "**Online:** it can sort data as it arrives."
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "pattern",
+   "title": "Nearly sorted → insertion sort",
+   "text": "If a question describes a list that is *almost sorted* or *sorted with a few new elements at the end*, insertion sort is the answer: it costs close to $O(n)$ there."
+  },
+  {
+   "type": "callout",
+   "kind": "mistake",
+   "text": "After the `while` loop the gap is at $A[j+1]$, not $A[j]$. Writing `A[j] ← key` overwrites the wrong cell.",
+   "glance": "Key goes into $A[j+1]$, not $A[j]$."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Show every pass",
+   "difficulty": "basic",
+   "problem": "Show the array after each pass of insertion sort on $9, 7, 4, 2, 1$.",
+   "steps": [
+    {
+     "text": "Pass 1, key 7: 7 is smaller than 9, shift 9 → **7 9** 4 2 1"
+    },
+    {
+     "text": "Pass 2, key 4: shift 9 and 7 → **4 7 9** 2 1"
+    },
+    {
+     "text": "Pass 3, key 2: shift 9, 7 and 4 → **2 4 7 9** 1"
+    },
+    {
+     "text": "Pass 4, key 1: shift all four → **1 2 4 7 9**",
+     "why": "Reverse-sorted input: every key travels all the way to the front. This is the worst case."
+    }
+   ],
+   "answer": "79421 → 47921 → 24791 → 12479 (4 passes for 5 elements)"
+  },
+  {
+   "title": "Count the comparisons",
+   "difficulty": "standard",
+   "problem": "How many comparisons $A[j] > key$ does insertion sort make on $34, 8, 64, 51, 32, 21$?",
+   "steps": [
+    {
+     "text": "Pass 1 (key 8): compare with 34 → **1**. Array: 8 34 64 51 32 21"
+    },
+    {
+     "text": "Pass 2 (key 64): compare with 34, not bigger, stop → **1**. Array unchanged."
+    },
+    {
+     "text": "Pass 3 (key 51): compare with 64 (shift), then 34 (stop) → **2**. Array: 8 34 51 64 32 21"
+    },
+    {
+     "text": "Pass 4 (key 32): compare with 64, 51, 34 (shift each), then 8 (stop) → **4**. Array: 8 32 34 51 64 21"
+    },
+    {
+     "text": "Pass 5 (key 21): compare with 64, 51, 34, 32 (shift each), then 8 (stop) → **5**. Array: 8 21 32 34 51 64"
+    },
+    {
+     "text": "Total: $1 + 1 + 2 + 4 + 5 = 13$ comparisons (and 9 shifts).",
+     "why": "A pass makes one comparison per shift, plus one more when it stops at an element that is not bigger (unless it reaches the start)."
+    }
+   ],
+   "answer": "13 comparisons",
+   "check": "Load this array in the simulator above: the Comparisons counter ends at 13."
+  },
+  {
+   "title": "Worst case formula",
+   "difficulty": "exam",
+   "problem": "Derive the worst-case number of comparisons for insertion sort on $n$ elements, and evaluate it for $n = 8$.",
+   "steps": [
+    {
+     "text": "The worst case is reverse-sorted input: key $i$ (for $i = 2, \\dots, n$) is compared with all $i - 1$ elements before it."
+    },
+    {
+     "text": "Add the passes:",
+     "tex": "1 + 2 + \\dots + (n-1) = \\frac{(n-1)n}{2}",
+     "uses": [
+      "counting-steps#triangle"
+     ]
+    },
+    {
+     "text": "For $n = 8$: $\\frac{7 \\cdot 8}{2} = 28$.",
+     "why": "Plug in $n = 8$."
+    },
+    {
+     "text": "As a growth rate this is $O(n^2)$.",
+     "uses": [
+      "growth-rates"
+     ]
+    }
+   ],
+   "answer": "$\\frac{n(n-1)}{2}$; for $n = 8$ that is 28 comparisons, $O(n^2)$."
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "q": "What does $34, 8, 64, 51, 32, 21$ look like after the **second** pass of insertion sort?",
+   "options": [
+    "8, 34, 64, 51, 32, 21",
+    "8, 34, 51, 64, 32, 21",
+    "8, 21, 32, 34, 51, 64",
+    "34, 8, 64, 51, 32, 21"
+   ],
+   "answer": 0,
+   "why": "Pass 1 inserts 8 before 34. Pass 2 inserts 64, which is already bigger than 34, so nothing moves.",
+   "wrong": [
+    null,
+    "That is after pass 3 (51 inserted).",
+    "That is the final sorted array.",
+    "That is the original array."
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "type": "mcq",
+   "q": "Best-case and worst-case time of insertion sort, respectively?",
+   "options": [
+    "$O(n^2)$, $O(\\log n)$",
+    "$O(\\log n)$, $O(n^2)$",
+    "$O(n)$, $O(n^2)$",
+    "$O(1)$, $O(n)$"
+   ],
+   "answer": 2,
+   "why": "Sorted input: one comparison per element, $O(n)$. Reverse input: $n(n-1)/2$ comparisons, $O(n^2)$.",
+   "wrong": [
+    "Reversed, and the worst case cannot be logarithmic.",
+    "Even the best case must look at all $n$ elements.",
+    null,
+    "Even the best case scans all $n$ elements, and the worst case is quadratic."
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "type": "numeric",
+   "q": "How many **shifts** does insertion sort make on $5, 4, 3, 2, 1$?",
+   "answer": 10,
+   "tolerance": 0,
+   "why": "Reverse-sorted: pass $i$ shifts all $i - 1$ earlier elements: $1 + 2 + 3 + 4 = 10$.",
+   "difficulty": "medium"
+  },
+  {
+   "type": "mcq",
+   "q": "After the `while` loop ends, where does the key go?",
+   "options": [
+    "$A[j]$",
+    "$A[j+1]$",
+    "$A[i]$",
+    "$A[1]$"
+   ],
+   "answer": 1,
+   "why": "The loop stops when $A[j]$ is not bigger than the key (or $j = 0$), so the empty slot is just to its right: $A[j+1]$.",
+   "wrong": [
+    "That overwrites an element that is not bigger than the key.",
+    null,
+    "$A[i]$ may already hold a shifted element.",
+    "Only true if the key is the smallest so far."
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "type": "truefalse",
+   "q": "Insertion sort is stable.",
+   "answer": true,
+   "why": "It only shifts elements that are **strictly** bigger than the key, so equal elements never jump over each other.",
+   "difficulty": "easy"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "Insertion sort: best, average, worst",
+   "back": "$O(n)$, $O(n^2)$, $O(n^2)$."
+  },
+  {
+   "front": "Worst-case comparisons of insertion sort",
+   "back": "$\\frac{n(n-1)}{2}$ (reverse-sorted input)."
+  },
+  {
+   "front": "Is insertion sort stable? In-place?",
+   "back": "Stable **and** in-place."
+  },
+  {
+   "front": "When is insertion sort the best choice?",
+   "back": "Small or **nearly sorted** data: it is adaptive."
+  }
+ ],
+ "keyPoints": [
+  "Keep a sorted part; insert each key by shifting bigger elements right.",
+  "Best $O(n)$ (sorted), worst $O(n^2)$ (reverse), average $O(n^2)$.",
+  "Stable, in-place, adaptive and online.",
+  "Exam traces: the array after every pass, with the key."
+ ],
+ "formulas": [
+  {
+   "tex": "C_{\\text{worst}}(n) = \\frac{n(n-1)}{2}",
+   "label": "worst-case comparisons"
+  }
+ ]
+}
