@@ -1,0 +1,71 @@
+{
+"format": "illustrate/1",
+"starter": "hand-pump",
+"orientation": "upright",
+"meta": {
+  "title": "[Name of the machine]",
+  "intro": "A [name of the machine] is [what it is, in a few plain words]. [Then the one idea of how it works, warm and direct, as if you told it to a child.]",
+  "drawingLabel": "[One sentence that describes the drawing for a screen reader.]"},
+"cut": {"layers": {"barrel": [-85, 30]}},
+"motion": {
+  "drive": {"name": "Pumping", "kind": "switch", "idle": 0.5, "start": 0.7, "labels": ["Stop", "Pump"]},
+  "quantities": {
+    "on": {"type": "table", "of": "drive", "points": [[0, 0], [0.4, 0], [0.5, 1], [1, 1]]},
+    "way": {"type": "state", "start": 1},
+    "lift": {"type": "mul", "of": ["on", "way"]},
+    "h": {"type": "lag", "target": "lift", "up": 0.7, "down": 0.7},
+    "push": {"type": "sum", "terms": [["on", 1], ["lift", -1]]},
+    "low": {"type": "table", "of": "h", "points": [[0, 1], [1, 0]]},
+    "squeeze": {"type": "mul", "of": ["push", "low"]},
+    "open": {"type": "table", "of": "squeeze", "points": [[0, 0], [0.55, 0], [0.75, 1], [1, 1]]}},
+  "events": [{"when": "h", "above": 0.93, "set": {"way": 0}}, {"when": "h", "below": 0.07, "set": {"way": 1}}],
+  "running": "on",
+  "gauges": [{"name": "Air pressure", "of": "squeeze"}]},
+"parts": [
+  {"id": "handle", "name": "Handle", "move": {"by": "h", "shift": [0, 8.4]}, "shapes": [
+    {"type": "cylinder", "name": "rod", "at": [0, 3.9, 0], "anchor": "base", "radius": 0.36, "length": 13.2, "material": "polished"},
+    {"type": "cylinder", "name": "grip", "at": [0, 17.1, 90], "axis": "radial", "radius": 0.6, "length": 7, "material": "wood"}]},
+  {"id": "piston", "name": "Piston", "move": {"by": "h", "shift": [0, 8.4]}, "shapes": [
+    {"type": "revolve", "name": "cup", "profile": [[1.7, 2.9], [1.7, 3.7], [0, 3.7], [0, 3.4], [1.35, 3.4], [1.45, 2.9]], "whole": true, "clip": "barrel", "material": "rubber"},
+    {"type": "cylinder", "name": "washer", "at": [0, 3.85, 0], "radius": 1.2, "length": 0.4, "material": "brass"}]},
+  {"id": "barrel", "name": "Barrel", "shapes": [
+    {"type": "revolve", "name": "tube", "profile": [[0, 0.5], [2, 0.5], [2, 15], [1.72, 15], [1.72, 0.9], [0, 0.9]], "layer": "barrel", "material": "paint-red"},
+    {"type": "revolve", "name": "seat", "profile": [[0.6, 2.2], [1.8, 2.2], [1.8, 2.6], [0.6, 2.6]], "layer": "barrel", "material": "casing"},
+    {"type": "revolve", "name": "cap", "profile": [[0.42, 14.7], [2.25, 14.7], [2.25, 15.6], [0.42, 15.6]], "layer": "barrel", "material": "plastic-black"},
+    {"type": "charge", "name": "air", "link": "piston", "side": "below", "r": 1.68, "crown": 3.4, "bottom": 2.6, "by": "squeeze", "clip": "barrel", "states": [[0, "air", 0.12], [1, "squeezed", 0.9]]}]},
+  {"id": "valve", "name": "Valve", "move": {"by": "open", "shift": [0, -0.5]}, "shapes": [
+    {"type": "cylinder", "name": "disc", "at": [0, 2.02, 0], "radius": 0.95, "length": 0.36, "material": "brass"}]},
+  {"id": "spring", "name": "Spring", "shapes": [
+    {"type": "coil", "name": "spring", "from": 0.9, "to": 1.85, "r": 0.55, "turns": 3, "wire": 0.06, "squeeze": "valve", "material": "polished"}]},
+  {"id": "foot", "name": "Foot plate", "shapes": [
+    {"type": "plate", "plane": "cross", "s": 0.3, "thickness": 0.6, "material": "plastic-black", "outline": [["arc", -4.4, 0.3, 0.9, 180, 360], ["arc", 4.4, 0.3, 0.9, 0, 180]]}]},
+  {"id": "hose", "name": "Hose", "shapes": [
+    {"type": "port", "on": "tube", "s": 1.5, "phi": 90, "radius": 0.5, "reach": 3, "material": "brass"},
+    {"type": "tube", "name": "pipe", "path": [[2.8, 1.5, 90], [3.8, 1.6, 90], [4.5, 2.6, 90], [4.6, 5, 90], [4.6, 8.5, 90], [4.4, 10.2, 90]], "radius": 0.35, "material": "rubber"},
+    {"type": "cylinder", "name": "chuck", "at": [4.4, 10.8, 90], "radius": 0.6, "length": 1.5, "material": "brass"}]}],
+"flows": [
+  {"id": "in", "kind": "cold", "rate": "lift", "count": 50, "path": [[0.8, 14.4, -40], [1.3, 12, -40], [1.6, 8, -40], [1.3, 4.5, -40], [0.8, 3, -40]]},
+  {"id": "out", "kind": "cold", "rate": "open", "count": 60, "path": [[1, 3, -40], [0.4, 2.4, -40], [1.3, 1.9, 0], [1.4, 1.5, 60], [3.8, 1.6, 90], [4.5, 2.6, 90], [4.6, 8.5, 90], [4.4, 11.8, 90]]}],
+"labels": [
+  {"part": "handle", "text": "[What it does, with a verb.]"},
+  {"part": "piston", "text": "[What it does, with a verb.]"},
+  {"part": "barrel", "text": "[What it does, with a verb.]"},
+  {"part": "valve", "text": "[What it does, with a verb.]"},
+  {"part": "hose", "text": "[What it does, with a verb.]"}],
+"names": [
+  {"part": "spring"},
+  {"part": "foot"},
+  {"part": "barrel", "shape": "cap", "name": "Cap"},
+  {"part": "hose", "shape": "chuck", "name": "Hose end"}],
+"steps": [
+  {"name": "[Step 1]", "caption": "[What comes in first, and what takes it in.]", "zone": ["handle", "piston"], "hold": {"lift": 1, "push": 0}, "sweep": {"of": "h", "from": 0, "to": 1, "seconds": 3}, "lens": {"caption": "The handle [what to see]"}},
+  {"name": "[Step 2]", "caption": "[What that sets going, following from the step before.]", "zone": ["piston", "barrel"], "hold": {"lift": 1, "push": 0, "h": 0.6}, "flows": [{"flow": "in"}], "lens": {"caption": "The piston [what to see]"}},
+  {"name": "[Step 3]", "caption": "[What happens to it inside.]", "zone": ["piston", "barrel"], "hold": {"lift": 0, "push": 1}, "sweep": {"of": "h", "from": 1, "to": 0.15, "seconds": 3}, "lens": {"caption": "The piston [what to see]"}},
+  {"name": "[Step 4]", "caption": "[What leaves in the end, and what it does for us.]", "zone": ["valve", "spring", "hose"], "hold": {"lift": 0, "push": 1, "h": 0.12}, "flows": [{"flow": "out"}], "lens": {"caption": "The valve [what to see]"}}],
+"boxes": [
+  {"title": "[A neighbouring topic]", "kind": "related object", "captions": ["[One thing about it that an adult did not know.]", "[Why it is so, or how it differs.]"], "bookPicture": {"turn": -24, "tilt": 12, "items": [{"prop": "box"}]}, "sources": [{"name": "[Site, page]", "url": "https://example.org/page", "quote": "[One sentence of that page, copied word for word.]"}]},
+  {"title": "[What changes, or why]", "kind": "strip", "numbered": true, "bookPicture": {"height": 84, "turn": -18, "tilt": 14, "ground": "none", "items": [{"id": "thing", "prop": "box"}]}, "frames": [{"caption": "**[First:]** [how the thing is before.]"}, {"caption": "**[Then:]** [what happens to it, and why.]", "change": {"thing": {"turn": 30}}}, {"caption": "**[So:]** [what comes of it.]", "change": {"thing": {"turn": 60}}}], "sources": [{"name": "[Site, page]", "url": "https://example.org/page", "quote": "[One sentence of that page, copied word for word.]"}]}],
+"facts": [
+  {"text": "[A small true story with a surprise, in one sentence.]", "bookPicture": {"turn": -24, "tilt": 12, "items": [{"prop": "box"}]}, "source": {"name": "[Site, page]", "url": "https://example.org/page", "quote": "[One sentence of that page, copied word for word.]"}}],
+"simplified": ["[One short sentence: what the drawing leaves out, enlarges or only estimates.]"]
+}

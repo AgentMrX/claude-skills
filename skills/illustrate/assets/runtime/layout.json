@@ -1,0 +1,351 @@
+{
+  "note": "The page's fixed geometry in page px (1280 x 800). Label slots: side T (text above the drawing, leader from its foot), B (text below, leader from its head), R (text right of the drawing, leader from its left). lx: where along the text the leader starts. Blocks: the other things on the page, for the label layout check. slotsUpright: for an upright subject, L (text left of the drawing, leader from its right edge) and R columns either side of a tall hero.",
+  "slots": {
+    "top-1": {
+      "side": "T",
+      "x": 318,
+      "y": 44,
+      "w": 178,
+      "lx": 0.25
+    },
+    "top-2": {
+      "side": "T",
+      "x": 512,
+      "y": 44,
+      "w": 178,
+      "lx": 0.35
+    },
+    "top-3": {
+      "side": "T",
+      "x": 706,
+      "y": 44,
+      "w": 150,
+      "lx": 0.2
+    },
+    "top-4": {
+      "side": "T",
+      "x": 872,
+      "y": 44,
+      "w": 144,
+      "lx": 0.3
+    },
+    "right-1": {
+      "side": "R",
+      "x": 1060,
+      "y": 456,
+      "w": 160
+    },
+    "bottom-1": {
+      "side": "B",
+      "x": 968,
+      "y": 509,
+      "w": 150,
+      "lx": 0.22
+    },
+    "bottom-2": {
+      "side": "B",
+      "x": 772,
+      "y": 534,
+      "w": 180,
+      "lx": 0.25
+    }
+  },
+  "slotLimits": {
+    "top-1": {
+      "maxBottom": 124
+    },
+    "top-2": {
+      "maxBottom": 124
+    },
+    "top-3": {
+      "maxBottom": 124
+    },
+    "top-4": {
+      "maxBottom": 124
+    },
+    "right-1": {
+      "maxBottom": 493
+    },
+    "bottom-1": {
+      "maxBottom": 568
+    },
+    "bottom-2": {
+      "maxBottom": 598
+    }
+  },
+  "blocks": {
+    "title": [
+      40,
+      18,
+      300,
+      70
+    ],
+    "intro": [
+      40,
+      92,
+      290,
+      184
+    ],
+    "box1": [
+      40,
+      200,
+      284,
+      428
+    ],
+    "fact": [
+      40,
+      446,
+      284,
+      688
+    ],
+    "power": [
+      1032,
+      44,
+      1240,
+      194
+    ],
+    "lens": [
+      1040,
+      212,
+      1240,
+      437
+    ],
+    "box2": [
+      968,
+      584,
+      1240,
+      770
+    ],
+    "timeline": [
+      430,
+      614,
+      860,
+      682
+    ],
+    "caption": [
+      380,
+      706,
+      940,
+      726
+    ],
+    "transport": [
+      570,
+      744,
+      710,
+      786
+    ],
+    "cutaway": [
+      40,
+      704,
+      270,
+      790
+    ]
+  },
+  "text": {
+    "labelSize": 13.5,
+    "labelLine": 17.955,
+    "introSize": 15,
+    "introWidth": 250,
+    "introLine": 21.75,
+    "introMaxBottom": 184
+  },
+  "slotsUpright": {
+    "left-1": {
+      "side": "L",
+      "x": 318,
+      "y": 70,
+      "w": 170
+    },
+    "left-2": {
+      "side": "L",
+      "x": 318,
+      "y": 200,
+      "w": 170
+    },
+    "left-3": {
+      "side": "L",
+      "x": 318,
+      "y": 330,
+      "w": 170
+    },
+    "left-4": {
+      "side": "L",
+      "x": 318,
+      "y": 460,
+      "w": 170
+    },
+    "right-1": {
+      "side": "R",
+      "x": 832,
+      "y": 70,
+      "w": 168
+    },
+    "right-2": {
+      "side": "R",
+      "x": 832,
+      "y": 200,
+      "w": 168
+    },
+    "right-3": {
+      "side": "R",
+      "x": 832,
+      "y": 330,
+      "w": 168
+    },
+    "right-4": {
+      "side": "R",
+      "x": 832,
+      "y": 460,
+      "w": 168
+    }
+  },
+  "slotLimitsUpright": {
+    "left-1": {
+      "maxBottom": 184
+    },
+    "left-2": {
+      "maxBottom": 314
+    },
+    "left-3": {
+      "maxBottom": 444
+    },
+    "left-4": {
+      "maxBottom": 598
+    },
+    "right-1": {
+      "maxBottom": 184
+    },
+    "right-2": {
+      "maxBottom": 314
+    },
+    "right-3": {
+      "maxBottom": 444
+    },
+    "right-4": {
+      "maxBottom": 568
+    }
+  },
+  "slotsNarrow": {
+    "left-1": {"side": "L", "x": 302, "y": 70, "w": 142},
+    "left-2": {"side": "L", "x": 302, "y": 200, "w": 142},
+    "left-3": {"side": "L", "x": 302, "y": 330, "w": 142},
+    "left-4": {"side": "L", "x": 302, "y": 460, "w": 142},
+    "right-1": {"side": "R", "x": 874, "y": 70, "w": 142},
+    "right-2": {"side": "R", "x": 874, "y": 200, "w": 142},
+    "right-3": {"side": "R", "x": 874, "y": 330, "w": 142},
+    "right-4": {"side": "R", "x": 874, "y": 460, "w": 142}
+  },
+  "slotsBoth": {
+    "top-1": {"side": "T", "x": 318, "y": 44, "w": 178, "lx": 0.25},
+    "top-2": {"side": "T", "x": 512, "y": 44, "w": 178, "lx": 0.35},
+    "top-3": {"side": "T", "x": 706, "y": 44, "w": 150, "lx": 0.2},
+    "top-4": {"side": "T", "x": 872, "y": 44, "w": 144, "lx": 0.3},
+    "right-1": {"side": "R", "x": 1060, "y": 456, "w": 160},
+    "bottom-1": {"side": "B", "x": 968, "y": 509, "w": 150, "lx": 0.22},
+    "bottom-2": {"side": "B", "x": 772, "y": 534, "w": 180, "lx": 0.25},
+    "left-1": {"side": "L", "x": 302, "y": 70, "w": 136},
+    "side-1": {"side": "R", "x": 880, "y": 70, "w": 136},
+    "left-2": {"side": "L", "x": 302, "y": 200, "w": 136},
+    "side-2": {"side": "R", "x": 880, "y": 200, "w": 136},
+    "left-3": {"side": "L", "x": 302, "y": 330, "w": 136},
+    "side-3": {"side": "R", "x": 880, "y": 330, "w": 136},
+    "left-4": {"side": "L", "x": 302, "y": 460, "w": 136},
+    "side-4": {"side": "R", "x": 880, "y": 460, "w": 136}
+  },
+  "slotLimitsBoth": {
+    "top-1": {"maxBottom": 124},
+    "top-2": {"maxBottom": 124},
+    "top-3": {"maxBottom": 124},
+    "top-4": {"maxBottom": 124},
+    "right-1": {"maxBottom": 493},
+    "bottom-1": {"maxBottom": 568},
+    "bottom-2": {"maxBottom": 598},
+    "left-1": {"maxBottom": 184},
+    "side-1": {"maxBottom": 184},
+    "left-2": {"maxBottom": 314},
+    "side-2": {"maxBottom": 314},
+    "left-3": {"maxBottom": 444},
+    "side-3": {"maxBottom": 444},
+    "left-4": {"maxBottom": 598},
+    "side-4": {"maxBottom": 568}
+  },
+  "legend": {
+    "note": "The legend of the systems (scripts/systems.py, player-2.js). size, line: type and line height; swatch, gap: the chip and the space after it; between: columns apart; widest: the longest name; clear: how far from everything else it stands; area: x0, x1, y0, y1 in which a place is sought.",
+    "size": 12,
+    "line": 19,
+    "swatch": 12,
+    "gap": 7,
+    "between": 20,
+    "widest": 130,
+    "clear": 18,
+    "area": [40, 1240, 44, 600]
+  },
+  "names": {
+    "note": "Small labels, bare names (scripts/names.py, player-2.js). size, line: type and line height; gap: from the text to its line; clear: how far from the drawing one is placed; area: x0, x1, y0, y1 in which they are placed; reach: the longest line; keep: places weighed for each; beam: sets of places weighed together; small: how large a small piece is at most, and how near its neighbours stand, when their names may stand closer together; mates: how close (else 16).",
+    "size": 12,
+    "line": 15,
+    "gap": 5,
+    "clear": 18,
+    "area": [290, 1030, 28, 606],
+    "reach": 215,
+    "keep": 60,
+    "beam": 240,
+    "small": 90,
+    "mates": 7
+  },
+  "wide": {
+    "note": "When the second box is a strip or a row it is wide: it runs along the bottom right, beside the steps, and the steps, their caption and the play controls move into the space left of it. box: x, y, width; bottom: how far down it may run; center, room: the steps' own space; thumb, thumbGap: the narrower thumbnails for more than five steps; caption, line: the caption's place (two lines) and its line height; transport: the play controls; gap: between frames, by their number.",
+    "box": [780, 604, 460],
+    "bottom": 790,
+    "center": 532,
+    "room": 464,
+    "thumb": 64,
+    "thumbGap": 16,
+    "caption": 698,
+    "line": 18,
+    "transport": 750,
+    "gap": {"2": 18, "3": 14, "4": 10}
+  },
+  "lines": {
+    "note": "Leader lines (assets/runtime/routes.js and scripts/route.py). margin: page px from any text; apart: from another line; minLeg: the shortest leg of a bent line; shortLeg: a 45 degree leg is short up to here; jogs: lengths tried for the first of three legs; outward: how squarely a line leaves its start; cost: what each choice costs, in px of length.",
+    "margin": 6.5,
+    "gap": 8,
+    "apart": 5,
+    "bunch": 12,
+    "minLeg": 14,
+    "shortLeg": 70,
+    "outward": 0.17,
+    "keep": 40,
+    "nodes": 2000,
+    "jogs": [
+      14,
+      24,
+      40,
+      64,
+      100,
+      150,
+      220,
+      310
+    ],
+    "cost": {
+      "bend": 70,
+      "twoBends": 190,
+      "levelFirst": 25,
+      "longDiagonal": 0.5,
+      "near": 10,
+      "bunch": 30,
+      "rim": 60,
+      "otherLine": 16,
+      "otherSide": 50,
+      "otherAnchor": 36,
+      "hiddenAnchor": 30,
+      "drop": 1400,
+      "joint": 60,
+      "morePoint": 60,
+      "moreFar": 0.2
+    },
+    "perEnd": 5,
+    "slack": 15,
+    "bendEnds": 8
+  }
+}

@@ -1,0 +1,2262 @@
+{
+ "note": "The props and settings of the side pictures. size: width, height and depth in metres, measured from the runtime. Params: color is a named paint or #rrggbb; point3 is [x, y, z] in metres; points3 is a list of them.",
+ "paints": [
+  "red",
+  "orange",
+  "yellow",
+  "lime",
+  "green",
+  "leaf",
+  "teal",
+  "sky",
+  "blue",
+  "navy",
+  "purple",
+  "pink",
+  "rose",
+  "white",
+  "cream",
+  "sand",
+  "grey",
+  "dark",
+  "black",
+  "brown",
+  "wood",
+  "tan",
+  "steel",
+  "brass",
+  "copper",
+  "glass",
+  "water",
+  "snow",
+  "stone",
+  "earth",
+  "brick",
+  "concrete",
+  "milk",
+  "smoothie",
+  "juice",
+  "coffee",
+  "tea",
+  "beer",
+  "cream2",
+  "glow",
+  "fire",
+  "screen",
+  "skin1",
+  "skin2",
+  "skin3",
+  "skin4",
+  "hairBlack",
+  "hairBrown",
+  "hairBlond",
+  "hairRed",
+  "hairGrey"
+ ],
+ "surfaces": [
+  "matte",
+  "cloth",
+  "satin",
+  "gloss",
+  "metal",
+  "chrome",
+  "glass",
+  "glow"
+ ],
+ "patterns": [
+  "wood",
+  "boards",
+  "tiles",
+  "brick",
+  "grass",
+  "stripes",
+  "checks",
+  "plaster"
+ ],
+ "skies": [
+  "day",
+  "dusk",
+  "night",
+  "snow",
+  "hot",
+  "indoor"
+ ],
+ "sets": {
+  "counter": {
+   "about": "a kitchen counter with a tiled wall behind",
+   "surface": 0.92
+  },
+  "table": {
+   "about": "a wooden table in a room",
+   "surface": 0.75
+  },
+  "bar": {
+   "about": "a soda bar with bottles on a shelf behind",
+   "surface": 1.0
+  },
+  "lab": {
+   "about": "a laboratory bench with a shelf behind",
+   "surface": 0.92
+  },
+  "workbench": {
+   "about": "a workshop bench against a brick wall",
+   "surface": 0.88
+  },
+  "room": {
+   "about": "a room: floorboards, a rug, a wall with a window",
+   "surface": 0
+  },
+  "studio": {
+   "about": "a plain coloured floor and background",
+   "surface": 0
+  },
+  "street": {
+   "about": "a paved street with old houses behind",
+   "surface": 0
+  },
+  "town": {
+   "about": "a green meadow at the scale of houses, with hills",
+   "surface": 0
+  },
+  "field": {
+   "about": "grass with hills behind",
+   "surface": 0
+  },
+  "crops": {
+   "about": "rows of crops on brown earth",
+   "surface": 0
+  },
+  "snow": {
+   "about": "snow under a clear sky",
+   "surface": 0
+  },
+  "runway": {
+   "about": "a runway with grass beside it",
+   "surface": 0
+  },
+  "apron": {
+   "about": "the concrete of an airport",
+   "surface": 0
+  },
+  "water": {
+   "about": "open water",
+   "surface": 0
+  },
+  "beach": {
+   "about": "a sandy beach, the sea behind",
+   "surface": 0
+  },
+  "air": {
+   "about": "only sky",
+   "surface": 0
+  },
+  "paper": {
+   "about": "nothing: the page's own white",
+   "surface": 0
+  }
+ },
+ "helpers": [
+  "wind",
+  "arrow",
+  "rain",
+  "hail",
+  "cloud",
+  "mountain",
+  "puddle",
+  "flowArrow"
+ ],
+ "props": {
+  "person": {
+   "group": "People",
+   "about": "a grown person with bent joints; a hand can be sent to a point",
+   "params": {
+    "pose": "enum:stand|hold|point|wave|reach|work|walk|sit|drink|conduct|play|cheer|kneel|push",
+    "shirt": "color",
+    "trousers": "color",
+    "shoes": "color",
+    "dress": "color",
+    "coat": "color",
+    "apron": "color",
+    "pack": "color",
+    "gloves": "color",
+    "skin": "int",
+    "hair": "color",
+    "style": "enum:short|long|bob|bun|curly|bald|blown",
+    "build": "enum:slim|broad",
+    "hat": "enum:chef|hard|cap|flat|top|beanie|hood|beret|headset",
+    "hatColor": "color",
+    "beard": "bool",
+    "moustache": "bool",
+    "glasses": "bool",
+    "goggles": "bool",
+    "sleeves": "enum:long|short",
+    "height": "num",
+    "right": "point3",
+    "left": "point3",
+    "lean": "num",
+    "nod": "num",
+    "look": "num"
+   },
+   "required": [],
+   "size": [
+    0.589,
+    1.82,
+    0.333
+   ]
+  },
+  "sleeveHands": {
+   "group": "People",
+   "about": "two hands and forearms coming from above",
+   "params": {
+    "color": "color",
+    "skin": "int"
+   },
+   "required": [],
+   "size": [
+    0.314,
+    0.506,
+    0.403
+   ]
+  },
+  "handsDown": {
+   "group": "People",
+   "about": "two hands coming down from above, sleeves fading out",
+   "params": {
+    "color": "color",
+    "skin": "int"
+   },
+   "required": [],
+   "size": [
+    0.447,
+    0.566,
+    0.319
+   ]
+  },
+  "blender": {
+   "group": "Kitchen and food",
+   "about": "a jug blender",
+   "params": {
+    "color": "color",
+    "drink": "enum:milk|smoothie|juice|coffee|tea|beer|water|green",
+    "fill": "num",
+    "food": "enum:whole|chopped|smooth"
+   },
+   "required": [],
+   "size": [
+    0.239,
+    0.412,
+    0.206
+   ]
+  },
+  "foodProcessor": {
+   "group": "Kitchen and food",
+   "about": "a food processor with chopped food in its bowl",
+   "params": {
+    "color": "color",
+    "food": "enum:carrot|greens"
+   },
+   "required": [],
+   "size": [
+    0.293,
+    0.397,
+    0.232
+   ]
+  },
+  "glassware": {
+   "group": "Kitchen and food",
+   "about": "a tall glass, with a straw",
+   "params": {
+    "drink": "enum:milk|smoothie|juice|coffee|tea|beer|water|green",
+    "fill": "num",
+    "straw": "color|bool",
+    "froth": "bool"
+   },
+   "required": [],
+   "size": [
+    0.076,
+    0.186,
+    0.076
+   ],
+   "words": "glass"
+  },
+  "milkshake": {
+   "group": "Kitchen and food",
+   "about": "a milkshake with cream and a cherry",
+   "params": {
+    "drink": "enum:milk|smoothie|juice|coffee|tea|beer|water|green"
+   },
+   "required": [],
+   "size": [
+    0.0738,
+    0.25,
+    0.072
+   ]
+  },
+  "mug": {
+   "group": "Kitchen and food",
+   "about": "a mug",
+   "params": {
+    "color": "color",
+    "drink": "enum:milk|smoothie|juice|coffee|tea|beer|water|green",
+    "steam": "bool"
+   },
+   "required": [],
+   "size": [
+    0.122,
+    0.092,
+    0.084
+   ],
+   "words": "cup tea coffee"
+  },
+  "teapot": {
+   "group": "Kitchen and food",
+   "about": "a teapot",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.296,
+    0.168,
+    0.178
+   ]
+  },
+  "kettle": {
+   "group": "Kitchen and food",
+   "about": "an electric kettle, or a whistling one for the stove",
+   "params": {
+    "color": "color",
+    "kind": "enum:electric|whistling",
+    "steam": "bool"
+   },
+   "required": [],
+   "size": [
+    0.246,
+    0.238,
+    0.172
+   ],
+   "words": "tea"
+  },
+  "hob": {
+   "group": "Kitchen and food",
+   "about": "a cooker with four burners, one lit",
+   "params": {
+    "color": "color",
+    "burner": "int"
+   },
+   "required": [],
+   "size": [
+    0.6,
+    0.921,
+    0.644
+   ],
+   "words": "stove"
+  },
+  "carrot": {
+   "group": "Kitchen and food",
+   "about": "a carrot",
+   "params": {},
+   "required": [],
+   "size": [
+    0.246,
+    0.0509,
+    0.088
+   ]
+  },
+  "fruit": {
+   "group": "Kitchen and food",
+   "about": "fruit",
+   "params": {
+    "kind": "enum:apple|orange|banana|strawberry",
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.0831,
+    0.0824,
+    0.0831
+   ],
+   "words": "apple orange banana strawberry berry"
+  },
+  "tin": {
+   "group": "Kitchen and food",
+   "about": "a tin can with a label",
+   "params": {
+    "color": "color",
+    "band": "color",
+    "radius": "num",
+    "tall": "num",
+    "open": "bool",
+    "cat": "bool"
+   },
+   "required": [],
+   "size": [
+    0.101,
+    0.13,
+    0.101
+   ],
+   "words": "can"
+  },
+  "scales": {
+   "group": "Kitchen and food",
+   "about": "kitchen scales with a dial",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.244,
+    0.21,
+    0.244
+   ]
+  },
+  "beerMug": {
+   "group": "Kitchen and food",
+   "about": "a glass mug of beer",
+   "params": {},
+   "required": [],
+   "size": [
+    0.131,
+    0.125,
+    0.084
+   ]
+  },
+  "fridge": {
+   "group": "Kitchen and food",
+   "about": "a fridge",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.62,
+    1.75,
+    0.678
+   ]
+  },
+  "gasRing": {
+   "group": "Kitchen and food",
+   "about": "one burner of a gas cooker, lit; a pan stands on it at 0.073",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.36,
+    0.076,
+    0.36
+   ]
+  },
+  "eggBeater": {
+   "group": "Kitchen and food",
+   "about": "a hand-cranked egg beater with two whisks",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.17,
+    0.33,
+    0.09
+   ],
+   "words": "whisk beaters mixer whip cream"
+  },
+  "coffeeBeans": {
+   "group": "Kitchen and food",
+   "about": "a heap of coffee beans; ground: true for ground coffee",
+   "params": {
+    "ground": "bool"
+   },
+   "required": [],
+   "size": [
+    0.113,
+    0.0336,
+    0.113
+   ],
+   "words": "bean grind grinding powder grounds roast roasted"
+  },
+  "burrs": {
+   "group": "Kitchen and food",
+   "about": "the two burrs of a grinder: open 0 closed, 1 apart",
+   "params": {
+    "open": "unit",
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.113,
+    0.102,
+    0.0811
+   ],
+   "words": "burr grinder grind grinding mill disc crush coffee pepper bean steel"
+  },
+  "coffeeMill": {
+   "group": "Kitchen and food",
+   "about": "a hand coffee mill",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.208,
+    0.272,
+    0.164
+   ],
+   "words": "grinder grind grinding crank bean"
+  },
+  "coffeePress": {
+   "group": "Kitchen and food",
+   "about": "a glass coffee press: push 0 plunger up, 1 down",
+   "params": {
+    "push": "unit",
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.157,
+    0.24,
+    0.108
+   ],
+   "words": "french pot brew brewing filter grounds plunger cafetiere"
+  },
+  "standMixer": {
+   "group": "Kitchen and food",
+   "about": "a stand mixer",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.399,
+    0.375,
+    0.223
+   ],
+   "words": "beater dough whisk cream batter bowl electric"
+  },
+  "whisk": {
+   "group": "Kitchen and food",
+   "about": "a wire whisk for the hand",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.295,
+    0.074,
+    0.0704
+   ],
+   "words": "beat whip egg cream balloon hand"
+  },
+  "toaster": {
+   "group": "Kitchen and food",
+   "about": "a toaster; up: false keeps the slices down",
+   "params": {
+    "color": "color",
+    "up": "bool"
+   },
+   "required": [],
+   "size": [
+    0.316,
+    0.276,
+    0.15
+   ],
+   "words": "toast bread slice"
+  },
+  "flask": {
+   "group": "Laboratory and desk",
+   "about": "a glass flask of liquid",
+   "params": {
+    "color": "color",
+    "drink": "enum:milk|smoothie|juice|coffee|tea|beer|water|green"
+   },
+   "required": [],
+   "size": [
+    0.106,
+    0.146,
+    0.106
+   ],
+   "words": "chemist laboratory"
+  },
+  "testTubes": {
+   "group": "Laboratory and desk",
+   "about": "a rack of test tubes",
+   "params": {},
+   "required": [],
+   "size": [
+    0.228,
+    0.146,
+    0.07
+   ]
+  },
+  "microscope": {
+   "group": "Laboratory and desk",
+   "about": "a microscope",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.15,
+    0.441,
+    0.221
+   ]
+  },
+  "notebook": {
+   "group": "Laboratory and desk",
+   "about": "an open notebook with a pencil",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.309,
+    0.0382,
+    0.21
+   ]
+  },
+  "plan": {
+   "group": "Laboratory and desk",
+   "about": "an old drawing of a machine on a scroll",
+   "params": {},
+   "required": [],
+   "size": [
+    0.498,
+    0.028,
+    0.325
+   ]
+  },
+  "book": {
+   "group": "Laboratory and desk",
+   "about": "a closed book",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.17,
+    0.037,
+    0.228
+   ]
+  },
+  "candle": {
+   "group": "Laboratory and desk",
+   "about": "a lit candle in a holder",
+   "params": {},
+   "required": [],
+   "size": [
+    0.116,
+    0.223,
+    0.116
+   ]
+  },
+  "lamp": {
+   "group": "Laboratory and desk",
+   "about": "a desk lamp",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.368,
+    0.502,
+    0.2
+   ]
+  },
+  "bulb": {
+   "group": "Laboratory and desk",
+   "about": "a light bulb",
+   "params": {
+    "on": "bool"
+   },
+   "required": [],
+   "size": [
+    0.063,
+    0.108,
+    0.063
+   ],
+   "words": "lightbulb electric"
+  },
+  "clock": {
+   "group": "Laboratory and desk",
+   "about": "a round clock",
+   "params": {
+    "color": "color",
+    "hour": "num",
+    "minute": "num"
+   },
+   "required": [],
+   "size": [
+    0.3,
+    0.3,
+    0.059
+   ]
+  },
+  "oldBook": {
+   "group": "Laboratory and desk",
+   "about": "an old printed book lying open, a wheel pump drawn on its page",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.6,
+    0.0675,
+    0.447
+   ]
+  },
+  "table": {
+   "group": "Rooms",
+   "about": "a table",
+   "params": {
+    "color": "color",
+    "width": "num",
+    "depth": "num",
+    "tall": "num"
+   },
+   "required": [],
+   "size": [
+    1.2,
+    0.75,
+    0.7
+   ]
+  },
+  "desk": {
+   "group": "Rooms",
+   "about": "a desk",
+   "params": {
+    "color": "color",
+    "width": "num"
+   },
+   "required": [],
+   "size": [
+    1.1,
+    0.76,
+    0.55
+   ]
+  },
+  "counter": {
+   "group": "Rooms",
+   "about": "a counter with panels",
+   "params": {
+    "color": "color",
+    "width": "num",
+    "depth": "num",
+    "tall": "num"
+   },
+   "required": [],
+   "size": [
+    1.66,
+    0.95,
+    0.604
+   ]
+  },
+  "stool": {
+   "group": "Rooms",
+   "about": "a bar stool",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.346,
+    0.74,
+    0.346
+   ]
+  },
+  "chair": {
+   "group": "Rooms",
+   "about": "a chair",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.46,
+    1.01,
+    0.497
+   ]
+  },
+  "sofa": {
+   "group": "Rooms",
+   "about": "a sofa",
+   "params": {
+    "color": "color",
+    "width": "num",
+    "cushion": "color"
+   },
+   "required": [],
+   "size": [
+    1.7,
+    0.904,
+    0.84
+   ]
+  },
+  "tv": {
+   "group": "Rooms",
+   "about": "a television on its cabinet",
+   "params": {
+    "show": "enum:football|news"
+   },
+   "required": [],
+   "size": [
+    1.3,
+    1.1,
+    0.405
+   ]
+  },
+  "door": {
+   "group": "Rooms",
+   "about": "a panelled door; stripped shows bare wood and curling paint",
+   "params": {
+    "color": "color",
+    "stripped": "bool",
+    "open": "unit"
+   },
+   "required": [],
+   "size": [
+    0.98,
+    2.06,
+    0.165
+   ]
+  },
+  "stove": {
+   "group": "Rooms",
+   "about": "an iron stove with a chimney pipe",
+   "params": {
+    "color": "color",
+    "pipe": "num"
+   },
+   "required": [],
+   "size": [
+    0.56,
+    1.81,
+    0.502
+   ],
+   "words": "iron"
+  },
+  "washer": {
+   "group": "Rooms",
+   "about": "a washing machine",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.6,
+    0.85,
+    0.625
+   ]
+  },
+  "musicStand": {
+   "group": "Rooms",
+   "about": "a music stand",
+   "params": {},
+   "required": [],
+   "size": [
+    0.46,
+    1.34,
+    0.349
+   ]
+  },
+  "microphone": {
+   "group": "Rooms",
+   "about": "a microphone on a stand",
+   "params": {},
+   "required": [],
+   "size": [
+    0.32,
+    1.5,
+    0.32
+   ]
+  },
+  "trumpet": {
+   "group": "Rooms",
+   "about": "a trumpet, its bell toward the front",
+   "params": {},
+   "required": [],
+   "size": [
+    0.12,
+    0.139,
+    0.585
+   ]
+  },
+  "baton": {
+   "group": "Rooms",
+   "about": "a conductor's baton",
+   "params": {},
+   "required": [],
+   "size": [
+    0.022,
+    0.022,
+    0.38
+   ]
+  },
+  "crtTv": {
+   "group": "Rooms",
+   "about": "a television of 1990 with a football match on",
+   "params": {
+    "color": "color",
+    "aerial": "bool"
+   },
+   "required": [],
+   "size": [
+    0.66,
+    0.806,
+    0.534
+   ]
+  },
+  "hairDryer": {
+   "group": "Tools and appliances",
+   "about": "a hair dryer, blowing to the left; diffuser: true adds one",
+   "params": {
+    "color": "color",
+    "cord": "bool",
+    "diffuser": "bool"
+   },
+   "required": [],
+   "size": [
+    0.446,
+    0.217,
+    0.11
+   ],
+   "words": "diffuser curls"
+  },
+  "heatGun": {
+   "group": "Tools and appliances",
+   "about": "a heat gun, blowing to the left",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.27,
+    0.238,
+    0.095
+   ]
+  },
+  "handDryer": {
+   "group": "Tools and appliances",
+   "about": "a wall hand dryer you put your hands down into",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.3,
+    1.49,
+    0.291
+   ]
+  },
+  "vacuum": {
+   "group": "Tools and appliances",
+   "about": "an early cylinder vacuum cleaner",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.536,
+    0.37,
+    0.282
+   ],
+   "words": "hoover"
+  },
+  "hose": {
+   "group": "Tools and appliances",
+   "about": "a ribbed hose through points",
+   "params": {
+    "points": "points3",
+    "radius": "num",
+    "color": "color"
+   },
+   "required": [
+    "points"
+   ],
+   "size": [
+    0.355,
+    0.277,
+    0.0865
+   ]
+  },
+  "bonnet": {
+   "group": "Tools and appliances",
+   "about": "a metal hair-drying bonnet",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.428,
+    0.353,
+    0.484
+   ],
+   "words": "dryer salon hair hood"
+  },
+  "barrel": {
+   "group": "Tools and appliances",
+   "about": "a wooden barrel",
+   "params": {
+    "color": "color",
+    "tap": "bool"
+   },
+   "required": [],
+   "size": [
+    0.57,
+    0.687,
+    0.628
+   ]
+  },
+  "bucket": {
+   "group": "Tools and appliances",
+   "about": "a wooden bucket",
+   "params": {
+    "color": "color",
+    "drink": "enum:milk|smoothie|juice|coffee|tea|beer|water|green",
+    "fill": "unit"
+   },
+   "required": [],
+   "size": [
+    0.278,
+    0.418,
+    0.278
+   ]
+  },
+  "campStove": {
+   "group": "Tools and appliances",
+   "about": "a small gas stove, lit",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.138,
+    0.191,
+    0.133
+   ],
+   "words": "camping"
+  },
+  "paintedBoard": {
+   "group": "Tools and appliances",
+   "about": "a plank half stripped of old paint, with a scraper",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.701,
+    0.34,
+    0.0877
+   ]
+  },
+  "deskFan": {
+   "group": "Tools and appliances",
+   "about": "a desk fan in its wire guard",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.299,
+    0.419,
+    0.201
+   ],
+   "words": "breeze"
+  },
+  "bladelessFan": {
+   "group": "Tools and appliances",
+   "about": "a fan with no blades in sight, a hollow ring on a foot",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.288,
+    0.479,
+    0.141
+   ],
+   "words": "hidden bladeless"
+  },
+  "drill": {
+   "group": "Tools and appliances",
+   "about": "a pistol drill on its battery, its bit to the right; cord: true gives it a cord instead",
+   "params": {
+    "color": "color",
+    "cord": "bool"
+   },
+   "required": [],
+   "size": [
+    0.321,
+    0.241,
+    0.074
+   ],
+   "words": "cordless screwdriver"
+  },
+  "leafBlower": {
+   "group": "Tools and appliances",
+   "about": "a leaf blower held in the hand, blowing to the right",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.835,
+    0.351,
+    0.158
+   ],
+   "words": "leaves"
+  },
+  "crate": {
+   "group": "Tools and appliances",
+   "about": "an open box of wooden boards",
+   "params": {
+    "color": "color",
+    "width": "num",
+    "tall": "num",
+    "depth": "num"
+   },
+   "required": [],
+   "size": [
+    0.42,
+    0.264,
+    0.303
+   ],
+   "words": "soap crate wooden carton chest"
+  },
+  "ceilingFan": {
+   "group": "Tools and appliances",
+   "about": "a ceiling fan hanging on its rod",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    1.16,
+    0.46,
+    1.16
+   ],
+   "words": "wooden blades winter summer"
+  },
+  "handDrill": {
+   "group": "Tools and appliances",
+   "about": "a hand drill turned by a crank, its bit pointing down",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.2,
+    0.36,
+    0.09
+   ],
+   "words": "drills crank wheel"
+  },
+  "brace": {
+   "group": "Tools and appliances",
+   "about": "a carpenter's wooden brace: a drill turned by its bent handle, its bit pointing down",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.17,
+    0.42,
+    0.07
+   ],
+   "words": "drills hand auger bit bow"
+  },
+  "bellows": {
+   "group": "Tools and appliances",
+   "about": "bellows squeezed by hand to blow air, their nozzle to the right",
+   "params": {
+    "color": "color",
+    "open": "unit"
+   },
+   "required": [],
+   "size": [
+    0.6,
+    0.2,
+    0.2
+   ],
+   "words": "bellow blowing fire blacksmith"
+  },
+  "broom": {
+   "group": "Tools and appliances",
+   "about": "a broom, its bristles on the floor",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.3,
+    0.99,
+    0.12
+   ],
+   "words": "brush sweep sweeping dust"
+  },
+  "compressor": {
+   "group": "Tools and appliances",
+   "about": "a small air compressor on its tank",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.673,
+    0.462,
+    0.337
+   ],
+   "words": "inflate inflator electric pump tyre pressure workshop"
+  },
+  "bell": {
+   "group": "Tools and appliances",
+   "about": "an electric bell",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.125,
+    0.2,
+    0.063
+   ],
+   "words": "doorbell chime ring gong electromagnet coil hammer"
+  },
+  "gears": {
+   "group": "Parts of machines",
+   "about": "a big and a small gear wheel in mesh, facing the reader",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.175,
+    0.125,
+    0.044
+   ],
+   "words": "gearbox gearing cog cogwheel teeth toothed"
+  },
+  "planetGears": {
+   "group": "Parts of machines",
+   "about": "planetary gears from the front: three small wheels between a sun and a toothed ring",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.198,
+    0.198,
+    0.0365
+   ],
+   "words": "planet epicyclic gearbox gearing cog"
+  },
+  "motor": {
+   "group": "Parts of machines",
+   "about": "an electric motor cut open: magnets, coils, shaft",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.21,
+    0.111,
+    0.108
+   ],
+   "words": "electromagnet rotor winding magnet coil"
+  },
+  "wheel": {
+   "group": "Parts of machines",
+   "about": "a wheel facing the reader: with an air tyre and spokes, a wagon's, or a solid one",
+   "params": {
+    "color": "color",
+    "kind": "enum:bicycle|wagon|solid"
+   },
+   "required": [],
+   "size": [
+    0.66,
+    0.66,
+    0.09
+   ],
+   "words": "tyre tire bicycle bike cart rim spoke"
+  },
+  "pump": {
+   "group": "Water",
+   "about": "a pump with its motor on a base plate",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.62,
+    0.432,
+    0.31
+   ],
+   "needs": "water well impeller pipe factory basement cellar flood irrigation field pond pool sewage oil"
+  },
+  "pipe": {
+   "group": "Water",
+   "about": "a pipe through points",
+   "params": {
+    "points": "points3",
+    "radius": "num",
+    "color": "color"
+   },
+   "required": [
+    "points"
+   ],
+   "size": [
+    1.1,
+    0.1,
+    0.1
+   ]
+  },
+  "streetPump": {
+   "group": "Water",
+   "about": "an old street pump",
+   "params": {
+    "color": "color",
+    "handle": "bool"
+   },
+   "required": [],
+   "size": [
+    0.62,
+    1.5,
+    1.02
+   ]
+  },
+  "waterTower": {
+   "group": "Water",
+   "about": "a water tower",
+   "params": {
+    "color": "color",
+    "band": "color",
+    "tall": "num"
+   },
+   "required": [],
+   "size": [
+    7.7,
+    18.2,
+    7.7
+   ]
+  },
+  "wellSection": {
+   "group": "Water",
+   "about": "the ground cut open: a deep well with a pump at its bottom",
+   "params": {
+    "color": "color",
+    "width": "num",
+    "deep": "num"
+   },
+   "required": [],
+   "size": [
+    7.03,
+    10.1,
+    3.07
+   ]
+  },
+  "puddle": {
+   "group": "Water",
+   "about": "a puddle",
+   "params": {
+    "color": "color",
+    "width": "num"
+   },
+   "required": [],
+   "size": [
+    0.6,
+    0.012,
+    0.347
+   ]
+  },
+  "drop": {
+   "group": "Water",
+   "about": "a drop of water",
+   "params": {
+    "radius": "num"
+   },
+   "required": [],
+   "size": [
+    0.0211,
+    0.0448,
+    0.0211
+   ],
+   "needs": "drop droplet drip rain leak dew"
+  },
+  "propeller": {
+   "group": "Water",
+   "about": "a ship's propeller",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.843,
+    0.843,
+    0.57
+   ],
+   "words": "ship boat screw blades"
+  },
+  "house": {
+   "group": "Outdoors",
+   "about": "a small house",
+   "params": {
+    "color": "color",
+    "roof": "color",
+    "door": "color",
+    "brick": "bool",
+    "lit": "bool"
+   },
+   "required": [],
+   "size": [
+    5.7,
+    7.7,
+    5.57
+   ]
+  },
+  "tree": {
+   "group": "Outdoors",
+   "about": "a tree",
+   "params": {
+    "color": "color",
+    "tall": "num",
+    "kind": "enum:round|pine"
+   },
+   "required": [],
+   "size": [
+    3.45,
+    5.31,
+    2.75
+   ]
+  },
+  "factory": {
+   "group": "Outdoors",
+   "about": "a factory with chimneys",
+   "params": {},
+   "required": [],
+   "size": [
+    14,
+    11.6,
+    10.1
+   ]
+  },
+  "pylon": {
+   "group": "Outdoors",
+   "about": "a power pylon with wires",
+   "params": {
+    "wires": "bool"
+   },
+   "required": [],
+   "size": [
+    13,
+    27.2,
+    52.1
+   ]
+  },
+  "windTurbine": {
+   "group": "Outdoors",
+   "about": "a wind turbine",
+   "params": {
+    "tall": "num"
+   },
+   "required": [],
+   "size": [
+    32.6,
+    57,
+    5.5
+   ]
+  },
+  "tent": {
+   "group": "Outdoors",
+   "about": "a dome tent",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    2.5,
+    1.14,
+    2
+   ]
+  },
+  "flag": {
+   "group": "Outdoors",
+   "about": "a flag on a pole",
+   "params": {
+    "color": "color",
+    "tall": "num"
+   },
+   "required": [],
+   "size": [
+    0.667,
+    1.9,
+    0.0925
+   ]
+  },
+  "mountain": {
+   "group": "Outdoors",
+   "about": "far, snowy mountains (a backdrop: place it far behind)",
+   "params": {
+    "tall": "num"
+   },
+   "required": [],
+   "size": [
+    102,
+    40,
+    73
+   ]
+  },
+  "cloud": {
+   "group": "Outdoors",
+   "about": "a cloud",
+   "params": {
+    "width": "num",
+    "dark": "bool"
+   },
+   "required": [],
+   "size": [
+    2.98,
+    1.15,
+    1.24
+   ]
+  },
+  "dog": {
+   "group": "Outdoors",
+   "about": "a dog",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    1.01,
+    0.77,
+    0.29
+   ]
+  },
+  "bird": {
+   "group": "Outdoors",
+   "about": "a small bird",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.256,
+    0.15,
+    0.0825
+   ]
+  },
+  "fish": {
+   "group": "Outdoors",
+   "about": "a fish",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.3,
+    0.135,
+    0.056
+   ]
+  },
+  "peak": {
+   "group": "Outdoors",
+   "about": "one snowy peak by itself, its foot lost in the paper",
+   "params": {
+    "color": "color",
+    "tall": "num"
+   },
+   "required": [],
+   "size": [
+    2.4,
+    1,
+    1.66
+   ],
+   "words": "mountain altitude"
+  },
+  "groundBlock": {
+   "group": "Outdoors",
+   "about": "a slice of ground with grass on it, to stand things on in a diagram",
+   "params": {
+    "width": "num",
+    "depth": "num",
+    "deep": "num"
+   },
+   "required": [],
+   "size": [
+    10,
+    1.2,
+    3.03
+   ]
+  },
+  "leafPile": {
+   "group": "Outdoors",
+   "about": "a heap of fallen leaves",
+   "params": {
+    "width": "num"
+   },
+   "required": [],
+   "size": [
+    0.9,
+    0.35,
+    0.7
+   ],
+   "words": "leaves autumn rake garden"
+  },
+  "car": {
+   "group": "Vehicles and engines",
+   "about": "a car",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    4.24,
+    1.52,
+    1.84
+   ]
+  },
+  "boat": {
+   "group": "Vehicles and engines",
+   "about": "a small boat (floats with its hull below the water)",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    4.22,
+    2.72,
+    1.6
+   ],
+   "words": "ship"
+  },
+  "hovercraft": {
+   "group": "Vehicles and engines",
+   "about": "a small hovercraft with its driver",
+   "params": {
+    "color": "color",
+    "pilot": "bool"
+   },
+   "required": [],
+   "size": [
+    5.37,
+    2.33,
+    3.13
+   ]
+  },
+  "helicopter": {
+   "group": "Vehicles and engines",
+   "about": "a helicopter with a ducted tail fan, nose to the right",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    10.2,
+    4.29,
+    7.76
+   ]
+  },
+  "airliner": {
+   "group": "Vehicles and engines",
+   "about": "an airliner, nose to the right",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    38,
+    12.3,
+    34.3
+   ]
+  },
+  "turbofan": {
+   "group": "Vehicles and engines",
+   "about": "a turbofan engine cut open, front to the right",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    3.52,
+    2.1,
+    1.98
+   ]
+  },
+  "turboprop": {
+   "group": "Vehicles and engines",
+   "about": "a turboprop engine cut open",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    3.77,
+    2.46,
+    2.46
+   ]
+  },
+  "turbojet": {
+   "group": "Vehicles and engines",
+   "about": "a turbojet engine cut open",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    3.07,
+    0.839,
+    0.791
+   ]
+  },
+  "testEngine": {
+   "group": "Vehicles and engines",
+   "about": "a whole jet engine hung from a test stand, front to the right",
+   "params": {
+    "color": "color",
+    "swirl": "bool",
+    "stand": "bool"
+   },
+   "required": [],
+   "size": [
+    5.23,
+    4.25,
+    4.6
+   ]
+  },
+  "hailGun": {
+   "group": "Vehicles and engines",
+   "about": "an air cannon on wheels, aimed right (flip: left)",
+   "params": {
+    "color": "color",
+    "up": "num",
+    "flip": "bool"
+   },
+   "required": [],
+   "size": [
+    2.39,
+    2.17,
+    1.12
+   ]
+  },
+  "turbineBlade": {
+   "group": "Vehicles and engines",
+   "about": "a turbine blade with cooling holes; rim sets it in its wheel between two others",
+   "params": {
+    "color": "color",
+    "holes": "bool",
+    "rim": "bool"
+   },
+   "required": [],
+   "size": [
+    0.075,
+    0.192,
+    0.06
+   ],
+   "needs": "turbine jet engine gas steam"
+  },
+  "reverserEngine": {
+   "group": "Vehicles and engines",
+   "about": "a jet engine that can brake the plane: open 1 its rear sleeve slid back, the grille bare; 0 closed; front to the right",
+   "params": {
+    "color": "color",
+    "trim": "color",
+    "open": "unit"
+   },
+   "required": [],
+   "size": [
+    4.67,
+    3.2,
+    2.45
+   ]
+  },
+  "engineFront": {
+   "group": "Vehicles and engines",
+   "about": "the front of an airliner's engine, close: fan and nose cone with a painted swirl; the rest fades out",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    3,
+    2.6,
+    2.6
+   ]
+  },
+  "tailFan": {
+   "group": "Vehicles and engines",
+   "about": "a helicopter's ringed tail fan, blades at uneven spacings; the boom fades out to the right",
+   "params": {
+    "color": "color",
+    "spin": "num"
+   },
+   "required": [],
+   "size": [
+    4.3,
+    2.67,
+    0.54
+   ]
+  },
+  "wind": {
+   "group": "What moves, and helpers",
+   "about": "soft streaks of moving air (or steam, or hot gas) along points",
+   "params": {
+    "points": "points3",
+    "count": "int",
+    "spread": "num",
+    "radius": "num",
+    "color": "color",
+    "strength": "num"
+   },
+   "required": [
+    "points"
+   ],
+   "size": [
+    0.968,
+    0.282,
+    0.282
+   ]
+  },
+  "arrow": {
+   "group": "What moves, and helpers",
+   "about": "a flat, solid arrow along points",
+   "params": {
+    "points": "points3",
+    "radius": "num",
+    "color": "color",
+    "side": "point3"
+   },
+   "required": [
+    "points"
+   ],
+   "size": [
+    0.6,
+    0.138,
+    0.03
+   ]
+  },
+  "rain": {
+   "group": "What moves, and helpers",
+   "about": "falling rain",
+   "params": {
+    "width": "num",
+    "tall": "num",
+    "count": "int"
+   },
+   "required": [],
+   "size": [
+    2.97,
+    3.09,
+    1.46
+   ]
+  },
+  "hail": {
+   "group": "What moves, and helpers",
+   "about": "flying hailstones along points",
+   "params": {
+    "points": "points3",
+    "count": "int",
+    "radius": "num",
+    "spread": "num"
+   },
+   "required": [
+    "points"
+   ],
+   "size": [
+    2.17,
+    0.349,
+    0.345
+   ]
+  },
+  "hailstone": {
+   "group": "What moves, and helpers",
+   "about": "one hailstone",
+   "params": {
+    "radius": "num"
+   },
+   "required": [],
+   "size": [
+    0.12,
+    0.12,
+    0.12
+   ]
+  },
+  "box": {
+   "group": "What moves, and helpers",
+   "about": "a plain box",
+   "params": {
+    "color": "color",
+    "width": "num",
+    "tall": "num",
+    "depth": "num",
+    "round": "num"
+   },
+   "required": [],
+   "size": [
+    0.4,
+    0.3,
+    0.3
+   ]
+  },
+  "flowArrow": {
+   "group": "What moves, and helpers",
+   "about": "a broad shaded arrow bent along points, its tail thinning away; face is the way its flat side looks",
+   "params": {
+    "points": "points3",
+    "width": "num",
+    "color": "color",
+    "face": "point3",
+    "tail": "bool"
+   },
+   "required": [
+    "points"
+   ],
+   "size": [
+    0.5,
+    0.138,
+    0.0132
+   ]
+  },
+  "made": {
+   "group": "What moves, and helpers",
+   "about": "anything the library lacks, put together from simple solids",
+   "params": {
+    "solids": "solids"
+   },
+   "required": [
+    "solids"
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ]
+  },
+  "machine": {
+   "group": "Things with states",
+   "about": "the page's own machine, cut open as on the opening page: white, with only the parts you name in colour",
+   "params": {
+    "size": "num",
+    "paint": "partPaints",
+    "hide": "parts",
+    "move": "partMoves",
+    "crank": "angle",
+    "level": "unit",
+    "fill": "fills",
+    "arrows": "machineArrows"
+   },
+   "required": [],
+   "size": [
+    1,
+    0.6,
+    0.6
+   ]
+  },
+  "snapDisc": {
+   "group": "Things with states",
+   "about": "a snap disc cut in half: two metals in one shallow dome; bend -1 domes down, 1 up; hot 0 to 1; pin: a rod on it this long",
+   "params": {
+    "bend": "swing",
+    "hot": "unit",
+    "pin": "num"
+   },
+   "required": [],
+   "size": [
+    0.03,
+    0.0115,
+    0.015
+   ],
+   "words": "thermostat switch"
+  },
+  "contacts": {
+   "group": "Things with states",
+   "about": "two springy electric contacts: open 0 touching, 1 apart",
+   "params": {
+    "open": "unit",
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.0447,
+    0.0125,
+    0.0069
+   ]
+  },
+  "bimetal": {
+   "group": "Things with states",
+   "about": "a strip of two metals held at one end: bend 0 straight, 1 up, -1 down; hot 0 to 1",
+   "params": {
+    "bend": "swing",
+    "hot": "unit"
+   },
+   "required": [],
+   "size": [
+    0.146,
+    0.1,
+    0.034
+   ]
+  },
+  "spring": {
+   "group": "Things with states",
+   "about": "a coil spring between two plates: squash 0 at rest, 1 pressed, -1 pulled",
+   "params": {
+    "squash": "swing",
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.092,
+    0.2,
+    0.092
+   ]
+  },
+  "syringe": {
+   "group": "Things with states",
+   "about": "a syringe lying down: push 0 drawn out, 1 pressed home",
+   "params": {
+    "push": "unit",
+    "drink": "enum:milk|smoothie|juice|coffee|tea|beer|water|green"
+   },
+   "required": [],
+   "size": [
+    0.215,
+    0.052,
+    0.052
+   ]
+  },
+  "thermometer": {
+   "group": "Things with states",
+   "about": "a thermometer: level 0 cold, 1 hot",
+   "params": {
+    "level": "unit",
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.075,
+    0.232,
+    0.0395
+   ],
+   "words": "temperature heat hot cold warm"
+  },
+  "balloon": {
+   "group": "Things with states",
+   "about": "a balloon: fill 0 limp, 1 full",
+   "params": {
+    "fill": "unit",
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.334,
+    0.259,
+    0.259
+   ]
+  },
+  "battery": {
+   "group": "Things with states",
+   "about": "a battery with a gauge: level 0 empty, 1 full",
+   "params": {
+    "level": "unit",
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.073,
+    0.146,
+    0.074
+   ],
+   "words": "cell charge rechargeable"
+  },
+  "tap": {
+   "group": "Things with states",
+   "about": "a water tap: open 0 shut, 1 running full",
+   "params": {
+    "open": "unit",
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.204,
+    0.275,
+    0.1
+   ]
+  },
+  "flapValve": {
+   "group": "Things with states",
+   "about": "a pipe cut open with a one-way flap in it: open 0 shut, 1 wide; the flow goes to the right",
+   "params": {
+    "open": "unit",
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.26,
+    0.124,
+    0.106
+   ],
+   "words": "one-way"
+  },
+  "umbrella": {
+   "group": "Things with states",
+   "about": "an umbrella: open 0 shut, 1 open; bend 1 as it should be, -1 blown inside out",
+   "params": {
+    "open": "unit",
+    "bend": "swing",
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    1.04,
+    0.832,
+    1.04
+   ]
+  },
+  "dustBag": {
+   "group": "Things with states",
+   "about": "the paper bag of a vacuum cleaner: fill 0 flat, 1 stuffed; turn it 60 to see it swell",
+   "params": {
+    "fill": "unit",
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.225,
+    0.246,
+    0.0995
+   ],
+   "words": "dirt filter cloth"
+  },
+  "batteryPack": {
+   "group": "Things with states",
+   "about": "the battery pack of a cordless tool, cut open on its cells: level 0 empty, 1 full",
+   "params": {
+    "level": "unit",
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.124,
+    0.105,
+    0.084
+   ],
+   "words": "cordless rechargeable cell charge charger lithium"
+  },
+  "tyreValve": {
+   "group": "Things with states",
+   "about": "a tyre valve cut open: open 0 shut, 1 pressed",
+   "params": {
+    "open": "unit",
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.068,
+    0.089,
+    0.05
+   ],
+   "words": "tire pump inflate schrader pin"
+  },
+  "eyeball": {
+   "group": "The body",
+   "about": "an eye that looks at the reader: open 0 its pupil is small, 1 wide",
+   "params": {
+    "color": "color",
+    "pupil": "enum:round|slit|bar",
+    "open": "unit"
+   },
+   "required": [],
+   "size": [
+    0.024,
+    0.024,
+    0.0361
+   ],
+   "words": "iris pupil cornea sight vision see look cat goat animal retina"
+  },
+  "heart": {
+   "group": "The body",
+   "about": "a heart from the front, with its great vessels: squeeze 0 full, 1 pressed small",
+   "params": {
+    "squeeze": "unit",
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.114,
+    0.162,
+    0.0702
+   ],
+   "words": "beat pulse blood pump organ cardiac artery vein aorta"
+  },
+  "bone": {
+   "group": "The body",
+   "about": "a thigh bone",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.112,
+    0.456,
+    0.0645
+   ],
+   "words": "skeleton femur leg hip joint knee marrow fracture"
+  },
+  "tooth": {
+   "group": "The body",
+   "about": "a back tooth with its roots; cut: open on the pulp inside",
+   "params": {
+    "cut": "bool",
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.0128,
+    0.0207,
+    0.0104
+   ],
+   "words": "molar enamel dentist teeth root pulp decay"
+  },
+  "bloodCells": {
+   "group": "The body",
+   "about": "red blood cells, far larger than life",
+   "params": {
+    "count": "int",
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.0239,
+    0.0159,
+    0.0135
+   ],
+   "words": "blood cell red oxygen haemoglobin hemoglobin"
+  },
+  "stethoscope": {
+   "group": "The body",
+   "about": "a doctor's stethoscope",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.234,
+    0.34,
+    0.0315
+   ],
+   "words": "doctor listen heartbeat lungs chest medicine"
+  },
+  "spectacles": {
+   "group": "The body",
+   "about": "a pair of glasses",
+   "params": {
+    "color": "color"
+   },
+   "required": [],
+   "size": [
+    0.134,
+    0.0441,
+    0.134
+   ],
+   "words": "glasses lens short-sighted long-sighted near far reading sight optician"
+  }
+ }
+}

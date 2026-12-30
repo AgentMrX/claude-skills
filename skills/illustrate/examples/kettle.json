@@ -1,0 +1,529 @@
+{
+ "format": "illustrate/1",
+ "orientation": "upright",
+ "meta": {
+  "title": "Electric kettle",
+  "language": "en",
+  "intro": "An electric kettle is a jug with its own heater in the floor. Electricity makes the heater hot, the water boils, and its steam switches the kettle off.",
+  "offCaption": "Switched off: press the switch to heat the water again.",
+  "drawingLabel": "Cutaway drawing of a glass electric kettle on its power base, with the heating element under the metal floor, the water inside, the steam pipe, the bimetal disc and the switch under the handle"
+ },
+ "walls": {"bodyIn": [[3.0, 5.6], [12, 5.3], [20, 4.6], [21.6, 4.4]]},
+ "cut": {"layers": {"shell": [-85, 30], "body": [-80, 25], "core": [-70, 15]}},
+ "materials": {"steel": {"role": "metal-brushed"}},
+ "motion": {
+  "drive": {"name": "Switch", "kind": "switch", "idle": 0.5, "start": 1, "labels": ["Off", "On"]},
+  "quantities": {
+   "power": {"type": "table", "of": "drive", "points": [[0, 0], [0.4, 0], [0.5, 1], [1, 1]]},
+   "heat": {"type": "lag", "target": "power", "up": 5, "down": 12, "off": 12},
+   "boil": {"type": "table", "of": "heat", "points": [[0, 0], [0.75, 0], [1, 1]]},
+   "steam": {"type": "lag", "target": "boil", "up": 1.5, "down": 3},
+   "snap": {"type": "state", "start": 0}
+  },
+  "events": [{"when": "steam", "above": 0.85, "set": {"drive": 0, "snap": 1}}, {"when": "heat", "below": 0.5, "set": {"snap": 0}}],
+  "running": "power",
+  "glow": {"by": "heat", "s": [2.2, 2.5, 3.0, 3.4], "r": [5.8, 3.0]},
+  "gauges": [{"name": "Water heat", "of": "heat"}, {"name": "Steam", "of": "boil"}]
+ },
+ "parts": [
+  {
+   "id": "base",
+   "name": "Power base",
+   "shapes": [
+    {
+     "type": "revolve",
+     "profile": [[0, 0, 0], [6.2, 0, 1], [6.45, 0.4, 1], [6.15, 0.8, 1], [0, 0.8, 0]],
+     "material": "plastic-black",
+     "layer": "shell"
+    },
+    {"type": "cylinder", "name": "plug", "at": [0, 0.8, 0], "anchor": "base", "radius": 0.9, "length": 0.55, "sides": 24, "material": "plastic-white"},
+    {
+     "type": "cylinder",
+     "name": "pin",
+     "at": [0, 1.35, 0],
+     "anchor": "base",
+     "radius": 0.14,
+     "length": 0.55,
+     "sides": 16,
+     "material": "fitting-brass"
+    },
+    {
+     "type": "array",
+     "count": 4,
+     "from": 45,
+     "material": "rubber",
+     "shapes": [{"shape": "cone", "at": [4.8, -0.2, 0], "radius": [0.45, 0.6], "length": 0.4}],
+     "with": "shell"
+    },
+    {
+     "type": "revolve",
+     "name": "pinRing",
+     "whole": true,
+     "profile": [[0.45, 1.3], [0.58, 1.3], [0.58, 1.75], [0.45, 1.75]],
+     "material": "fitting-brass"
+    },
+    {
+     "type": "tube",
+     "name": "cord",
+     "path": [[5.9, 0.42, -128], [6.6, 0.4, -130], [7.2, 0.25, -130], [7.7, 0.18, -126]],
+     "radius": 0.22,
+     "material": "rubber"
+    }
+   ]
+  },
+  {
+   "id": "jug",
+   "name": "Glass jug",
+   "shapes": [
+    {
+     "type": "revolve",
+     "profile": [[5.85, 3.0, 0], [5.55, 12, 1], [4.85, 20, 1], [4.65, 21.6, 0], [4.4, 21.6, 0], [4.6, 20, 1], [5.3, 12, 1], [5.6, 3.0, 0]],
+     "material": "glass",
+     "layer": "body"
+    },
+    {
+     "type": "revolve",
+     "profile": [[1.3, 0.9, 0], [5.9, 0.9, 1], [6.15, 1.4, 1], [6.15, 3.5, 1], [5.9, 3.6, 0], [5.9, 1.3, 0], [1.3, 1.3, 0]],
+     "material": "plastic-black",
+     "outer": true,
+     "layer": "shell"
+    },
+    {
+     "type": "revolve",
+     "name": "socket",
+     "profile": [[0.98, 1.3], [1.3, 1.3], [1.3, 2.2], [0, 2.2], [0, 2.0], [0.98, 2.0]],
+     "material": "plastic-white",
+     "layer": "shell"
+    },
+    {"type": "spout", "at": [4.7, 21.2, -90], "length": 1.6, "width": 2.2, "tilt": 25, "material": "plastic-black"}
+   ]
+  },
+  {
+   "id": "handle",
+   "name": "Handle",
+   "shapes": [
+    {
+     "type": "handle",
+     "path": [[4.8, 20.6, 90], [7.6, 20.0, 90], [8.5, 17.5, 90], [8.6, 9.0, 90], [8.55, 6.5, 90], [8.45, 4.8, 90]],
+     "width": 1.2,
+     "depth": 0.9,
+     "material": "plastic-black"
+    },
+    {
+     "type": "plate",
+     "name": "box",
+     "phi": 90,
+     "outline": [
+      [3.35, 5.85],
+      [3.35, 8.45],
+      [3.9, 8.75],
+      [5.25, 8.75],
+      [5.25, 7.8],
+      [5.07, 7.8],
+      [5.07, 8.55],
+      [3.98, 8.55],
+      [3.53, 8.33],
+      [3.53, 6.05],
+      [5.07, 6.05],
+      [5.07, 6.2],
+      [5.25, 6.2],
+      [5.25, 5.75]
+     ],
+     "thickness": 1.5,
+     "material": "plastic-black"
+    },
+    {
+     "type": "plate",
+     "name": "boxBack",
+     "phi": 96,
+     "outline": [[3.35, 5.85], [3.35, 8.45], [3.9, 8.75], [5.25, 8.75], [5.25, 5.75]],
+     "thickness": 0.12,
+     "material": "plastic-black"
+    }
+   ]
+  },
+  {
+   "id": "switch",
+   "name": "Switch",
+   "shapes": [
+    {
+     "type": "plate",
+     "name": "rocker",
+     "phi": 90,
+     "outline": [[5.06, 6.38], [5.13, 6.85], [4.05, 7.02], [4.08, 7.22], [5.16, 7.05], [5.24, 7.52], [5.59, 7.51], [5.4, 6.28]],
+     "thickness": 0.8,
+     "bevel": 0.05,
+     "material": "plastic-red"
+    }
+   ],
+   "move": {"by": "drive", "turn": -18, "axis": "round", "pivot": [6.98, 4.95, 90]}
+  },
+  {
+   "id": "lid",
+   "name": "Lid",
+   "shapes": [
+    {
+     "type": "revolve",
+     "profile": [[4.9, 21.5, 1], [4.9, 22.2, 1], [1.0, 22.6, 0], [0, 22.6, 0], [0, 22.3, 0], [4.4, 21.9, 0], [4.4, 21.5, 0]],
+     "material": "plastic-black",
+     "layer": "body"
+    },
+    {"type": "revolve", "profile": [[0, 22.6, 0], [0.8, 22.6, 1], [0.6, 23.3, 1], [0, 23.4, 0]], "material": "plastic-black", "whole": true}
+   ]
+  },
+  {
+   "id": "element",
+   "name": "Heating element",
+   "shapes": [
+    {
+     "type": "revolve",
+     "name": "jugFloor",
+     "profile": [[0, 3.0, 0], [5.65, 3.0, 0], [5.65, 3.3, 0], [0, 3.3, 0]],
+     "material": "steel",
+     "layer": "core"
+    },
+    {"type": "ring", "r": 3.6, "s": 2.75, "thickness": 0.35, "material": "hot-wire"},
+    {"type": "ring", "r": 2.2, "s": 2.75, "thickness": 0.3, "material": "hot-wire"},
+    {"type": "tube", "name": "leadIn", "path": [[1.1, 2.15, -35], [1.5, 2.45, -35], [2.2, 2.7, -35]], "radius": 0.13, "material": "polished"},
+    {"type": "tube", "name": "leadOut", "path": [[1.1, 2.15, 145], [2.2, 2.35, 145], [3.6, 2.7, 145]], "radius": 0.13, "material": "polished"}
+   ]
+  },
+  {
+   "id": "water",
+   "name": "Water",
+   "shapes": [
+    {
+     "type": "contents",
+     "wall": "bodyIn",
+     "from": 3.3,
+     "level": 17,
+     "liquid": "water",
+     "motion": ["circulate", "boil"],
+     "by": "heat",
+     "layer": "body",
+     "bubbles": "boil",
+     "warm": "heat",
+     "reverse": true
+    }
+   ]
+  },
+  {
+   "id": "pipe",
+   "name": "Steam pipe",
+   "shapes": [
+    {
+     "type": "tube",
+     "path": [[4.1, 21.0, 80], [4.25, 20, 80], [4.8, 14, 80], [5.05, 8, 80], [5.15, 5.2, 82], [5.6, 4.3, 88], [6.15, 4.15, 90]],
+     "radius": 0.3,
+     "material": "plastic-white"
+    }
+   ]
+  },
+  {
+   "id": "disc",
+   "name": "Bimetal disc",
+   "shapes": [{"type": "cylinder", "at": [6.45, 4.15, 90], "radius": 0.55, "length": 0.15, "axis": "radial", "material": "polished"}],
+   "move": {"by": "snap", "shift": [0.28, 0]}
+  }
+ ],
+ "flows": [
+  {
+   "id": "power",
+   "kind": "electric",
+   "rate": "power",
+   "path": [
+    [7.7, 0.18, -126],
+    [7.2, 0.25, -130],
+    [6.6, 0.4, -130],
+    [5.9, 0.42, -128],
+    [1.2, 0.5, -128],
+    [0.4, 0.7, -128],
+    [0.1, 1.2, -128],
+    [0.1, 1.75, 52],
+    [0.6, 2.1, 90],
+    [1.6, 2.2, 90],
+    [5.0, 2.2, 90],
+    [6.6, 3.8, 90],
+    [6.98, 4.6, 90],
+    [7.3, 3.9, 90],
+    [5.2, 2.4, 85],
+    [3.6, 2.75, 80],
+    [2.2, 2.75, 0]
+   ]
+  },
+  {
+   "id": "steam",
+   "kind": "hot",
+   "rate": "boil",
+   "path": [[4.1, 21.0, 80], [4.25, 20, 80], [4.8, 14, 80], [5.05, 8, 80], [5.15, 5.2, 82], [5.6, 4.3, 88], [6.3, 4.15, 90]]
+  }
+ ],
+ "labels": [
+  {
+   "part": "base",
+   "text": "Electricity comes up through the round plug in its middle.",
+   "anchors": [[5.6, 0.4, -85.4], [6.3, 0.4, -95], [6.3, 0.4, 32]]
+  },
+  {"part": "switch", "text": "Pressing it down lets electricity through to the element."},
+  {"part": "element", "text": "Electricity makes it very hot, and it heats the metal floor."},
+  {"part": "water", "text": "Warmed from below, it rises, sinks back and at last bubbles."},
+  {"part": "pipe", "text": "Carries steam from the top of the jug down to the switch."},
+  {"part": "disc", "text": "Two metals stuck together: steam heat makes it snap and switch off."},
+  {"part": "jug", "text": "Holds the water and lets you watch it boil."}
+ ],
+ "names": [
+  {"part": "lid"},
+  {"part": "handle"},
+  {"part": "base", "shape": "plug", "name": "Round plug"},
+  {"part": "element", "shape": "jugFloor", "name": "Metal floor"}
+ ],
+ "steps": [
+  {
+   "name": "Switch on",
+   "caption": "Pressing the switch lets electricity flow up from the base into the kettle.",
+   "zone": ["switch", "base"],
+   "flows": [{"flow": "power"}],
+   "lens": {"caption": "The plug in the base", "look": ["plug"], "hide": ["element"]},
+   "hold": {"drive": 1, "heat": 0.15}
+  },
+  {
+   "name": "Heat",
+   "caption": "The electricity makes the hidden element under the metal floor very hot.",
+   "zone": ["element"],
+   "flows": [{"flow": "power"}],
+   "lens": {"caption": "The hot element under the floor"},
+   "hold": {"drive": 1, "heat": 0.7}
+  },
+  {
+   "name": "Warm",
+   "caption": "The hot floor warms the water above it, and the warm water rises.",
+   "zone": ["water"],
+   "lens": {"caption": "Warm water rising"},
+   "hold": {"drive": 1, "heat": 0.6}
+  },
+  {
+   "name": "Boil",
+   "caption": "Soon all the water is hot enough to boil, and bubbles of steam burst at the top.",
+   "zone": ["water"],
+   "lens": {"caption": "Bubbles of steam"},
+   "hold": {"drive": 1, "heat": 1, "steam": 0}
+  },
+  {
+   "name": "Steam",
+   "caption": "The steam rushes down a little pipe to a metal disc beside the switch.",
+   "zone": ["pipe"],
+   "flows": [{"flow": "steam"}],
+   "lens": {"caption": "Steam in the pipe"},
+   "hold": {"drive": 1, "heat": 1, "steam": 0.5}
+  },
+  {
+   "name": "Click",
+   "caption": "Heated by the steam, the disc snaps outward and flips the switch off.",
+   "zone": ["disc", "switch"],
+   "lens": {
+    "eye": [13, 6.2, 46],
+    "at": [7.0, 4.45, 90],
+    "fov": 15,
+    "spot": [6.45, 4.4, 88],
+    "caption": "The disc tips the switch",
+    "show": [{"use": "disc"}, {"use": "rocker"}, {"use": "box"}, {"use": "boxBack"}, {"use": "pipe"}]
+   },
+   "hold": {"heat": 1, "steam": 1}
+  }
+ ],
+ "lens": {"opening": {"step": 4, "caption": "Water boiling, close up"}, "off": {"step": 6, "caption": "The disc, snapped"}},
+ "boxes": [
+  {
+   "title": "Tea on a mountain",
+   "kind": "related object",
+   "captions": ["High up, the air is thin, so water boils before it is really hot.", "Too cool for the leaves: the tea comes out weak."],
+   "bookPicture": {
+    "height": 112,
+    "turn": -14,
+    "tilt": 7,
+    "items": [
+     {"prop": "peak", "at": [0.16, -0.75], "tall": 0.56},
+     {"prop": "campStove", "at": [-0.12, 0.2]},
+     {"prop": "kettle", "kind": "whistling", "color": "teal", "at": [-0.12, 0.19, 0.2], "steam": true},
+     {"prop": "mug", "at": [0.11, 0.26], "scale": 1.25, "color": "yellow", "drink": "tea"}
+    ]
+   },
+   "picture": {
+    "set": "snow",
+    "turn": -18,
+    "tilt": 5,
+    "items": [
+     {"prop": "mountain", "at": [14, -2, -260], "tall": 34},
+     {"prop": "tent", "at": [0.95, -0.5], "color": "orange"},
+     {"prop": "campStove", "at": [-0.52, 0.62], "scale": 1.35},
+     {"prop": "kettle", "kind": "whistling", "at": [-0.52, 0.25, 0.62], "color": "teal", "scale": 1.35},
+     {"prop": "person", "at": [-1.05, 0.15], "turn": 50, "pose": "kneel", "shirt": "red", "hat": "hood", "hatColor": "red"}
+    ]
+   },
+   "sources": [
+    {
+     "name": "USDA, High Altitude Cooking",
+     "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/high-altitude-cooking",
+     "quote": "As atmospheric pressure decreases, water boils at lower temperatures"
+    },
+    {
+     "name": "Univ. of Illinois Physics Van, tea altitude",
+     "url": "https://van.physics.illinois.edu/ask/listing/16234",
+     "quote": [
+      "the rates at which chemicals leach from the tea can be very sensitive to small temperature differences",
+      "it isn't surprising that the high-altitude tea was weak"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Why the disc clicks",
+   "kind": "strip",
+   "numbered": true,
+   "bookPicture": {
+    "height": 98,
+    "turn": -10,
+    "tilt": 11,
+    "ground": "none",
+    "items": [
+     {"id": "disc", "prop": "snapDisc", "at": [0, 0, 0], "scale": 1.3, "bend": -1, "pin": 0.0068},
+     {"id": "contacts", "prop": "contacts", "at": [0, 0.0133, 0], "open": 0}
+    ]
+   },
+   "frames": [
+    {"caption": "**Cold:** two metals joined in one dome."},
+    {
+     "caption": "**Hotter:** one metal grows more, straining it.",
+     "change": {"disc": {"bend": -0.72, "hot": 0.75}},
+     "add": [
+      {"prop": "flowArrow", "color": "orange", "width": 0.006, "points": [[-0.0125, -0.0075, 0.012], [-0.0115, 0.0005, 0.012]]},
+      {"prop": "flowArrow", "color": "orange", "width": 0.006, "points": [[0.0125, -0.0075, 0.012], [0.0115, 0.0005, 0.012]]}
+     ],
+     "step": 5
+    },
+    {
+     "caption": "**Snap!** It flips, like an umbrella in the wind.",
+     "change": {"disc": {"bend": 1, "hot": 1}, "contacts": {"open": 1}},
+     "add": [{"prop": "flowArrow", "color": "red", "width": 0.006, "points": [[-0.0075, 0.0105, 0.006], [-0.0075, 0.0185, 0.006]]}],
+     "step": 6
+    }
+   ],
+   "sources": [
+    {
+     "name": "Patent US 6640646, bimetal snap disc",
+     "url": "https://patents.google.com/patent/US6640646B2/en",
+     "quote": "materials of relatively low and high thermal expansion coefficients joined together along a common interface"
+    },
+    {
+     "name": "Patent US 6874368, bimetal disc",
+     "url": "https://patents.google.com/patent/US6874368B2/en",
+     "quote": "One of the members 2 is formed of a material having a relatively high coefficient or rate of thermal expansion"
+    },
+    {
+     "name": "Patent US 6914514, kettle steam switch",
+     "url": "https://patents.google.com/patent/US6914514B2/en",
+     "quote": "a bimetallic element of dished shape which inverts above said predetermined temperature"
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "part": "disc",
+   "text": "The first kettle to switch itself off used a steam pipe and a bending strip of two metals.",
+   "bookPicture": {
+    "height": 112,
+    "turn": -20,
+    "tilt": 13,
+    "items": [{"prop": "kettle", "at": [-0.12, 0], "steam": true}, {"prop": "mug", "at": [0.075, 0.06]}, {"prop": "teapot", "at": [0.24, -0.06]}]
+   },
+   "picture": {
+    "set": "counter",
+    "turn": -22,
+    "tilt": 12,
+    "items": [
+     {"prop": "kettle", "at": [-0.22, 0], "steam": true},
+     {"prop": "mug", "at": [0.06, 0.1]},
+     {"prop": "mug", "at": [0.18, 0.02], "color": "red"},
+     {"prop": "teapot", "at": [0.4, -0.04]}
+    ]
+   },
+   "source": {
+    "name": "Wikipedia, Kettle",
+    "url": "https://en.wikipedia.org/wiki/Kettle",
+    "quote": [
+     "brought out its stainless steel K1 model as the first fully automatic kettle",
+     "A bimetallic strip, heated through a pipe by the steam produced as the water comes to the boil, flexes"
+    ]
+   }
+  },
+  {
+   "part": "water",
+   "text": "Nobody fully understood how a whistling kettle whistles until a university student worked it out.",
+   "bookPicture": {
+    "height": 112,
+    "turn": -20,
+    "tilt": 16,
+    "items": [
+     {"prop": "gasRing", "at": [-0.12, 0]},
+     {"prop": "kettle", "kind": "whistling", "at": [-0.12, 0.073, 0], "steam": true, "color": "red"},
+     {"prop": "notebook", "at": [0.27, 0.05], "turn": -14, "scale": 0.95}
+    ]
+   },
+   "picture": {
+    "set": "room",
+    "place": {"rug": false},
+    "turn": -24,
+    "tilt": 12,
+    "items": [
+     {"prop": "hob", "at": [-0.45, -0.9]},
+     {"prop": "kettle", "kind": "whistling", "at": [-0.59, 0.92, -0.77], "steam": true, "scale": 1.25, "color": "red"},
+     {"prop": "person", "at": [0.35, -0.45], "turn": -50, "pose": "hold", "shirt": "green", "glasses": true, "style": "curly", "skin": 2},
+     {"prop": "notebook", "at": [0.07, 1.1, -0.18], "turn": -50, "tip": [24, 0]}
+    ]
+   },
+   "source": {
+    "name": "Wikipedia, Kettle",
+    "url": "https://en.wikipedia.org/wiki/Kettle",
+    "quote": ["The exact mechanism by which this occurs was not fully understood until a paper", "a fourth-year engineering undergraduate"]
+   }
+  },
+  {
+   "text": "After one big football match, millions of British kettles went on at once.",
+   "bookPicture": {
+    "turn": -18,
+    "tilt": 11,
+    "items": [
+     {"prop": "crtTv", "at": [-0.32, 0], "aerial": false},
+     {"prop": "kettle", "at": [0.28, 0.1], "scale": 1.7, "steam": true},
+     {"prop": "mug", "at": [0.58, 0.2], "scale": 1.7, "color": "yellow"}
+    ]
+   },
+   "picture": {
+    "set": "room",
+    "place": {"wall": "#cfe0d6", "windowAt": -0.2},
+    "sky": "night",
+    "turn": -16,
+    "tilt": 11,
+    "zoom": 1.0,
+    "items": [
+     {"prop": "tv", "at": [1.25, -0.9], "turn": -22},
+     {"prop": "sofa", "at": [-1.75, -0.75], "turn": 24, "color": "teal"},
+     {"prop": "person", "at": [0.12, -0.85], "turn": 40, "pose": "cheer", "shirt": "red", "hair": "hairBlack", "skin": 3},
+     {"prop": "person", "at": [-0.78, 0.45], "turn": 12, "pose": "walk", "shirt": "yellow", "right": [-0.12, 1.1, 0.34], "left": [0.12, 1.1, 0.34]},
+     {"prop": "kettle", "at": [-0.71, 1.02, 0.8], "turn": 0}
+    ]
+   },
+   "source": {
+    "name": "Wikipedia, TV pickup",
+    "url": "https://en.wikipedia.org/wiki/TV_pickup",
+    "quote": ["The largest ever pickup occurred on 4 July 1990", "the switching on of millions of electric kettles to brew cups of tea or coffee"]
+   }
+  }
+ ],
+ "simplified": [
+  "The water turns pink here as it heats up, but real water stays clear.",
+  "The wires to the switch are left out.",
+  "The safety switch for a kettle with no water in it is left out."
+ ]
+}

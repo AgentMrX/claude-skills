@@ -1,0 +1,73 @@
+{
+"format": "illustrate/1",
+"starter": "rooms",
+"meta": {
+  "title": "[Name of the machine]",
+  "intro": "A [name of the machine] is [what it is, in a few plain words]. [Then the one idea of how it works, warm and direct, as if you told it to a child.]",
+  "drawingLabel": "[One sentence that describes the drawing for a screen reader.]"},
+"spools": {"screw": {"speed": "spin", "max": 1.2, "dir": -1}},
+"motion": {
+  "drive": {"name": "Speed", "idle": 0.25, "start": 0.6, "labels": ["Off", "Low", "High"]},
+  "quantities": {
+    "target": {"type": "table", "of": "drive", "points": [[0, 0], [0.12, 0], [0.13, 0.35], [0.25, 0.4], [1, 1]]},
+    "spin": {"type": "lag", "target": "target", "up": 0.9, "down": 0.9, "off": 0.9, "coast": 2.5, "snap": 0.002},
+    "flow": {"type": "pos", "of": "spin"},
+    "fill": {"type": "lag", "target": "target", "up": 3, "down": 3}},
+  "running": "flow",
+  "gauges": [{"name": "Propeller", "of": "flow"}, {"name": "Tank", "of": "fill"}]},
+"parts": [
+  {"id": "hull", "name": "Hull", "shapes": [
+    {"type": "revolve", "name": "skin", "outer": true, "segments": 160, "profile": [[0, 0, 1], [1.85, 0.8, 1], [2.94, 2.4, 1], [3.7, 6.2, 1], [3.7, 20, 1], [3.6, 24, 1], [2.7, 28.6, 1], [1.2, 32], [0.9, 32], [2.45, 28.5, 1], [3.38, 24, 1], [3.5, 20, 1], [3.5, 6.2, 1], [2.75, 2.6, 1], [1.7, 1.05, 1], [0, 0.3]], "windows": [{"round": 0.35, "outline": [[3.0, -118], [5.4, -118], [5.4, -134], [9.6, -134], [9.6, -100], [10.4, -100], [10.4, 16], [7.6, 16], [7.6, 34], [4.4, 34], [4.4, 8], [3.0, 8]]}, {"round": 0.35, "outline": [[11.9, -128], [13.0, -128], [13.0, -62], [18.6, -62], [18.6, -122], [20.2, -122], [20.2, 24], [17.4, 24], [17.4, 40], [12.8, 40], [12.8, 20], [11.9, 20]]}, {"round": 0.35, "outline": [[21.6, -116], [23.2, -116], [23.2, -130], [27.4, -130], [27.4, -30], [28.4, -30], [28.4, 14], [25.2, 14], [25.2, 34], [22.4, 34], [22.4, 4], [21.6, 4]]}], "material": "hull-dark"}]},
+  {"id": "sail", "name": "Tower", "detail": "off", "shapes": [
+    {"type": "plate", "name": "sailBody", "phi": -90, "outline": [[13.6, 3.3], [13.9, 6.6], [14.3, 6.95], [17.0, 6.95], [17.6, 6.6], [18.2, 3.3]], "thickness": 1.5, "bevel": 0.45, "material": "hull-plate"},
+    {"type": "cylinder", "name": "periscope", "at": [2.6, 15.0, -90], "radius": 0.16, "length": 11.6, "axis": "radial", "sides": 20, "material": "polished"}]},
+  {"id": "fins", "name": "Fins", "detail": "off", "shapes": [
+    {"type": "plate", "name": "rudderTop", "phi": -90, "outline": [[29.2, 2.0], [30.0, 4.4], [31.8, 4.4], [31.8, 1.2]], "thickness": 0.36, "bevel": 0.12, "material": "hull-plate"},
+    {"type": "plate", "name": "rudderLow", "phi": 90, "outline": [[29.2, 2.0], [30.0, 4.1], [31.8, 4.1], [31.8, 1.2]], "thickness": 0.36, "bevel": 0.12, "material": "hull-plate"},
+    {"type": "plate", "name": "finNear", "phi": 0, "outline": [[29.2, 2.0], [30.2, 4.6], [31.8, 4.6], [31.8, 1.2]], "thickness": 0.36, "bevel": 0.12, "material": "hull-plate"},
+    {"type": "plate", "name": "finFar", "phi": 180, "outline": [[29.2, 2.0], [30.2, 4.6], [31.8, 4.6], [31.8, 1.2]], "thickness": 0.36, "bevel": 0.12, "material": "hull-plate"}]},
+  {"id": "walls", "name": "Walls", "shapes": [
+    {"type": "revolve", "name": "wall1", "whole": true, "material": "paint-white", "segments": 72, "profile": [[0, 5.0], [3.5, 5.0], [3.5, 5.18], [0, 5.18]]},
+    {"type": "revolve", "name": "wall2", "whole": true, "material": "paint-white", "segments": 72, "profile": [[0, 11.1], [3.52, 11.1], [3.52, 11.28], [0, 11.28]]},
+    {"type": "revolve", "name": "wall3", "whole": true, "material": "paint-white", "segments": 72, "profile": [[0, 20.8], [3.52, 20.8], [3.52, 20.98], [0, 20.98]]},
+    {"type": "revolve", "name": "wall4", "whole": true, "material": "paint-white", "segments": 72, "profile": [[0, 28.4], [2.5, 28.4], [2.5, 28.58], [0, 28.58]]},
+    {"type": "box", "at": [1.55, 13.0, 90], "size": [6.1, 16.0, 0.16], "material": "wood", "name": "floor"}]},
+  {"id": "tank", "name": "Tank", "shapes": [
+    {"type": "pool", "name": "water", "outer": 2.7, "from": 3, "to": 5, "by": "fill"}]},
+  {"id": "battery", "name": "Batteries", "shapes": [
+    {"type": "box", "at": [2.35, 6.1, 90], "size": [3.4, 0.98, 1.5], "material": "drum-dark", "name": "cell0"},
+    {"type": "box", "at": [2.35, 7.22, 90], "size": [3.4, 0.98, 1.5], "material": "drum-dark", "name": "cell1"},
+    {"type": "box", "at": [2.35, 8.34, 90], "size": [3.4, 0.98, 1.5], "material": "drum-dark", "name": "cell2"},
+    {"type": "box", "at": [2.35, 9.46, 90], "size": [3.4, 0.98, 1.5], "material": "drum-dark", "name": "cell3"}]},
+  {"id": "control", "name": "Control room", "shapes": [
+    {"type": "box", "at": [0.7, 12.4, 58], "size": [2.6, 1.0, 1.9], "material": "housing", "name": "console"},
+    {"type": "box", "at": [0.9, 18.6, 60], "size": [2.4, 1.5, 1.7], "material": "housing", "name": "panel"},
+    {"type": "box", "at": [1.05, 16.6, 72], "size": [0.9, 0.9, 1.0], "material": "plastic-red", "name": "seat"}]},
+  {"id": "motor", "name": "Motor", "shapes": [
+    {"type": "revolve", "name": "motorBody", "whole": true, "material": "paint-green", "segments": 80, "profile": [[0, 22.2], [1.25, 22.2, 1], [1.55, 22.6, 1], [1.55, 26.0, 1], [1.25, 26.4, 1], [0, 26.4]]},
+    {"type": "box", "at": [1.95, 24.3, 90], "size": [2.2, 3.0, 1.3], "material": "casing", "name": "motorFoot"}]},
+  {"id": "screw", "name": "Propeller", "shapes": [
+    {"type": "lathe", "name": "shaft", "spool": "screw", "material": "shaft-light-stripe", "profile": [[0, 26.2], [0.3, 26.2], [0.3, 33.0], [0.75, 33.25], [0.72, 34.6], [0.3, 35.3], [0, 35.4]]},
+    {"type": "blades", "name": "blades", "spool": "screw", "at": 34.0, "count": 5, "chord": [1.2, 2.0], "thickness": [0.2, 0.08], "stagger": [35, 60], "hub": 0.6, "tip": 3.3, "camber": 0.15, "material": "brass"}]}],
+"labels": [
+  {"part": "tank", "text": "[What it does, with a verb.]"},
+  {"part": "battery", "text": "[What it does, with a verb.]"},
+  {"part": "control", "text": "[What it does, with a verb.]"},
+  {"part": "motor", "text": "[What it does, with a verb.]"},
+  {"part": "screw", "text": "[What it does, with a verb.]"}],
+"names": [
+  {"part": "sail"},
+  {"part": "fins"},
+  {"part": "hull"}],
+"steps": [
+  {"name": "[Step 1]", "caption": "[What comes in first, and what takes it in.]", "zone": ["tank"], "sweep": {"of": "fill", "from": 0, "to": 1, "seconds": 4}, "mark": "in", "lens": {"caption": "The tank [what to see]"}},
+  {"name": "[Step 2]", "caption": "[What that sets going, following from the step before.]", "zone": ["battery"], "mark": "heat", "lens": {"caption": "The batteries [what to see]"}},
+  {"name": "[Step 3]", "caption": "[What happens to it inside.]", "zone": ["motor", "control"], "mark": "turn", "lens": {"caption": "The motor [what to see]"}},
+  {"name": "[Step 4]", "caption": "[What leaves in the end, and what it does for us.]", "zone": ["screw"], "mark": "out", "lens": {"caption": "The propeller [what to see]"}}],
+"boxes": [
+  {"title": "[A neighbouring topic]", "kind": "related object", "captions": ["[One thing about it that an adult did not know.]", "[Why it is so, or how it differs.]"], "bookPicture": {"turn": -24, "tilt": 12, "items": [{"prop": "box"}]}, "sources": [{"name": "[Site, page]", "url": "https://example.org/page", "quote": "[One sentence of that page, copied word for word.]"}]},
+  {"title": "[What changes, or why]", "kind": "strip", "numbered": true, "bookPicture": {"height": 84, "turn": -18, "tilt": 14, "ground": "none", "items": [{"id": "thing", "prop": "box"}]}, "frames": [{"caption": "**[First:]** [how the thing is before.]"}, {"caption": "**[Then:]** [what happens to it, and why.]", "change": {"thing": {"turn": 30}}}, {"caption": "**[So:]** [what comes of it.]", "change": {"thing": {"turn": 60}}}], "sources": [{"name": "[Site, page]", "url": "https://example.org/page", "quote": "[One sentence of that page, copied word for word.]"}]}],
+"facts": [
+  {"text": "[A small true story with a surprise, in one sentence.]", "bookPicture": {"turn": -24, "tilt": 12, "items": [{"prop": "box"}]}, "source": {"name": "[Site, page]", "url": "https://example.org/page", "quote": "[One sentence of that page, copied word for word.]"}}],
+"simplified": ["[One short sentence: what the drawing leaves out, enlarges or only estimates.]"]
+}

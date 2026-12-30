@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="/*@@LANG@@*/"/*@@DIR@@*/>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>/*@@TITLE@@*/</title>
+<!-- Made with the illustrate skill. three.js r170 (MIT, Copyright 2010-2024 three.js authors) and the Cabin font
+     (SIL Open Font License 1.1, Copyright 2018 The Cabin Project Authors) are embedded below. -->
+<style>
+/*@@FONT@@*/
+  :root{
+    --paper:#ffffff; --ink:#1a1a1a; --text:#222; --quiet:#8c8c8c; --soft:#6e6e6e;
+    --gill:"Illustrate Cabin",Cabin,"Gill Sans Nova","Gill Sans MT","Gill Sans",Candara,"Trebuchet MS",sans-serif;
+  }
+  /* scripts that Cabin does not hold: the reader's own fonts, by name, so that the page does not take whatever comes first. Latin letters and figures stay in Cabin */
+  html:lang(ru){--gill:"Illustrate Cabin","PT Sans","Segoe UI","Noto Sans","Helvetica Neue",sans-serif}
+  html:lang(zh):not(:lang(zh-TW)):not(:lang(zh-HK)){--gill:"Illustrate Cabin","PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif}
+  html:lang(ja){--gill:"Illustrate Cabin","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo","Noto Sans CJK JP","Noto Sans JP",sans-serif}
+  html:lang(hi){--gill:"Illustrate Cabin","Kohinoor Devanagari","Nirmala UI","Noto Sans Devanagari",sans-serif}
+  html,body{margin:0;height:100%;background:var(--paper);overflow:hidden}
+  /* the page is laid out at 1280 x 800 and scaled to the window; the fixed body keeps that width from widening a phone's screen */
+  @media (any-pointer:coarse){ html{-webkit-text-size-adjust:100%;text-size-adjust:100%} body{position:fixed;left:0;top:0;width:100%} }
+  body{font-family:var(--gill);color:var(--text);-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
+  #stage{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0}
+  #gl{position:absolute;left:0;top:0;width:1280px;height:800px;z-index:0;cursor:default;touch-action:none}
+  #gl.grab{cursor:grab}
+  #gl.grabbing{cursor:grabbing}
+  #gl.hit{cursor:pointer}
+  #ov{position:absolute;left:0;top:0;z-index:2;pointer-events:none;overflow:visible}
+  .abs{position:absolute;z-index:3}
+  button{font-family:inherit}
+  button:focus-visible,[tabindex]:focus-visible{outline:1px dotted var(--ink);outline-offset:3px}
+  #head{left:40px;top:18px;display:flex;align-items:center;gap:18px}
+  #head h1{margin:0;font-size:52px;font-weight:700;letter-spacing:-.8px;color:#111;line-height:1}
+  #intro{left:40px;top:92px;width:250px;margin:0;font-size:15px;line-height:1.45}
+  .lab{position:absolute;z-index:3;font-size:13.5px;line-height:1.33;color:var(--text);cursor:pointer;transition:color .18s,opacity .25s}
+  .lab .nm{border-bottom:1px dotted #8a8a8a;transition:border-color .18s}
+  .lab:hover .nm,.lab.on .nm,.lab:focus-visible .nm,.lab.hov .nm{border-bottom:1px solid #111}
+  .lab.q .nm{border-bottom-color:#c9c9c9}
+  .lab.L{text-align:right}
+  .lab.q{color:var(--quiet)}
+  .lab.on{color:#000}
+  .lab.hid{opacity:.42}
+  .lab.hid.on{opacity:1}
+  /* small labels: a bare name close to its part, lighter than the labels; it goes where the drawing or another line needs the place */
+  .small{position:absolute;z-index:3;font-size:12px;line-height:15px;color:#4a4a4a;cursor:pointer;white-space:nowrap;transition:color .18s,opacity .25s}
+  .small span{border-bottom:1px dotted transparent;transition:border-color .18s}
+  .small:hover,.small.on,.small.hov{color:#000} .small:hover span,.small.on span,.small.hov span,.small:focus-visible span{border-bottom-color:#8a8a8a}
+  .small.q{color:#a6a6a6}
+  .small.gone{opacity:0;pointer-events:none}
+  /* the legend of the systems: a chip of colour and a name, in pen */
+  #legend{position:absolute;z-index:3;margin:0;padding:0;list-style:none;font-size:12px;line-height:19px;color:#2a2a2a;pointer-events:none}
+  #legend li{position:absolute;white-space:nowrap;transition:color .18s}
+  #legend li.q{color:#a6a6a6}
+  #legend i{display:inline-block;width:10px;height:10px;border:1px solid #1c1826;border-radius:2px;margin-right:7px;vertical-align:-1.5px}
+  #pickhint{display:block;margin-top:9px;font-size:12px;line-height:1.3;color:var(--soft)}
+  #power{left:1032px;top:44px;width:208px;display:flex;gap:14px;font-size:12.5px}
+  #power .t{font-weight:700;font-size:13px;line-height:16px;white-space:nowrap}
+  #lever{display:block;margin-top:4px;cursor:grab;touch-action:none;width:76px;height:128px}
+  #lever.drag{cursor:grabbing}
+  #lever svg{display:block;overflow:visible}
+  #power .g{margin-bottom:16px}
+  #power .g svg{display:block;margin-top:3px;overflow:visible}
+  /* a gauge with a handle can be set by the reader, like the sliders; one without only shows */
+  .level[role=slider]{touch-action:none}
+  .level .hold{cursor:pointer}
+  #cutctl{left:40px;top:704px;width:230px;font-size:13px}
+  #cutctl .row{display:flex;align-items:center;gap:10px}
+  #cutctl .nm{font-weight:700;font-size:14px}
+  #cut{-webkit-appearance:none;appearance:none;flex:1;height:16px;background:transparent;margin:0;cursor:pointer}
+  #cut::-webkit-slider-runnable-track{height:1px;background:#a3a3a8}
+  #cut::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;margin-top:-5px;border:1px solid #6d6d74;background:radial-gradient(circle at 38% 32%,#ffffff,#d6d6dc 70%,#b9b9c2)}
+  #cut::-moz-range-track{height:1px;background:#a3a3a8}
+  #cut::-moz-range-thumb{width:10px;height:10px;border-radius:50%;border:1px solid #6d6d74;background:radial-gradient(circle at 38% 32%,#ffffff,#d6d6dc 70%,#b9b9c2)}
+  #cut:focus-visible{outline:1px dotted var(--ink);outline-offset:3px}
+  #cutctl .ticks{display:flex;justify-content:space-between;margin:3px 0 0 72px;color:var(--soft);font-size:12px}
+  #cutctl .rv{margin-top:10px}
+  button.link{font-size:13px;color:var(--text);background:none;border:0;padding:0;border-bottom:1px solid #999;cursor:pointer}
+  /* the sources: a control at the right end of the row of Reset view, and the list it opens, which lies over the page in the window's own px */
+  #cutctl .rv{position:relative}
+  #sources{position:absolute;right:0;top:0}
+  #sources[hidden],#sourceList[hidden]{display:none}
+  #sourceList{position:fixed;z-index:20;box-sizing:border-box;width:min(40em,calc(100vw - 24px));overflow:auto;overscroll-behavior:contain;padding:1em 1.3em 1.2em;background:#fff;border:1px solid #a3a3a8;box-shadow:0 2px 14px rgba(40,40,60,.12);font-size:13px;line-height:1.4;color:var(--text)}
+  #sourceList:focus{outline:none}
+  #sourceList h2{margin:0;font-size:1.6em;line-height:1.1;color:#111}
+  #sourceList h3{margin:1.1em 0 0;padding-top:.7em;border-top:1px solid #d9d9de;font-size:1.08em;line-height:1.25;color:#111}
+  #sourceList ul{margin:0;padding:0;list-style:none}
+  #sourceList li{margin:.55em 0 0}
+  #sourceList p{margin:0;overflow-wrap:anywhere}
+  #sourceList .from{color:var(--soft)}
+  #sourceList a{color:var(--text);text-decoration:underline;text-decoration-color:#999;text-underline-offset:2px}
+  #sourceList a:hover{text-decoration-color:#111}
+  #sourceList a:focus-visible{outline:1px dotted var(--ink);outline-offset:3px}
+  #timeline{left:0;width:1280px;top:614px;display:flex;justify-content:center;gap:16px;pointer-events:none}
+  .thumb{pointer-events:auto;background:none;border:0;padding:0;margin:0;width:76px;cursor:pointer;opacity:.62;transition:opacity .2s;color:var(--text)}
+  .thumb:hover{opacity:.9}
+  .thumb.on{opacity:1}
+  .thumb svg{display:block;width:68px;height:40px;margin:0 auto;padding:3px 4px;border:1px solid transparent}
+  .thumb.on svg{border-color:#7d7d86}
+  .thumb span{display:block;font-size:12px;line-height:1.2;margin-top:3px;white-space:nowrap}
+  .thumb b{font-weight:700;margin-right:3px}
+  #caption{left:0;width:1280px;top:706px;margin:0;text-align:center;font-size:15px;line-height:20px;height:20px;pointer-events:none}
+  #caption span{display:inline-block;pointer-events:auto}
+  #caption .n{color:var(--soft);margin-right:10px;font-size:13px}
+  #transport{left:0;width:1280px;top:744px;display:flex;justify-content:center;align-items:center;gap:18px;pointer-events:none}
+  #transport button{pointer-events:auto;background:none;border:0;padding:0;cursor:pointer;color:#3d3d3d;display:flex;align-items:center;justify-content:center}
+  #transport .sm{width:34px;height:34px;border-radius:50%}
+  #transport .sm:hover{background:#f4f4f6}
+  #transport .big{width:42px;height:42px;border-radius:50%;background:#fff;color:#2e2e2e;box-shadow:inset 0 0 0 1px #8a8a8a,0 1px 2px rgba(40,40,60,.14)}
+  #transport .big:hover{background:#f4f4f6}
+  /* side material: two neighbouring-topic boxes and the fun-fact card, each picture inside its box's rule */
+  .box{z-index:3;border:1px solid #8ea3bf;padding:9px 14px 10px;box-sizing:border-box;background:#fff;cursor:pointer;transition:border-color .25s,box-shadow .25s}
+  .box.on{border-color:#2f5d99;box-shadow:inset 0 0 0 .5px #2f5d99}
+  .box.on h2{color:#000}
+  .box.q{border-color:#cfd7e2}
+  .box.hov{border-color:#2f5d99}
+  .box h2{margin:0;font-size:21px;font-weight:700;color:#111;line-height:1.1;transition:opacity .25s}
+  .box.q h2,.box.q .sidepic{opacity:.86}
+  .box.nopart{cursor:default}
+  #box1{left:40px;top:200px;width:244px}
+  #box2{left:968px;top:584px;width:272px}
+  .sidepic{margin-top:6px}
+  .sidepic canvas,.fact canvas.factpic{display:block;width:100%;height:auto;border-radius:3px}
+  .sidecaps{display:grid;grid-template-columns:1fr;gap:12px;margin-top:5px}
+  .sidecaps.n2{grid-template-columns:1fr 1fr}
+  .sidecaps.n3{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .sidecaps p{margin:0;font-size:12px;line-height:1.28;color:#2a2a2a}
+  .sidecaps.n3 p{font-size:11.5px}
+  .sidecaps b{font-weight:700}
+  #fact{left:40px;top:446px}
+  .fact{z-index:3;border:1px solid #cfae8e;padding:8px 14px 10px;box-sizing:border-box;background:#fff;width:244px;height:242px;cursor:default}
+  .fact .kick{display:flex;justify-content:space-between;align-items:center;height:20px}
+  .fact .kick b{font-size:14px;font-weight:700;color:#a85a1c}
+  .fact .dots{display:flex;gap:2px;margin-right:-4px}
+  .fact .dots button{width:16px;height:16px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .fact .dots button i{display:block;width:7px;height:7px;border-radius:50%;border:1.2px solid #a85a1c;box-sizing:border-box;transition:background .3s}
+  .fact .dots button.on i{background:#a85a1c}
+  .fact .fstage{position:relative;height:198px;margin-top:4px}
+  .fact .layer{position:absolute;left:0;top:0;right:0;bottom:0;opacity:0;transition:opacity .45s ease;pointer-events:none}
+  .fact .layer.on{opacity:1;pointer-events:auto}
+  .fact .layer p.src{margin:4px 0 0;font-size:11.5px;line-height:14px;color:#8c8c8c}
+  .fact .layer p.src a{color:#8c8c8c;text-decoration:underline;text-decoration-color:#c9c9c9;text-underline-offset:2px}
+  .fact .layer p.src a:hover{color:#555}
+  .fact.rm .layer{transition:none}
+  .fact .layer p{margin:5px 0 0;font-size:13px;line-height:1.32}
+  .sidepic canvas:not(.done),.fact canvas.factpic:not(.done){background:#f3efe6}
+  .fact .factpic{position:absolute;left:0;bottom:0;width:100%}
+  .noted{position:relative} .noted canvas{display:block;width:100%;height:auto}
+  .noted svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+  .noted text{font-size:11.5px;fill:#1a1a1a} .noted path{fill:none;stroke:#1a1a1a;stroke-width:.8}
+  .fact .noted.factpic{position:absolute}
+  body.bookside .sidepic canvas:not(.done),body.bookside .fact canvas:not(.done){background:none}
+  /* a strip (one thing in changing states) or a row (kinds side by side) as the second box: wide, at the foot of the page,
+     with the steps moved into the space beside it (layout.json, wide) */
+  #stage.wide #box2{left:780px;top:604px;width:460px}
+  #stage.wide #timeline,#stage.wide #caption,#stage.wide #transport{left:300px;width:464px}
+  #stage.wide.many .thumb{width:64px} #stage.wide.many .thumb svg{width:56px;height:33px;padding:3px} #stage.wide.many .thumb span{margin-left:-6px;margin-right:-6px;margin-top:10px}
+  #stage.wide #caption{top:698px;height:36px;line-height:18px;display:flex;align-items:center;justify-content:center;text-wrap:balance}
+  #stage.wide #caption span span{display:inline}
+  #stage.wide #transport{top:750px}
+  .frames{display:grid;margin-top:6px} .frames.n2{grid-template-columns:repeat(2,1fr);gap:18px} .frames.n3{grid-template-columns:repeat(3,1fr);gap:14px} .frames.n4{grid-template-columns:repeat(4,1fr);gap:10px}
+  .frame{min-width:0;width:100%;align-self:start;margin:0;padding:0;border:0;background:none;text-align:left;color:inherit;font:inherit;display:block;border-radius:3px}
+  .frame .sidepic{margin-top:0}
+  .frame p{margin:5px 0 0;font-size:12px;line-height:1.24;color:#2a2a2a} .frames.n4 .frame p{font-size:11.5px}
+  .frame b{font-weight:700} .frame .num{font-weight:700;margin-right:4px}
+  .frame.go{cursor:pointer} .frame.go b{border-bottom:1px dotted #8a8a8a;transition:border-color .18s} .frame.go:hover b,.frame.on b{border-bottom:1px solid #111}
+  .frame.on{box-shadow:0 0 0 4px #fff,0 0 0 5px #2f5d99}
+  .box h2 .apart{float:right;font-size:11.5px;font-weight:400;color:#6e6e6e;line-height:23px}
+  #checkBanner{position:absolute;left:300px;top:4px;z-index:9;max-width:680px;padding:6px 10px;border-radius:4px;background:#fff4e5;border:1px solid #d9822b;color:#6b3a06;font-size:12.5px;line-height:1.35;display:none}
+  #checkBanner.show{display:block}
+  /* inspect: the enlarged drawing may pass over the page, so the page around it goes away */
+  #intro,#power,.box,#fact,#lens,#timeline,#labels{transition:opacity .3s}
+  #stage.inspect #intro,#stage.inspect #power,#stage.inspect .box,#stage.inspect #fact,#stage.inspect #lens,#stage.inspect #labels{opacity:0 !important;pointer-events:none}
+  #stage.inspect #labels .lab{pointer-events:none}
+  #stage.inspect #timeline{opacity:0;pointer-events:none}
+  #stage.inspect #leaders{visibility:hidden}
+  #stage.inspect #head h1,#stage.inspect #caption>span,#stage.inspect #transport>span,#stage.inspect #cutctl{background:rgba(255,255,255,.88);box-shadow:0 0 14px 10px rgba(255,255,255,.88);border-radius:10px}
+  #zoomInd{margin-left:10px;font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
+  #partTag{position:absolute;z-index:5;pointer-events:none;font-size:12.5px;line-height:1;padding:4px 7px;border-radius:4px;background:rgba(255,255,255,.92);color:#222;box-shadow:0 0 0 1px #c9c9d2;opacity:0;transition:opacity .15s;white-space:nowrap}
+  #partTag.show{opacity:1}
+  /* a phone held upright shows the whole page, small */
+  #turn{display:none}
+  @media (orientation:portrait) and (max-width:600px) and (pointer:coarse){
+    #turn{display:block;position:absolute;left:0;top:calc(50% + 31.25vw + 18px);width:100%;margin:0;text-align:center;font-size:13px;line-height:18px;color:var(--soft);pointer-events:none}
+    #stage.inspect + #turn{display:none}
+  }
+  /* where a narrow window shows the page small, the control stands under it at its full size */
+  body>#sources{left:50%;right:auto;top:calc(50% + 31.25vw + 48px);transform:translateX(-50%);z-index:20}
+  #stage.inspect~#sources{display:none}
+  body>#sources::after{content:'';position:absolute;left:-16px;right:-16px;top:-14px;bottom:-14px}
+  /* fingers get more room round the small controls than the eye sees */
+  @media (pointer:coarse){
+    button,.lab,.small{touch-action:manipulation}
+    #transport button,.fact .dots button,#reset{position:relative}
+    #cutctl #sources::after{content:'';position:absolute;left:-9px;right:-9px;top:-14px;bottom:-14px}
+    #transport button::after,.fact .dots button::after,#reset::after{content:'';position:absolute;left:-9px;right:-9px;top:-14px;bottom:-14px}
+    .fact .dots button::after{left:-1px;right:-1px}
+    #cut{position:relative;height:44px;margin:-14px 0}
+  }
+  #failed{position:absolute;left:40px;top:120px;max-width:min(620px,calc(100vw - 80px));font-size:16px;line-height:1.5;color:#222}
+  #failed b{display:block;font-size:22px;margin-bottom:8px}
+  html:lang(hi){word-spacing:.05em} html:lang(hi) #head h1{letter-spacing:0}
+  /* a page that is read from right to left: the texts turn, their places do not. The words of a label stay flush with its line; pictures, sliders and
+     the play controls keep their direction */
+  [dir=rtl]{--gill:"Illustrate Cabin","Segoe UI","Geeza Pro","Arial Hebrew","Noto Sans Arabic","Noto Sans Hebrew",sans-serif}
+  [dir=rtl] #head{min-width:250px} [dir=rtl] #head h1{letter-spacing:0}
+  [dir=rtl] svg,[dir=rtl] #power,[dir=rtl] #cutctl,[dir=rtl] #transport{direction:ltr}
+  [dir=rtl] #pickhint{direction:rtl}
+  [dir=rtl] .lab{text-align:left}
+  [dir=rtl] #caption .n{direction:ltr;unicode-bidi:isolate;margin:0 0 0 10px}
+  [dir=rtl] .thumb b{margin:0 0 0 3px} [dir=rtl] .frame{text-align:right} [dir=rtl] .frame .num{margin:0 0 0 4px} [dir=rtl] #legend i{margin:0 0 0 7px} [dir=rtl] .box h2 .apart{float:left}
+  [dir=rtl] .fact .layer p.src a,[dir=rtl] #sourceList .from{unicode-bidi:plaintext} [dir=rtl] #sourceList .from{text-align:start} [dir=rtl] #sourceList q{quotes:'\201c' '\201d'}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1280" height="800" aria-label="/*@@DRAWING_LABEL@@*/"></canvas>
+  <svg id="ov" width="1280" height="800" viewBox="0 0 1280 800" aria-hidden="true"><g id="arrows"></g><g id="leaders"></g></svg>
+  <header id="head" class="abs"><h1 data-block="title">/*@@TITLE@@*/</h1></header>
+  <p id="intro" class="abs" data-block="intro">/*@@INTRO@@*/</p>
+  <div id="labels"></div>
+  <div id="power" class="abs" data-block="power">
+    <div>
+      <div class="t" id="thrT"></div>
+      <div id="lever" role="slider" tabindex="0" aria-labelledby="thrT" aria-valuemin="0" aria-valuemax="100" aria-orientation="vertical"><svg id="leverSvg" width="76" height="128" viewBox="0 0 76 128"></svg></div>
+    </div>
+    <div id="gauges"></div>
+  </div>
+  <div id="cutctl" class="abs" data-block="cutaway">
+    <div class="row"><label class="nm" for="cut">{{cutaway}}</label><input id="cut" type="range" min="0" max="1000" value="1000" aria-valuetext="{{open}}"></div>
+    <div class="ticks"><span>{{closed}}</span><span>{{seeThrough}}</span><span>{{open}}</span></div>
+    <div class="rv"><button id="reset" class="link" type="button">{{resetView}}</button><button id="sources" class="link" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="sourceList" hidden>{{sources}}</button><span id="zoomInd" aria-live="polite"></span><span id="pickhint" data-block="pickhint" aria-live="polite">{{hintMouse}}</span></div>
+  </div>
+  <div id="timeline" class="abs" role="group" aria-label="{{steps}}"></div>
+  <p id="caption" class="abs" aria-live="polite"><span data-block="caption"><span class="n" id="count"></span><span id="captext"></span></span></p>
+  <div id="transport" class="abs">
+    <span style="display:flex;gap:18px;align-items:center;pointer-events:auto" data-block="transport">
+    <button id="prev" class="sm" type="button" aria-label="{{previous}}"><svg width="18" height="18" viewBox="0 0 18 18"><rect x="2" y="3" width="2.2" height="12" fill="currentColor"/><path d="M15.5,3 L5.5,9 L15.5,15 Z" fill="currentColor"/></svg></button>
+    <button id="play" class="big" type="button" aria-label="{{play}}"><svg id="playIcon" width="18" height="18" viewBox="0 0 18 18"><path d="M5,2.5 L15.5,9 L5,15.5 Z" fill="currentColor"/></svg></button>
+    <button id="next" class="sm" type="button" aria-label="{{next}}"><svg width="18" height="18" viewBox="0 0 18 18"><rect x="13.8" y="3" width="2.2" height="12" fill="currentColor"/><path d="M2.5,3 L12.5,9 L2.5,15 Z" fill="currentColor"/></svg></button>
+    </span>
+  </div>
+  <section id="box1" class="box abs side" data-block="box:1"></section>
+  <section id="box2" class="box abs side" data-block="box:2"></section>
+  <section id="fact" class="fact abs" data-block="fact" aria-label="{{didYouKnow}}">
+    <div class="kick"><b>{{didYouKnow}}</b><span class="dots" id="factDots" role="group" aria-label="{{facts}}"></span></div>
+    <div class="fstage"><div class="layer on" id="factA"></div><div class="layer" id="factB" aria-hidden="true"></div></div>
+  </section>
+  <div id="partTag" aria-hidden="true"></div>
+  <div id="checkBanner" role="status"></div>
+</div>
+<p id="turn">{{turnPhone}}</p>
+<section id="sourceList" role="dialog" aria-labelledby="sourcesT" tabindex="-1" hidden><h2 id="sourcesT">{{sources}}</h2><div></div></section>
+<script type="application/json" id="illustrate-data">/*@@DATA@@*/</script>
+<script>
+// shown instead of a blank page when the drawing cannot start
+window.__illustrateFail = function(e){
+  try { console.error(e); } catch (x) {}
+  if (window.__illustrateFailed) return;      // (the first one is the cause)
+  var s = document.getElementById('stage'); if (!s) return;
+  var msg = (e && e.illustrate) ? e.message : 'The drawing stopped (' + (e && e.message ? e.message : e) + '). Build the page again with scripts/build.py; if the build passes, this is a bug in the runtime.';
+  if (window.innerWidth < 700) s.style.transform = 'none';
+  s.innerHTML = '<div id="failed"><b>{{failed}}</b></div>';
+  s.firstChild.appendChild(document.createTextNode(msg));
+  window.__illustrateFailed = msg;
+  document.documentElement.setAttribute('data-failed', msg);      // (for scripts/look.py, which build.py asks too)
+  if (window.parent !== window) window.parent.postMessage({illustrate:'failed', said:msg}, '*');
+};
+// anything that goes wrong later (a click, a timer) shows the same card
+window.addEventListener('error', function(ev){ if (!window.__illustrateFailed && ev && ev.error) window.__illustrateFail(ev.error); });
+</script>
+<script>/*@@THREE@@*/</script>
+<script>
+(function(){
+'use strict';
+try {
+/*@@RUNTIME@@*/
+} catch (e) { window.__illustrateFail(e); }
+})();
+</script>
+</body>
+</html>

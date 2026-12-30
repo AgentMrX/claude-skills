@@ -1,0 +1,6058 @@
+{
+ "format": "illustrate/1",
+ "outsideStep": "white",
+ "systems": [
+  {"name": "Ballast tanks", "color": "blue", "parts": ["tanks", "vents"]},
+  {"name": "Squeezed air", "color": "green", "parts": ["air"]},
+  {"name": "Electric drive", "color": "yellow", "parts": ["battery", "motor", "screw"]},
+  {"name": "Steering", "color": "red", "parts": ["planes", "fins"]}
+ ],
+ "meta": {
+  "title": "Submarine",
+  "language": "en",
+  "intro": "A submarine is a ship that can sink on purpose and come up again. It takes sea water into its tanks to dive, and blows it out to rise.",
+  "offCaption": "On the surface: the tanks are full of air. Push the lever to dive.",
+  "drawingLabel": "Cutaway drawing of a submarine with openings in its hull that show its water tanks, a torpedo room, a control room and an engine room"
+ },
+ "walls": {
+  "tankOut": [
+   [
+    0.4,
+    1.188
+   ],
+   [
+    0.8,
+    1.741
+   ],
+   [
+    1.2,
+    2.14
+   ],
+   [
+    1.6,
+    2.455
+   ],
+   [
+    2.0,
+    2.714
+   ],
+   [
+    2.4,
+    2.93
+   ],
+   [
+    2.8,
+    3.111
+   ],
+   [
+    3.2,
+    3.264
+   ],
+   [
+    3.6,
+    3.39
+   ],
+   [
+    4.0,
+    3.494
+   ],
+   [
+    4.4,
+    3.577
+   ],
+   [
+    4.8,
+    3.64
+   ],
+   [
+    5.2,
+    3.685
+   ],
+   [
+    5.6,
+    3.711
+   ],
+   [
+    6.0,
+    3.72
+   ],
+   [
+    6.4,
+    3.72
+   ],
+   [
+    6.8,
+    3.72
+   ],
+   [
+    7.2,
+    3.72
+   ],
+   [
+    7.6,
+    3.72
+   ],
+   [
+    27.5,
+    3.69
+   ],
+   [
+    28.5,
+    3.661
+   ],
+   [
+    30.5,
+    3.404
+   ],
+   [
+    32.5,
+    2.891
+   ],
+   [
+    33.5,
+    2.476
+   ]
+  ],
+  "hullOut": [
+   [
+    0,
+    0.0
+   ],
+   [
+    5.2,
+    0.0
+   ],
+   [
+    5.3,
+    0.969
+   ],
+   [
+    5.5,
+    1.618
+   ],
+   [
+    5.8,
+    2.192
+   ],
+   [
+    6.2,
+    2.67
+   ],
+   [
+    6.7,
+    3.016
+   ],
+   [
+    7.4,
+    3.18
+   ],
+   [
+    28.2,
+    3.18
+   ],
+   [
+    28.8,
+    3.061
+   ],
+   [
+    29.3,
+    2.758
+   ],
+   [
+    29.7,
+    2.334
+   ],
+   [
+    30.0,
+    1.841
+   ],
+   [
+    30.2,
+    1.342
+   ],
+   [
+    30.35,
+    0.698
+   ],
+   [
+    30.45,
+    0.0
+   ],
+   [
+    34,
+    0.0
+   ]
+  ]
+ },
+ "spools": {
+  "screw": {
+   "speed": "spin",
+   "max": 1.1,
+   "dir": -1
+  }
+ },
+ "motion": {
+  "drive": {
+   "name": "Dive lever",
+   "idle": 0.5,
+   "start": 0.55,
+   "off": 0.25,
+   "labels": [
+    "Surface",
+    "Flooding",
+    "Dive"
+   ]
+  },
+  "quantities": {
+   "target": {
+    "type": "table",
+    "of": "drive",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "water": {
+    "type": "lag",
+    "target": "target",
+    "up": 1.5,
+    "down": 1.3
+   },
+   "gap": {
+    "type": "sum",
+    "terms": [
+     [
+      "target",
+      1
+     ],
+     [
+      "water",
+      -1
+     ]
+    ]
+   },
+   "flooding": {
+    "type": "table",
+    "of": "gap",
+    "points": [
+     [
+      0.02,
+      0
+     ],
+     [
+      0.12,
+      1
+     ]
+    ]
+   },
+   "blowing": {
+    "type": "table",
+    "of": "gap",
+    "points": [
+     [
+      -0.12,
+      1
+     ],
+     [
+      -0.02,
+      0
+     ]
+    ]
+   },
+   "heavy": {
+    "type": "table",
+    "of": "water",
+    "points": [[0, 0], [0.85, 0], [1, 1]]
+   },
+   "depth": {
+    "type": "lag",
+    "target": "heavy",
+    "up": 2.4,
+    "down": 2.0
+   },
+   "lean": {
+    "type": "sum",
+    "terms": [
+     [
+      "heavy",
+      1.6
+     ],
+     [
+      "depth",
+      -1.6
+     ]
+    ]
+   },
+   "tilt": {
+    "type": "pos",
+    "of": "lean"
+   },
+   "power": {
+    "type": "table",
+    "of": "drive",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.4,
+      0
+     ],
+     [
+      0.5,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "spin": {
+    "type": "table",
+    "of": "drive",
+    "points": [
+     [
+      0,
+      0.3
+     ],
+     [
+      0.5,
+      0.45
+     ],
+     [
+      1,
+      0.7
+     ]
+    ]
+   }
+  },
+  "running": "spin",
+  "gauges": [
+   {
+    "name": "Water in tanks",
+    "of": "water"
+   },
+   {
+    "name": "Depth",
+    "of": "depth"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "id": "hull",
+   "name": "Outer hull",
+   "shapes": [
+    {
+     "type": "revolve",
+     "name": "skin",
+     "outer": true,
+     "materials": [
+      "hull-dark",
+      "hull-light"
+     ],
+     "faces": [
+      [
+       0,
+       23,
+       44,
+       1
+      ]
+     ],
+     "segments": 180,
+     "profile": [
+      [
+       0.0,
+       0.0,
+       1
+      ],
+      [
+       0.516,
+       0.051,
+       1
+      ],
+      [
+       1.022,
+       0.204,
+       1
+      ],
+      [
+       1.512,
+       0.457,
+       1
+      ],
+      [
+       1.975,
+       0.804,
+       1
+      ],
+      [
+       2.405,
+       1.24,
+       1
+      ],
+      [
+       2.793,
+       1.757,
+       1
+      ],
+      [
+       3.134,
+       2.347,
+       1
+      ],
+      [
+       3.421,
+       3.0,
+       1
+      ],
+      [
+       3.649,
+       3.704,
+       1
+      ],
+      [
+       3.815,
+       4.447,
+       1
+      ],
+      [
+       3.916,
+       5.217,
+       1
+      ],
+      [
+       3.95,
+       6.0,
+       1
+      ],
+      [
+       3.95,
+       12,
+       1
+      ],
+      [
+       3.95,
+       20,
+       1
+      ],
+      [
+       3.95,
+       26.5,
+       1
+      ],
+      [
+       3.891,
+       28.5,
+       1
+      ],
+      [
+       3.634,
+       30.5,
+       1
+      ],
+      [
+       3.121,
+       32.5,
+       1
+      ],
+      [
+       2.291,
+       34.5,
+       1
+      ],
+      [
+       1.422,
+       36.2,
+       1
+      ],
+      [
+       1.106,
+       36.8,
+       1
+      ],
+      [
+       0.62,
+       36.8
+      ],
+      [
+       0.45,
+       36.6
+      ],
+      [
+       1.222,
+       36.2,
+       1
+      ],
+      [
+       2.091,
+       34.5,
+       1
+      ],
+      [
+       2.921,
+       32.5,
+       1
+      ],
+      [
+       3.434,
+       30.5,
+       1
+      ],
+      [
+       3.691,
+       28.5,
+       1
+      ],
+      [
+       3.75,
+       26.5,
+       1
+      ],
+      [
+       3.75,
+       20,
+       1
+      ],
+      [
+       3.75,
+       12,
+       1
+      ],
+      [
+       3.75,
+       6.0,
+       1
+      ],
+      [
+       3.718,
+       5.243,
+       1
+      ],
+      [
+       3.622,
+       4.499,
+       1
+      ],
+      [
+       3.465,
+       3.78,
+       1
+      ],
+      [
+       3.248,
+       3.1,
+       1
+      ],
+      [
+       2.975,
+       2.469,
+       1
+      ],
+      [
+       2.652,
+       1.899,
+       1
+      ],
+      [
+       2.283,
+       1.399,
+       1
+      ],
+      [
+       1.875,
+       0.977,
+       1
+      ],
+      [
+       1.435,
+       0.641,
+       1
+      ],
+      [
+       0.971,
+       0.398,
+       1
+      ],
+      [
+       0.489,
+       0.25,
+       1
+      ],
+      [
+       0.0,
+       0.2,
+       1
+      ]
+     ],
+     "windows": [
+      {
+       "round": 0.3,
+       "outline": [
+        [
+         2.3,
+         -38
+        ],
+        [
+         3.0,
+         -38
+        ],
+        [
+         3.0,
+         -60
+        ],
+        [
+         7.9,
+         -60
+        ],
+        [
+         7.9,
+         -112
+        ],
+        [
+         12.3,
+         -112
+        ],
+        [
+         12.3,
+         -94
+        ],
+        [
+         13.2,
+         -94
+        ],
+        [
+         13.2,
+         30
+        ],
+        [
+         12.6,
+         30
+        ],
+        [
+         12.6,
+         60
+        ],
+        [
+         7.9,
+         60
+        ],
+        [
+         7.9,
+         46
+        ],
+        [
+         3.4,
+         46
+        ],
+        [
+         3.4,
+         20
+        ],
+        [
+         2.3,
+         20
+        ]
+       ]
+      },
+      {
+       "round": 0.3,
+       "outline": [
+        [
+         14.5,
+         -56
+        ],
+        [
+         20.1,
+         -56
+        ],
+        [
+         20.1,
+         28
+        ],
+        [
+         19.4,
+         28
+        ],
+        [
+         19.4,
+         60
+        ],
+        [
+         15.2,
+         60
+        ],
+        [
+         15.2,
+         32
+        ],
+        [
+         14.5,
+         32
+        ]
+       ]
+      },
+      {
+       "round": 0.3,
+       "outline": [
+        [
+         21.4,
+         -92
+        ],
+        [
+         22.1,
+         -92
+        ],
+        [
+         22.1,
+         -114
+        ],
+        [
+         27.5,
+         -114
+        ],
+        [
+         27.5,
+         -60
+        ],
+        [
+         32.0,
+         -60
+        ],
+        [
+         32.0,
+         -36
+        ],
+        [
+         32.8,
+         -36
+        ],
+        [
+         32.8,
+         16
+        ],
+        [
+         32.0,
+         16
+        ],
+        [
+         32.0,
+         40
+        ],
+        [
+         28.4,
+         40
+        ],
+        [
+         28.4,
+         60
+        ],
+        [
+         22.1,
+         60
+        ],
+        [
+         22.1,
+         30
+        ],
+        [
+         21.4,
+         30
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "name": "flood0",
+     "at": [
+      3.474,
+      3.2,
+      55
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.1
+     ],
+     "material": "plastic-black"
+    },
+    {
+     "type": "box",
+     "name": "flood1",
+     "at": [
+      3.727,
+      4.1,
+      55
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.1
+     ],
+     "material": "plastic-black"
+    },
+    {
+     "type": "box",
+     "name": "flood2",
+     "at": [
+      3.875,
+      5.0,
+      55
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.1
+     ],
+     "material": "plastic-black"
+    },
+    {
+     "type": "box",
+     "name": "flood3",
+     "at": [
+      3.929,
+      5.9,
+      55
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.1
+     ],
+     "material": "plastic-black"
+    },
+    {
+     "type": "box",
+     "name": "flood4",
+     "at": [
+      3.755,
+      29.4,
+      55
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.1
+     ],
+     "material": "plastic-black"
+    },
+    {
+     "type": "box",
+     "name": "flood5",
+     "at": [
+      3.64,
+      30.3,
+      55
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.1
+     ],
+     "material": "plastic-black"
+    },
+    {
+     "type": "box",
+     "name": "flood6",
+     "at": [
+      3.434,
+      31.2,
+      55
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.1
+     ],
+     "material": "plastic-black"
+    }
+   ],
+   "detail": "off"
+  },
+  {
+   "id": "pressure",
+   "name": "Pressure hull",
+   "shapes": [
+    {
+     "type": "revolve",
+     "name": "inner",
+     "outer": true,
+     "inner": true,
+     "materials": [
+      "metal-brushed",
+      "hull-light"
+     ],
+     "faces": [
+      [
+       0,
+       20,
+       39,
+       1
+      ]
+     ],
+     "segments": 160,
+     "profile": [
+      [
+       0.0,
+       5.2,
+       1
+      ],
+      [
+       0.547,
+       5.233,
+       1
+      ],
+      [
+       1.077,
+       5.333,
+       1
+      ],
+      [
+       1.575,
+       5.495,
+       1
+      ],
+      [
+       2.025,
+       5.715,
+       1
+      ],
+      [
+       2.413,
+       5.986,
+       1
+      ],
+      [
+       2.728,
+       6.3,
+       1
+      ],
+      [
+       2.96,
+       6.648,
+       1
+      ],
+      [
+       3.102,
+       7.018,
+       1
+      ],
+      [
+       3.15,
+       7.4,
+       1
+      ],
+      [
+       3.15,
+       28.2,
+       1
+      ],
+      [
+       3.102,
+       28.582,
+       1
+      ],
+      [
+       2.96,
+       28.952,
+       1
+      ],
+      [
+       2.728,
+       29.3,
+       1
+      ],
+      [
+       2.413,
+       29.614,
+       1
+      ],
+      [
+       2.025,
+       29.885,
+       1
+      ],
+      [
+       1.575,
+       30.105,
+       1
+      ],
+      [
+       1.077,
+       30.267,
+       1
+      ],
+      [
+       0.547,
+       30.367,
+       1
+      ],
+      [
+       0.42,
+       30.34
+      ],
+      [
+       0.42,
+       30.16
+      ],
+      [
+       0.516,
+       30.189,
+       1
+      ],
+      [
+       1.016,
+       30.098,
+       1
+      ],
+      [
+       1.485,
+       29.949,
+       1
+      ],
+      [
+       1.909,
+       29.747,
+       1
+      ],
+      [
+       2.275,
+       29.498,
+       1
+      ],
+      [
+       2.572,
+       29.21,
+       1
+      ],
+      [
+       2.791,
+       28.891,
+       1
+      ],
+      [
+       2.925,
+       28.551,
+       1
+      ],
+      [
+       2.97,
+       28.2,
+       1
+      ],
+      [
+       2.97,
+       7.4,
+       1
+      ],
+      [
+       2.925,
+       7.049,
+       1
+      ],
+      [
+       2.791,
+       6.709,
+       1
+      ],
+      [
+       2.572,
+       6.39,
+       1
+      ],
+      [
+       2.275,
+       6.102,
+       1
+      ],
+      [
+       1.909,
+       5.853,
+       1
+      ],
+      [
+       1.485,
+       5.651,
+       1
+      ],
+      [
+       1.016,
+       5.502,
+       1
+      ],
+      [
+       0.516,
+       5.411,
+       1
+      ],
+      [
+       0.0,
+       5.38,
+       1
+      ]
+     ],
+     "windows": [
+      {
+       "round": 0.25,
+       "outline": [
+        [
+         8.5,
+         -104
+        ],
+        [
+         11.8,
+         -104
+        ],
+        [
+         11.8,
+         -88
+        ],
+        [
+         12.7,
+         -88
+        ],
+        [
+         12.7,
+         24
+        ],
+        [
+         12.1,
+         24
+        ],
+        [
+         12.1,
+         54
+        ],
+        [
+         8.5,
+         54
+        ]
+       ]
+      },
+      {
+       "round": 0.25,
+       "outline": [
+        [
+         15.0,
+         -50
+        ],
+        [
+         19.6,
+         -50
+        ],
+        [
+         19.6,
+         22
+        ],
+        [
+         18.9,
+         22
+        ],
+        [
+         18.9,
+         54
+        ],
+        [
+         15.7,
+         54
+        ],
+        [
+         15.7,
+         26
+        ],
+        [
+         15.0,
+         26
+        ]
+       ]
+      },
+      {
+       "round": 0.25,
+       "outline": [
+        [
+         22.0,
+         -86
+        ],
+        [
+         22.6,
+         -86
+        ],
+        [
+         22.6,
+         -106
+        ],
+        [
+         27.0,
+         -106
+        ],
+        [
+         27.0,
+         24
+        ],
+        [
+         26.4,
+         24
+        ],
+        [
+         26.4,
+         54
+        ],
+        [
+         22.6,
+         54
+        ],
+        [
+         22.6,
+         24
+        ],
+        [
+         22.0,
+         24
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "plate",
+     "name": "doorFore",
+     "plane": "cross",
+     "phi": -90,
+     "s": 13.6,
+     "thickness": 0.16,
+     "outline": [
+      [
+       "arc",
+       0,
+       0,
+       2.99,
+       0,
+       360
+      ]
+     ],
+     "holes": [
+      [
+       [
+        -1.15,
+        -0.9
+       ],
+       [
+        -0.05,
+        -0.9
+       ],
+       [
+        -0.05,
+        0.75
+       ],
+       [
+        "arc",
+        -0.6,
+        0.75,
+        0.55,
+        90,
+        -90
+       ]
+      ]
+     ],
+     "material": "room-ochre"
+    },
+    {
+     "type": "plate",
+     "name": "doorAft",
+     "plane": "cross",
+     "phi": -90,
+     "s": 20.6,
+     "thickness": 0.16,
+     "outline": [
+      [
+       "arc",
+       0,
+       0,
+       2.99,
+       0,
+       360
+      ]
+     ],
+     "holes": [
+      [
+       [
+        -1.15,
+        -0.9
+       ],
+       [
+        -0.05,
+        -0.9
+       ],
+       [
+        -0.05,
+        0.75
+       ],
+       [
+        "arc",
+        -0.6,
+        0.75,
+        0.55,
+        90,
+        -90
+       ]
+      ]
+     ],
+     "material": "room-blue"
+    },
+    {
+     "type": "plate",
+     "name": "deckBow",
+     "plane": "cross",
+     "phi": -90,
+     "s": 10.3,
+     "thickness": 6.6,
+     "outline": [
+      [
+       -2.76,
+       -1.07
+      ],
+      [
+       2.76,
+       -1.07
+      ],
+      [
+       2.76,
+       -0.95
+      ],
+      [
+       -2.76,
+       -0.95
+      ]
+     ],
+     "material": "room-ochre"
+    },
+    {
+     "type": "plate",
+     "name": "deckControl",
+     "plane": "cross",
+     "phi": -90,
+     "s": 17.1,
+     "thickness": 7.0,
+     "outline": [
+      [
+       -2.76,
+       -1.07
+      ],
+      [
+       2.76,
+       -1.07
+      ],
+      [
+       2.76,
+       -0.95
+      ],
+      [
+       -2.76,
+       -0.95
+      ]
+     ],
+     "material": "room-green"
+    },
+    {
+     "type": "plate",
+     "name": "deckEngine",
+     "plane": "cross",
+     "phi": -90,
+     "s": 24.5,
+     "thickness": 7.8,
+     "outline": [
+      [
+       -2.76,
+       -1.07
+      ],
+      [
+       2.76,
+       -1.07
+      ],
+      [
+       2.76,
+       -0.95
+      ],
+      [
+       -2.76,
+       -0.95
+      ]
+     ],
+     "material": "room-blue"
+    }
+   ],
+   "detail": "off"
+  },
+  {
+   "id": "tanks",
+   "name": "Ballast tanks",
+   "shapes": [
+    {
+     "type": "pool",
+     "name": "waterBow",
+     "outer": "tankOut",
+     "inner": "hullOut",
+     "from": 0.7,
+     "to": 7.4,
+     "by": "water",
+     "low": -3.5,
+     "high": 3.55
+    },
+    {
+     "type": "pool",
+     "name": "waterStern",
+     "outer": "tankOut",
+     "inner": "hullOut",
+     "from": 28.5,
+     "to": 33.4,
+     "by": "water",
+     "low": -3.3,
+     "high": 3.4
+    },
+    {
+     "type": "revolve",
+     "name": "ringBow",
+     "whole": true,
+     "material": "hull-light",
+     "segments": 80,
+     "profile": [
+      [
+       3.09,
+       7.4
+      ],
+      [
+       3.87,
+       7.4
+      ],
+      [
+       3.87,
+       7.55
+      ],
+      [
+       3.09,
+       7.55
+      ]
+     ]
+    },
+    {
+     "type": "revolve",
+     "name": "ringStern",
+     "whole": true,
+     "material": "hull-light",
+     "segments": 80,
+     "profile": [
+      [
+       3.05,
+       28.3
+      ],
+      [
+       3.817,
+       28.3
+      ],
+      [
+       3.812,
+       28.45
+      ],
+      [
+       3.05,
+       28.45
+      ]
+     ]
+    },
+    {
+     "type": "revolve",
+     "name": "wallStern",
+     "whole": true,
+     "material": "hull-light",
+     "segments": 80,
+     "profile": [
+      [
+       0.4,
+       33.4
+      ],
+      [
+       2.647,
+       33.4
+      ],
+      [
+       2.585,
+       33.55
+      ],
+      [
+       0.4,
+       33.55
+      ]
+     ]
+    }
+   ],
+   "detail": "off"
+  },
+  {
+   "id": "vents",
+   "name": "Vents",
+   "move": {
+    "by": "flooding",
+    "pivot": [
+     3.8,
+     4.4,
+     -90
+    ],
+    "shift": [
+     0.42,
+     0
+    ]
+   },
+   "shapes": [
+    {
+     "type": "cylinder",
+     "name": "lidBow",
+     "at": [
+      3.867,
+      4.4,
+      -90
+     ],
+     "radius": 0.42,
+     "length": 0.2,
+     "axis": "radial",
+     "sides": 28,
+     "material": "brass"
+    },
+    {
+     "type": "cylinder",
+     "name": "lidStern",
+     "at": [
+      3.707,
+      30.4,
+      -90
+     ],
+     "radius": 0.42,
+     "length": 0.2,
+     "axis": "radial",
+     "sides": 28,
+     "material": "brass"
+    }
+   ],
+   "detail": "off"
+  },
+  {
+   "id": "air",
+   "name": "Air bottles",
+   "shapes": [
+    {
+     "type": "cylinder",
+     "name": "bottle1",
+     "at": [
+      2.635,
+      10.25,
+      -122.605
+     ],
+     "radius": 0.27,
+     "length": 3.9,
+     "axis": "axial",
+     "sides": 28,
+     "material": "paint-blue"
+    },
+    {
+     "type": "cylinder",
+     "name": "bottle2",
+     "at": [
+      2.621,
+      10.25,
+      -105.945
+     ],
+     "radius": 0.27,
+     "length": 3.9,
+     "axis": "axial",
+     "sides": 28,
+     "material": "paint-blue"
+    },
+    {
+     "type": "cylinder",
+     "name": "bottle3",
+     "at": [
+      2.662,
+      10.25,
+      -138.045
+     ],
+     "radius": 0.27,
+     "length": 3.9,
+     "axis": "axial",
+     "sides": 28,
+     "material": "paint-blue"
+    },
+    {
+     "type": "tube",
+     "name": "airBow",
+     "path": [
+      [
+       2.596,
+       8.5,
+       -105.642
+      ],
+      [
+       2.56,
+       7.6,
+       -102.407
+      ],
+      [
+       2.617,
+       6.9,
+       -96.582
+      ],
+      [
+       2.75,
+       5.6,
+       -90.0
+      ],
+      [
+       2.75,
+       4.4,
+       -90.0
+      ]
+     ],
+     "radius": 0.09,
+     "sides": 10,
+     "material": "paint-blue"
+    },
+    {
+     "type": "tube",
+     "name": "airStern",
+     "path": [
+      [
+       2.596,
+       12.1,
+       -105.642
+      ],
+      [
+       2.72,
+       13.2,
+       -107.103
+      ],
+      [
+       2.72,
+       20.0,
+       -107.103
+      ],
+      [
+       2.72,
+       27.0,
+       -107.103
+      ],
+      [
+       2.599,
+       28.6,
+       -101.094
+      ],
+      [
+       2.7,
+       29.8,
+       -90.0
+      ],
+      [
+       2.7,
+       30.6,
+       -90.0
+      ]
+     ],
+     "radius": 0.09,
+     "sides": 10,
+     "material": "paint-blue"
+    }
+   ],
+   "detail": "off"
+  },
+  {
+   "id": "bow",
+   "name": "Torpedo room",
+   "shapes": [
+    {
+     "type": "cylinder",
+     "name": "tube0",
+     "at": [
+      0.95,
+      4.65,
+      -40.732
+     ],
+     "radius": 0.42,
+     "length": 7.3,
+     "axis": "axial",
+     "sides": 28,
+     "material": "pipe"
+    },
+    {
+     "type": "cylinder",
+     "name": "tubeDoor0",
+     "at": [
+      0.95,
+      8.39,
+      -40.732
+     ],
+     "radius": 0.5,
+     "length": 0.22,
+     "axis": "axial",
+     "sides": 28,
+     "material": "brass"
+    },
+    {
+     "type": "cylinder",
+     "name": "tubeHub0",
+     "at": [
+      0.95,
+      8.55,
+      -40.732
+     ],
+     "radius": 0.13,
+     "length": 0.14,
+     "axis": "axial",
+     "sides": 28,
+     "material": "shaft-dark"
+    },
+    {
+     "type": "cylinder",
+     "name": "tube1",
+     "at": [
+      0.95,
+      4.65,
+      -139.268
+     ],
+     "radius": 0.42,
+     "length": 7.3,
+     "axis": "axial",
+     "sides": 28,
+     "material": "pipe"
+    },
+    {
+     "type": "cylinder",
+     "name": "tubeDoor1",
+     "at": [
+      0.95,
+      8.39,
+      -139.268
+     ],
+     "radius": 0.5,
+     "length": 0.22,
+     "axis": "axial",
+     "sides": 28,
+     "material": "brass"
+    },
+    {
+     "type": "cylinder",
+     "name": "tubeHub1",
+     "at": [
+      0.95,
+      8.55,
+      -139.268
+     ],
+     "radius": 0.13,
+     "length": 0.14,
+     "axis": "axial",
+     "sides": 28,
+     "material": "shaft-dark"
+    },
+    {
+     "type": "cylinder",
+     "name": "tube2",
+     "at": [
+      0.834,
+      4.55,
+      30.256
+     ],
+     "radius": 0.42,
+     "length": 7.5,
+     "axis": "axial",
+     "sides": 28,
+     "material": "pipe"
+    },
+    {
+     "type": "cylinder",
+     "name": "tubeDoor2",
+     "at": [
+      0.834,
+      8.39,
+      30.256
+     ],
+     "radius": 0.5,
+     "length": 0.22,
+     "axis": "axial",
+     "sides": 28,
+     "material": "brass"
+    },
+    {
+     "type": "cylinder",
+     "name": "tubeHub2",
+     "at": [
+      0.834,
+      8.55,
+      30.256
+     ],
+     "radius": 0.13,
+     "length": 0.14,
+     "axis": "axial",
+     "sides": 28,
+     "material": "shaft-dark"
+    },
+    {
+     "type": "cylinder",
+     "name": "tube3",
+     "at": [
+      0.834,
+      4.55,
+      149.744
+     ],
+     "radius": 0.42,
+     "length": 7.5,
+     "axis": "axial",
+     "sides": 28,
+     "material": "pipe"
+    },
+    {
+     "type": "cylinder",
+     "name": "tubeDoor3",
+     "at": [
+      0.834,
+      8.39,
+      149.744
+     ],
+     "radius": 0.5,
+     "length": 0.22,
+     "axis": "axial",
+     "sides": 28,
+     "material": "brass"
+    },
+    {
+     "type": "cylinder",
+     "name": "tubeHub3",
+     "at": [
+      0.834,
+      8.55,
+      149.744
+     ],
+     "radius": 0.13,
+     "length": 0.14,
+     "axis": "axial",
+     "sides": 28,
+     "material": "shaft-dark"
+    },
+    {
+     "type": "cylinder",
+     "name": "torpedo",
+     "at": [
+      1.218,
+      11.0,
+      19.179
+     ],
+     "radius": 0.3,
+     "length": 2.8,
+     "axis": "axial",
+     "sides": 28,
+     "material": "paint-green"
+    },
+    {
+     "type": "sphere",
+     "name": "torpedoNose",
+     "at": [
+      1.218,
+      9.6,
+      19.179
+     ],
+     "radius": 0.3,
+     "sides": 24,
+     "material": "paint-red"
+    },
+    {
+     "type": "plate",
+     "name": "cradle1",
+     "plane": "cross",
+     "phi": -90,
+     "s": 10.075,
+     "thickness": 0.15,
+     "outline": [
+      [
+       0.8,
+       -0.96
+      ],
+      [
+       1.5,
+       -0.96
+      ],
+      [
+       1.5,
+       -0.5
+      ],
+      [
+       0.8,
+       -0.5
+      ]
+     ],
+     "material": "bracket"
+    },
+    {
+     "type": "plate",
+     "name": "cradle2",
+     "plane": "cross",
+     "phi": -90,
+     "s": 11.875,
+     "thickness": 0.15,
+     "outline": [
+      [
+       0.8,
+       -0.96
+      ],
+      [
+       1.5,
+       -0.96
+      ],
+      [
+       1.5,
+       -0.5
+      ],
+      [
+       0.8,
+       -0.5
+      ]
+     ],
+     "material": "bracket"
+    },
+    {
+     "type": "plate",
+     "name": "bunkLow",
+     "plane": "cross",
+     "phi": -90,
+     "s": 11.15,
+     "thickness": 3.5,
+     "outline": [
+      [
+       -2.5,
+       -0.3
+      ],
+      [
+       -1.45,
+       -0.3
+      ],
+      [
+       -1.45,
+       -0.2
+      ],
+      [
+       -2.5,
+       -0.2
+      ]
+     ],
+     "material": "wood"
+    },
+    {
+     "type": "plate",
+     "name": "bedLow",
+     "plane": "cross",
+     "phi": -90,
+     "s": 11.15,
+     "thickness": 3.4,
+     "outline": [
+      [
+       -2.45,
+       -0.2
+      ],
+      [
+       -1.5,
+       -0.2
+      ],
+      [
+       -1.5,
+       0.02
+      ],
+      [
+       -2.45,
+       0.02
+      ]
+     ],
+     "material": "plastic-white"
+    },
+    {
+     "type": "plate",
+     "name": "blanketLow",
+     "plane": "cross",
+     "phi": -90,
+     "s": 10.675,
+     "thickness": 2.45,
+     "outline": [
+      [
+       -2.47,
+       -0.12
+      ],
+      [
+       -1.47,
+       -0.12
+      ],
+      [
+       -1.47,
+       0.06
+      ],
+      [
+       -2.47,
+       0.06
+      ]
+     ],
+     "material": "plastic-red"
+    },
+    {
+     "type": "plate",
+     "name": "bunkTop",
+     "plane": "cross",
+     "phi": -90,
+     "s": 11.15,
+     "thickness": 3.5,
+     "outline": [
+      [
+       -2.5,
+       0.75
+      ],
+      [
+       -1.45,
+       0.75
+      ],
+      [
+       -1.45,
+       0.85
+      ],
+      [
+       -2.5,
+       0.85
+      ]
+     ],
+     "material": "wood"
+    },
+    {
+     "type": "plate",
+     "name": "bedTop",
+     "plane": "cross",
+     "phi": -90,
+     "s": 11.15,
+     "thickness": 3.4,
+     "outline": [
+      [
+       -2.45,
+       0.85
+      ],
+      [
+       -1.5,
+       0.85
+      ],
+      [
+       -1.5,
+       1.07
+      ],
+      [
+       -2.45,
+       1.07
+      ]
+     ],
+     "material": "plastic-white"
+    },
+    {
+     "type": "plate",
+     "name": "blanketTop",
+     "plane": "cross",
+     "phi": -90,
+     "s": 10.675,
+     "thickness": 2.45,
+     "outline": [
+      [
+       -2.47,
+       0.93
+      ],
+      [
+       -1.47,
+       0.93
+      ],
+      [
+       -1.47,
+       1.11
+      ],
+      [
+       -2.47,
+       1.11
+      ]
+     ],
+     "material": "plastic-red"
+    },
+    {
+     "type": "tube",
+     "name": "post1",
+     "path": [
+      [
+       1.739,
+       9.4,
+       146.493
+      ],
+      [
+       2.159,
+       9.4,
+       -132.184
+      ]
+     ],
+     "radius": 0.05,
+     "sides": 10,
+     "material": "polished",
+     "segments": 8
+    },
+    {
+     "type": "tube",
+     "name": "post2",
+     "path": [
+      [
+       1.739,
+       12.9,
+       146.493
+      ],
+      [
+       2.159,
+       12.9,
+       -132.184
+      ]
+     ],
+     "radius": 0.05,
+     "sides": 10,
+     "material": "polished",
+     "segments": 8
+    }
+   ],
+   "detail": "off"
+  },
+  {
+   "id": "battery",
+   "name": "Batteries",
+   "shapes": [
+    {
+     "type": "plate",
+     "name": "cell0a",
+     "plane": "cross",
+     "phi": -90,
+     "s": 8.8,
+     "thickness": 0.6,
+     "outline": [
+      [
+       0.12,
+       -2.5
+      ],
+      [
+       1.5,
+       -2.5
+      ],
+      [
+       1.5,
+       -1.3
+      ],
+      [
+       0.12,
+       -1.3
+      ]
+     ],
+     "material": "plastic-yellow"
+    },
+    {
+     "type": "plate",
+     "name": "cap0a",
+     "plane": "cross",
+     "phi": -90,
+     "s": 8.8,
+     "thickness": 0.36,
+     "outline": [
+      [
+       0.27,
+       -1.32
+      ],
+      [
+       1.35,
+       -1.32
+      ],
+      [
+       1.35,
+       -1.2
+      ],
+      [
+       0.27,
+       -1.2
+      ]
+     ],
+     "material": "plastic-black"
+    },
+    {
+     "type": "plate",
+     "name": "cell0b",
+     "plane": "cross",
+     "phi": -90,
+     "s": 8.8,
+     "thickness": 0.6,
+     "outline": [
+      [
+       -1.5,
+       -2.5
+      ],
+      [
+       -0.12,
+       -2.5
+      ],
+      [
+       -0.12,
+       -1.3
+      ],
+      [
+       -1.5,
+       -1.3
+      ]
+     ],
+     "material": "plastic-yellow"
+    },
+    {
+     "type": "plate",
+     "name": "cap0b",
+     "plane": "cross",
+     "phi": -90,
+     "s": 8.8,
+     "thickness": 0.36,
+     "outline": [
+      [
+       -1.35,
+       -1.32
+      ],
+      [
+       -0.27,
+       -1.32
+      ],
+      [
+       -0.27,
+       -1.2
+      ],
+      [
+       -1.35,
+       -1.2
+      ]
+     ],
+     "material": "plastic-black"
+    },
+    {
+     "type": "plate",
+     "name": "cell1a",
+     "plane": "cross",
+     "phi": -90,
+     "s": 9.52,
+     "thickness": 0.6,
+     "outline": [
+      [
+       0.12,
+       -2.5
+      ],
+      [
+       1.5,
+       -2.5
+      ],
+      [
+       1.5,
+       -1.3
+      ],
+      [
+       0.12,
+       -1.3
+      ]
+     ],
+     "material": "plastic-yellow"
+    },
+    {
+     "type": "plate",
+     "name": "cap1a",
+     "plane": "cross",
+     "phi": -90,
+     "s": 9.52,
+     "thickness": 0.36,
+     "outline": [
+      [
+       0.27,
+       -1.32
+      ],
+      [
+       1.35,
+       -1.32
+      ],
+      [
+       1.35,
+       -1.2
+      ],
+      [
+       0.27,
+       -1.2
+      ]
+     ],
+     "material": "plastic-black"
+    },
+    {
+     "type": "plate",
+     "name": "cell1b",
+     "plane": "cross",
+     "phi": -90,
+     "s": 9.52,
+     "thickness": 0.6,
+     "outline": [
+      [
+       -1.5,
+       -2.5
+      ],
+      [
+       -0.12,
+       -2.5
+      ],
+      [
+       -0.12,
+       -1.3
+      ],
+      [
+       -1.5,
+       -1.3
+      ]
+     ],
+     "material": "plastic-yellow"
+    },
+    {
+     "type": "plate",
+     "name": "cap1b",
+     "plane": "cross",
+     "phi": -90,
+     "s": 9.52,
+     "thickness": 0.36,
+     "outline": [
+      [
+       -1.35,
+       -1.32
+      ],
+      [
+       -0.27,
+       -1.32
+      ],
+      [
+       -0.27,
+       -1.2
+      ],
+      [
+       -1.35,
+       -1.2
+      ]
+     ],
+     "material": "plastic-black"
+    },
+    {
+     "type": "plate",
+     "name": "cell2a",
+     "plane": "cross",
+     "phi": -90,
+     "s": 10.24,
+     "thickness": 0.6,
+     "outline": [
+      [
+       0.12,
+       -2.5
+      ],
+      [
+       1.5,
+       -2.5
+      ],
+      [
+       1.5,
+       -1.3
+      ],
+      [
+       0.12,
+       -1.3
+      ]
+     ],
+     "material": "plastic-yellow"
+    },
+    {
+     "type": "plate",
+     "name": "cap2a",
+     "plane": "cross",
+     "phi": -90,
+     "s": 10.24,
+     "thickness": 0.36,
+     "outline": [
+      [
+       0.27,
+       -1.32
+      ],
+      [
+       1.35,
+       -1.32
+      ],
+      [
+       1.35,
+       -1.2
+      ],
+      [
+       0.27,
+       -1.2
+      ]
+     ],
+     "material": "plastic-black"
+    },
+    {
+     "type": "plate",
+     "name": "cell2b",
+     "plane": "cross",
+     "phi": -90,
+     "s": 10.24,
+     "thickness": 0.6,
+     "outline": [
+      [
+       -1.5,
+       -2.5
+      ],
+      [
+       -0.12,
+       -2.5
+      ],
+      [
+       -0.12,
+       -1.3
+      ],
+      [
+       -1.5,
+       -1.3
+      ]
+     ],
+     "material": "plastic-yellow"
+    },
+    {
+     "type": "plate",
+     "name": "cap2b",
+     "plane": "cross",
+     "phi": -90,
+     "s": 10.24,
+     "thickness": 0.36,
+     "outline": [
+      [
+       -1.35,
+       -1.32
+      ],
+      [
+       -0.27,
+       -1.32
+      ],
+      [
+       -0.27,
+       -1.2
+      ],
+      [
+       -1.35,
+       -1.2
+      ]
+     ],
+     "material": "plastic-black"
+    },
+    {
+     "type": "plate",
+     "name": "cell3a",
+     "plane": "cross",
+     "phi": -90,
+     "s": 10.96,
+     "thickness": 0.6,
+     "outline": [
+      [
+       0.12,
+       -2.5
+      ],
+      [
+       1.5,
+       -2.5
+      ],
+      [
+       1.5,
+       -1.3
+      ],
+      [
+       0.12,
+       -1.3
+      ]
+     ],
+     "material": "plastic-yellow"
+    },
+    {
+     "type": "plate",
+     "name": "cap3a",
+     "plane": "cross",
+     "phi": -90,
+     "s": 10.96,
+     "thickness": 0.36,
+     "outline": [
+      [
+       0.27,
+       -1.32
+      ],
+      [
+       1.35,
+       -1.32
+      ],
+      [
+       1.35,
+       -1.2
+      ],
+      [
+       0.27,
+       -1.2
+      ]
+     ],
+     "material": "plastic-black"
+    },
+    {
+     "type": "plate",
+     "name": "cell3b",
+     "plane": "cross",
+     "phi": -90,
+     "s": 10.96,
+     "thickness": 0.6,
+     "outline": [
+      [
+       -1.5,
+       -2.5
+      ],
+      [
+       -0.12,
+       -2.5
+      ],
+      [
+       -0.12,
+       -1.3
+      ],
+      [
+       -1.5,
+       -1.3
+      ]
+     ],
+     "material": "plastic-yellow"
+    },
+    {
+     "type": "plate",
+     "name": "cap3b",
+     "plane": "cross",
+     "phi": -90,
+     "s": 10.96,
+     "thickness": 0.36,
+     "outline": [
+      [
+       -1.35,
+       -1.32
+      ],
+      [
+       -0.27,
+       -1.32
+      ],
+      [
+       -0.27,
+       -1.2
+      ],
+      [
+       -1.35,
+       -1.2
+      ]
+     ],
+     "material": "plastic-black"
+    },
+    {
+     "type": "plate",
+     "name": "cell4a",
+     "plane": "cross",
+     "phi": -90,
+     "s": 11.68,
+     "thickness": 0.6,
+     "outline": [
+      [
+       0.12,
+       -2.5
+      ],
+      [
+       1.5,
+       -2.5
+      ],
+      [
+       1.5,
+       -1.3
+      ],
+      [
+       0.12,
+       -1.3
+      ]
+     ],
+     "material": "plastic-yellow"
+    },
+    {
+     "type": "plate",
+     "name": "cap4a",
+     "plane": "cross",
+     "phi": -90,
+     "s": 11.68,
+     "thickness": 0.36,
+     "outline": [
+      [
+       0.27,
+       -1.32
+      ],
+      [
+       1.35,
+       -1.32
+      ],
+      [
+       1.35,
+       -1.2
+      ],
+      [
+       0.27,
+       -1.2
+      ]
+     ],
+     "material": "plastic-black"
+    },
+    {
+     "type": "plate",
+     "name": "cell4b",
+     "plane": "cross",
+     "phi": -90,
+     "s": 11.68,
+     "thickness": 0.6,
+     "outline": [
+      [
+       -1.5,
+       -2.5
+      ],
+      [
+       -0.12,
+       -2.5
+      ],
+      [
+       -0.12,
+       -1.3
+      ],
+      [
+       -1.5,
+       -1.3
+      ]
+     ],
+     "material": "plastic-yellow"
+    },
+    {
+     "type": "plate",
+     "name": "cap4b",
+     "plane": "cross",
+     "phi": -90,
+     "s": 11.68,
+     "thickness": 0.36,
+     "outline": [
+      [
+       -1.35,
+       -1.32
+      ],
+      [
+       -0.27,
+       -1.32
+      ],
+      [
+       -0.27,
+       -1.2
+      ],
+      [
+       -1.35,
+       -1.2
+      ]
+     ],
+     "material": "plastic-black"
+    },
+    {
+     "type": "plate",
+     "name": "cell5a",
+     "plane": "cross",
+     "phi": -90,
+     "s": 12.4,
+     "thickness": 0.6,
+     "outline": [
+      [
+       0.12,
+       -2.5
+      ],
+      [
+       1.5,
+       -2.5
+      ],
+      [
+       1.5,
+       -1.3
+      ],
+      [
+       0.12,
+       -1.3
+      ]
+     ],
+     "material": "plastic-yellow"
+    },
+    {
+     "type": "plate",
+     "name": "cap5a",
+     "plane": "cross",
+     "phi": -90,
+     "s": 12.4,
+     "thickness": 0.36,
+     "outline": [
+      [
+       0.27,
+       -1.32
+      ],
+      [
+       1.35,
+       -1.32
+      ],
+      [
+       1.35,
+       -1.2
+      ],
+      [
+       0.27,
+       -1.2
+      ]
+     ],
+     "material": "plastic-black"
+    },
+    {
+     "type": "plate",
+     "name": "cell5b",
+     "plane": "cross",
+     "phi": -90,
+     "s": 12.4,
+     "thickness": 0.6,
+     "outline": [
+      [
+       -1.5,
+       -2.5
+      ],
+      [
+       -0.12,
+       -2.5
+      ],
+      [
+       -0.12,
+       -1.3
+      ],
+      [
+       -1.5,
+       -1.3
+      ]
+     ],
+     "material": "plastic-yellow"
+    },
+    {
+     "type": "plate",
+     "name": "cap5b",
+     "plane": "cross",
+     "phi": -90,
+     "s": 12.4,
+     "thickness": 0.36,
+     "outline": [
+      [
+       -1.35,
+       -1.32
+      ],
+      [
+       -0.27,
+       -1.32
+      ],
+      [
+       -0.27,
+       -1.2
+      ],
+      [
+       -1.35,
+       -1.2
+      ]
+     ],
+     "material": "plastic-black"
+    },
+    {
+     "type": "plate",
+     "name": "bar1",
+     "plane": "cross",
+     "phi": -90,
+     "s": 10.6,
+     "thickness": 4.2,
+     "outline": [
+      [
+       0.7,
+       -1.22
+      ],
+      [
+       0.86,
+       -1.22
+      ],
+      [
+       0.86,
+       -1.14
+      ],
+      [
+       0.7,
+       -1.14
+      ]
+     ],
+     "material": "copper"
+    },
+    {
+     "type": "plate",
+     "name": "bar2",
+     "plane": "cross",
+     "phi": -90,
+     "s": 10.6,
+     "thickness": 4.2,
+     "outline": [
+      [
+       -0.86,
+       -1.22
+      ],
+      [
+       -0.7,
+       -1.22
+      ],
+      [
+       -0.7,
+       -1.14
+      ],
+      [
+       -0.86,
+       -1.14
+      ]
+     ],
+     "material": "copper"
+    },
+    {
+     "type": "plate",
+     "name": "cellc0",
+     "plane": "cross",
+     "phi": -90,
+     "s": 15.9,
+     "thickness": 0.6,
+     "outline": [
+      [
+       0.12,
+       -2.5
+      ],
+      [
+       1.5,
+       -2.5
+      ],
+      [
+       1.5,
+       -1.3
+      ],
+      [
+       0.12,
+       -1.3
+      ]
+     ],
+     "material": "plastic-yellow"
+    },
+    {
+     "type": "plate",
+     "name": "cellc1",
+     "plane": "cross",
+     "phi": -90,
+     "s": 16.62,
+     "thickness": 0.6,
+     "outline": [
+      [
+       0.12,
+       -2.5
+      ],
+      [
+       1.5,
+       -2.5
+      ],
+      [
+       1.5,
+       -1.3
+      ],
+      [
+       0.12,
+       -1.3
+      ]
+     ],
+     "material": "plastic-yellow"
+    },
+    {
+     "type": "plate",
+     "name": "cellc2",
+     "plane": "cross",
+     "phi": -90,
+     "s": 17.34,
+     "thickness": 0.6,
+     "outline": [
+      [
+       0.12,
+       -2.5
+      ],
+      [
+       1.5,
+       -2.5
+      ],
+      [
+       1.5,
+       -1.3
+      ],
+      [
+       0.12,
+       -1.3
+      ]
+     ],
+     "material": "plastic-yellow"
+    },
+    {
+     "type": "plate",
+     "name": "cellc3",
+     "plane": "cross",
+     "phi": -90,
+     "s": 18.06,
+     "thickness": 0.6,
+     "outline": [
+      [
+       0.12,
+       -2.5
+      ],
+      [
+       1.5,
+       -2.5
+      ],
+      [
+       1.5,
+       -1.3
+      ],
+      [
+       0.12,
+       -1.3
+      ]
+     ],
+     "material": "plastic-yellow"
+    },
+    {
+     "type": "plate",
+     "name": "cellc4",
+     "plane": "cross",
+     "phi": -90,
+     "s": 18.78,
+     "thickness": 0.6,
+     "outline": [
+      [
+       0.12,
+       -2.5
+      ],
+      [
+       1.5,
+       -2.5
+      ],
+      [
+       1.5,
+       -1.3
+      ],
+      [
+       0.12,
+       -1.3
+      ]
+     ],
+     "material": "plastic-yellow"
+    },
+    {
+     "type": "plate",
+     "name": "bar3",
+     "plane": "cross",
+     "phi": -90,
+     "s": 17.35,
+     "thickness": 3.5,
+     "outline": [
+      [
+       0.7,
+       -1.32
+      ],
+      [
+       0.86,
+       -1.32
+      ],
+      [
+       0.86,
+       -1.2
+      ],
+      [
+       0.7,
+       -1.2
+      ]
+     ],
+     "material": "copper"
+    }
+   ],
+   "detail": "off"
+  },
+  {
+   "id": "control",
+   "name": "Control room",
+   "shapes": [
+    {
+     "type": "plate",
+     "name": "helm",
+     "plane": "cross",
+     "phi": -90,
+     "s": 19.525,
+     "thickness": 0.65,
+     "outline": [
+      [
+       -0.7,
+       -0.96
+      ],
+      [
+       1.7,
+       -0.96
+      ],
+      [
+       1.7,
+       0.5
+      ],
+      [
+       -0.7,
+       0.5
+      ]
+     ],
+     "material": "housing"
+    },
+    {
+     "type": "cylinder",
+     "name": "dial0",
+     "at": [
+      0.418,
+      19.16,
+      -163.301
+     ],
+     "radius": 0.22,
+     "length": 0.08,
+     "axis": "axial",
+     "sides": 28,
+     "material": "ceramic"
+    },
+    {
+     "type": "cylinder",
+     "name": "dial1",
+     "at": [
+      0.192,
+      19.16,
+      -38.66
+     ],
+     "radius": 0.22,
+     "length": 0.08,
+     "axis": "axial",
+     "sides": 28,
+     "material": "ceramic"
+    },
+    {
+     "type": "cylinder",
+     "name": "dial2",
+     "at": [
+      0.71,
+      19.16,
+      -9.728
+     ],
+     "radius": 0.22,
+     "length": 0.08,
+     "axis": "axial",
+     "sides": 28,
+     "material": "ceramic"
+    },
+    {
+     "type": "tube",
+     "name": "wheel",
+     "path": [
+      [
+       1.7,
+       18.85,
+       -0.0
+      ],
+      [
+       1.684,
+       18.85,
+       -4.737
+      ],
+      [
+       1.636,
+       18.85,
+       -9.307
+      ],
+      [
+       1.558,
+       18.85,
+       -13.516
+      ],
+      [
+       1.453,
+       18.85,
+       -17.124
+      ],
+      [
+       1.329,
+       18.85,
+       -19.799
+      ],
+      [
+       1.191,
+       18.85,
+       -21.069
+      ],
+      [
+       1.051,
+       18.85,
+       -20.275
+      ],
+      [
+       0.925,
+       18.85,
+       -16.623
+      ],
+      [
+       0.834,
+       18.85,
+       -9.602
+      ],
+      [
+       0.8,
+       18.85,
+       -0.0
+      ],
+      [
+       0.834,
+       18.85,
+       9.602
+      ],
+      [
+       0.925,
+       18.85,
+       16.623
+      ],
+      [
+       1.051,
+       18.85,
+       20.275
+      ],
+      [
+       1.191,
+       18.85,
+       21.069
+      ],
+      [
+       1.329,
+       18.85,
+       19.799
+      ],
+      [
+       1.453,
+       18.85,
+       17.124
+      ],
+      [
+       1.558,
+       18.85,
+       13.516
+      ],
+      [
+       1.636,
+       18.85,
+       9.307
+      ],
+      [
+       1.684,
+       18.85,
+       4.737
+      ],
+      [
+       1.7,
+       18.85,
+       0.0
+      ]
+     ],
+     "radius": 0.055,
+     "sides": 10,
+     "material": "brass",
+     "segments": 80
+    },
+    {
+     "type": "tube",
+     "name": "wheelSpoke",
+     "path": [
+      [
+       1.329,
+       18.85,
+       19.799
+      ],
+      [
+       1.329,
+       18.85,
+       -19.799
+      ]
+     ],
+     "radius": 0.035,
+     "sides": 10,
+     "material": "brass",
+     "segments": 8
+    },
+    {
+     "type": "tube",
+     "name": "wheelArm",
+     "path": [
+      [
+       0.8,
+       18.85,
+       -0.0
+      ],
+      [
+       1.7,
+       18.85,
+       -0.0
+      ]
+     ],
+     "radius": 0.035,
+     "sides": 10,
+     "material": "brass",
+     "segments": 8
+    },
+    {
+     "type": "tube",
+     "name": "column",
+     "path": [
+      [
+       1.25,
+       18.85,
+       -0.0
+      ],
+      [
+       1.25,
+       19.25,
+       -0.0
+      ]
+     ],
+     "radius": 0.06,
+     "sides": 10,
+     "material": "shaft-dark",
+     "segments": 8
+    },
+    {
+     "type": "plate",
+     "name": "seat",
+     "plane": "cross",
+     "phi": -90,
+     "s": 18.225,
+     "thickness": 0.55,
+     "outline": [
+      [
+       0.85,
+       -0.5
+      ],
+      [
+       1.6,
+       -0.5
+      ],
+      [
+       1.6,
+       -0.38
+      ],
+      [
+       0.85,
+       -0.38
+      ]
+     ],
+     "material": "plastic-red"
+    },
+    {
+     "type": "plate",
+     "name": "seatBack",
+     "plane": "cross",
+     "phi": -90,
+     "s": 17.95,
+     "thickness": 0.1,
+     "outline": [
+      [
+       0.85,
+       -0.45
+      ],
+      [
+       1.6,
+       -0.45
+      ],
+      [
+       1.6,
+       0.35
+      ],
+      [
+       0.85,
+       0.35
+      ]
+     ],
+     "material": "plastic-red"
+    },
+    {
+     "type": "tube",
+     "name": "seatPost",
+     "path": [
+      [
+       1.537,
+       18.2,
+       38.66
+      ],
+      [
+       1.282,
+       18.2,
+       20.556
+      ]
+     ],
+     "radius": 0.07,
+     "sides": 10,
+     "material": "polished",
+     "segments": 8
+    },
+    {
+     "type": "plate",
+     "name": "table",
+     "plane": "cross",
+     "phi": -90,
+     "s": 16.35,
+     "thickness": 1.3,
+     "outline": [
+      [
+       0.5,
+       -0.34
+      ],
+      [
+       1.9,
+       -0.34
+      ],
+      [
+       1.9,
+       -0.25
+      ],
+      [
+       0.5,
+       -0.25
+      ]
+     ],
+     "material": "wood"
+    },
+    {
+     "type": "plate",
+     "name": "chart",
+     "plane": "cross",
+     "phi": -90,
+     "s": 16.35,
+     "thickness": 1.1,
+     "outline": [
+      [
+       0.6,
+       -0.25
+      ],
+      [
+       1.8,
+       -0.25
+      ],
+      [
+       1.8,
+       -0.22
+      ],
+      [
+       0.6,
+       -0.22
+      ]
+     ],
+     "material": "plastic-blue"
+    },
+    {
+     "type": "plate",
+     "name": "tableLeg1",
+     "plane": "cross",
+     "phi": -90,
+     "s": 15.85,
+     "thickness": 0.1,
+     "outline": [
+      [
+       0.6,
+       -0.96
+      ],
+      [
+       1.8,
+       -0.96
+      ],
+      [
+       1.8,
+       -0.33
+      ],
+      [
+       0.6,
+       -0.33
+      ]
+     ],
+     "material": "wood"
+    },
+    {
+     "type": "plate",
+     "name": "tableLeg2",
+     "plane": "cross",
+     "phi": -90,
+     "s": 16.85,
+     "thickness": 0.1,
+     "outline": [
+      [
+       0.6,
+       -0.96
+      ],
+      [
+       1.8,
+       -0.96
+      ],
+      [
+       1.8,
+       -0.33
+      ],
+      [
+       0.6,
+       -0.33
+      ]
+     ],
+     "material": "wood"
+    },
+    {
+     "type": "plate",
+     "name": "panel",
+     "plane": "cross",
+     "phi": -90,
+     "s": 17.4,
+     "thickness": 5.0,
+     "outline": [
+      [
+       -2.55,
+       -0.5
+      ],
+      [
+       -2.05,
+       -0.5
+      ],
+      [
+       -2.05,
+       1.25
+      ],
+      [
+       -2.55,
+       1.25
+      ]
+     ],
+     "material": "housing"
+    },
+    {
+     "type": "cylinder",
+     "name": "gauge0",
+     "at": [
+      2.04,
+      15.4,
+      176
+     ],
+     "radius": 0.25,
+     "length": 0.12,
+     "axis": "radial",
+     "sides": 24,
+     "material": "paint-red"
+    },
+    {
+     "type": "cylinder",
+     "name": "gauge1",
+     "at": [
+      2.04,
+      16.15,
+      190
+     ],
+     "radius": 0.25,
+     "length": 0.12,
+     "axis": "radial",
+     "sides": 24,
+     "material": "ceramic"
+    },
+    {
+     "type": "cylinder",
+     "name": "gauge2",
+     "at": [
+      2.04,
+      16.9,
+      176
+     ],
+     "radius": 0.25,
+     "length": 0.12,
+     "axis": "radial",
+     "sides": 24,
+     "material": "ceramic"
+    },
+    {
+     "type": "cylinder",
+     "name": "gauge3",
+     "at": [
+      2.04,
+      17.65,
+      190
+     ],
+     "radius": 0.25,
+     "length": 0.12,
+     "axis": "radial",
+     "sides": 24,
+     "material": "paint-red"
+    },
+    {
+     "type": "cylinder",
+     "name": "gauge4",
+     "at": [
+      2.04,
+      18.4,
+      176
+     ],
+     "radius": 0.25,
+     "length": 0.12,
+     "axis": "radial",
+     "sides": 24,
+     "material": "ceramic"
+    },
+    {
+     "type": "cylinder",
+     "name": "gauge5",
+     "at": [
+      2.04,
+      19.15,
+      190
+     ],
+     "radius": 0.25,
+     "length": 0.12,
+     "axis": "radial",
+     "sides": 24,
+     "material": "ceramic"
+    },
+    {
+     "type": "tube",
+     "name": "ladderA",
+     "path": [
+      [
+       1.537,
+       17.9,
+       141.34
+      ],
+      [
+       3.231,
+       17.9,
+       -111.801
+      ]
+     ],
+     "radius": 0.045,
+     "sides": 10,
+     "material": "polished",
+     "segments": 8
+    },
+    {
+     "type": "tube",
+     "name": "ladderB",
+     "path": [
+      [
+       1.537,
+       18.4,
+       141.34
+      ],
+      [
+       3.231,
+       18.4,
+       -111.801
+      ]
+     ],
+     "radius": 0.045,
+     "sides": 10,
+     "material": "polished",
+     "segments": 8
+    },
+    {
+     "type": "tube",
+     "name": "rung0",
+     "path": [
+      [
+       1.342,
+       17.9,
+       153.435
+      ],
+      [
+       1.342,
+       18.4,
+       153.435
+      ]
+     ],
+     "radius": 0.035,
+     "sides": 10,
+     "material": "polished",
+     "segments": 8
+    },
+    {
+     "type": "tube",
+     "name": "rung1",
+     "path": [
+      [
+       1.217,
+       17.9,
+       170.538
+      ],
+      [
+       1.217,
+       18.4,
+       170.538
+      ]
+     ],
+     "radius": 0.035,
+     "sides": 10,
+     "material": "polished",
+     "segments": 8
+    },
+    {
+     "type": "tube",
+     "name": "rung2",
+     "path": [
+      [
+       1.217,
+       17.9,
+       -170.538
+      ],
+      [
+       1.217,
+       18.4,
+       -170.538
+      ]
+     ],
+     "radius": 0.035,
+     "sides": 10,
+     "material": "polished",
+     "segments": 8
+    },
+    {
+     "type": "tube",
+     "name": "rung3",
+     "path": [
+      [
+       1.342,
+       17.9,
+       -153.435
+      ],
+      [
+       1.342,
+       18.4,
+       -153.435
+      ]
+     ],
+     "radius": 0.035,
+     "sides": 10,
+     "material": "polished",
+     "segments": 8
+    },
+    {
+     "type": "tube",
+     "name": "rung4",
+     "path": [
+      [
+       1.562,
+       17.9,
+       -140.194
+      ],
+      [
+       1.562,
+       18.4,
+       -140.194
+      ]
+     ],
+     "radius": 0.035,
+     "sides": 10,
+     "material": "polished",
+     "segments": 8
+    },
+    {
+     "type": "tube",
+     "name": "rung5",
+     "path": [
+      [
+       1.844,
+       17.9,
+       -130.601
+      ],
+      [
+       1.844,
+       18.4,
+       -130.601
+      ]
+     ],
+     "radius": 0.035,
+     "sides": 10,
+     "material": "polished",
+     "segments": 8
+    },
+    {
+     "type": "tube",
+     "name": "rung6",
+     "path": [
+      [
+       2.163,
+       17.9,
+       -123.69
+      ],
+      [
+       2.163,
+       18.4,
+       -123.69
+      ]
+     ],
+     "radius": 0.035,
+     "sides": 10,
+     "material": "polished",
+     "segments": 8
+    },
+    {
+     "type": "tube",
+     "name": "rung7",
+     "path": [
+      [
+       2.506,
+       17.9,
+       -118.61
+      ],
+      [
+       2.506,
+       18.4,
+       -118.61
+      ]
+     ],
+     "radius": 0.035,
+     "sides": 10,
+     "material": "polished",
+     "segments": 8
+    }
+   ],
+   "detail": "off"
+  },
+  {
+   "id": "periscope",
+   "name": "Periscope",
+   "shapes": [
+    {
+     "type": "cylinder",
+     "name": "mast",
+     "at": [
+      4.02,
+      17.5,
+      -90
+     ],
+     "radius": 0.15,
+     "length": 9.96,
+     "axis": "radial",
+     "sides": 28,
+     "material": "polished"
+    },
+    {
+     "type": "cylinder",
+     "name": "mastHead",
+     "at": [
+      9.175,
+      17.47,
+      -90
+     ],
+     "radius": 0.24,
+     "length": 0.55,
+     "axis": "radial",
+     "sides": 28,
+     "material": "shaft-dark"
+    },
+    {
+     "type": "cylinder",
+     "name": "mastFoot",
+     "at": [
+      0.83,
+      17.5,
+      90
+     ],
+     "radius": 0.36,
+     "length": 0.26,
+     "axis": "radial",
+     "sides": 28,
+     "material": "brass"
+    },
+    {
+     "type": "plate",
+     "name": "eyepiece",
+     "plane": "cross",
+     "phi": -90,
+     "s": 17.5,
+     "thickness": 0.56,
+     "outline": [
+      [
+       -0.28,
+       0.5
+      ],
+      [
+       0.34,
+       0.5
+      ],
+      [
+       0.34,
+       1.0
+      ],
+      [
+       -0.28,
+       1.0
+      ]
+     ],
+     "material": "plastic-black"
+    },
+    {
+     "type": "tube",
+     "name": "grips",
+     "path": [
+      [
+       0.702,
+       16.85,
+       -85.914
+      ],
+      [
+       0.702,
+       18.15,
+       -85.914
+      ]
+     ],
+     "radius": 0.06,
+     "sides": 10,
+     "material": "brass",
+     "segments": 8
+    }
+   ],
+   "detail": "off"
+  },
+  {
+   "id": "engine",
+   "name": "Diesel engine",
+   "shapes": [
+    {
+     "type": "plate",
+     "name": "block",
+     "plane": "cross",
+     "phi": -90,
+     "s": 23.9,
+     "thickness": 2.4,
+     "outline": [
+      [
+       -0.8,
+       -0.96
+      ],
+      [
+       0.8,
+       -0.96
+      ],
+      [
+       0.8,
+       0.3
+      ],
+      [
+       -0.8,
+       0.3
+      ]
+     ],
+     "material": "paint-green",
+     "bevel": 0.06
+    },
+    {
+     "type": "cylinder",
+     "name": "pot0",
+     "at": [
+      0.525,
+      22.95,
+      -90
+     ],
+     "radius": 0.2,
+     "length": 0.65,
+     "axis": "radial",
+     "sides": 28,
+     "material": "casing"
+    },
+    {
+     "type": "cylinder",
+     "name": "pot1",
+     "at": [
+      0.525,
+      23.43,
+      -90
+     ],
+     "radius": 0.2,
+     "length": 0.65,
+     "axis": "radial",
+     "sides": 28,
+     "material": "casing"
+    },
+    {
+     "type": "cylinder",
+     "name": "pot2",
+     "at": [
+      0.525,
+      23.91,
+      -90
+     ],
+     "radius": 0.2,
+     "length": 0.65,
+     "axis": "radial",
+     "sides": 28,
+     "material": "casing"
+    },
+    {
+     "type": "cylinder",
+     "name": "pot3",
+     "at": [
+      0.525,
+      24.39,
+      -90
+     ],
+     "radius": 0.2,
+     "length": 0.65,
+     "axis": "radial",
+     "sides": 28,
+     "material": "casing"
+    },
+    {
+     "type": "cylinder",
+     "name": "pot4",
+     "at": [
+      0.525,
+      24.87,
+      -90
+     ],
+     "radius": 0.2,
+     "length": 0.65,
+     "axis": "radial",
+     "sides": 28,
+     "material": "casing"
+    },
+    {
+     "type": "tube",
+     "name": "exhaust",
+     "path": [
+      [
+       0.796,
+       22.8,
+       -128.884
+      ],
+      [
+       0.796,
+       24.7,
+       -128.884
+      ],
+      [
+       1.221,
+       25.0,
+       -124.992
+      ],
+      [
+       2.506,
+       25.1,
+       -118.61
+      ],
+      [
+       3.042,
+       25.1,
+       -115.301
+      ]
+     ],
+     "radius": 0.17,
+     "sides": 10,
+     "material": "pipe-warm"
+    },
+    {
+     "type": "plate",
+     "name": "rocker",
+     "plane": "cross",
+     "phi": -90,
+     "s": 23.9,
+     "thickness": 2.3,
+     "outline": [
+      [
+       -0.28,
+       0.82
+      ],
+      [
+       0.28,
+       0.82
+      ],
+      [
+       0.28,
+       0.96
+      ],
+      [
+       -0.28,
+       0.96
+      ]
+     ],
+     "material": "clamp-red"
+    },
+    {
+     "type": "cylinder",
+     "name": "fuel1",
+     "at": [
+      1.904,
+      24.15,
+      66.801
+     ],
+     "radius": 0.55,
+     "length": 5.5,
+     "axis": "axial",
+     "sides": 28,
+     "material": "hull-light"
+    },
+    {
+     "type": "cylinder",
+     "name": "fuel2",
+     "at": [
+      1.904,
+      24.15,
+      113.199
+     ],
+     "radius": 0.55,
+     "length": 5.5,
+     "axis": "axial",
+     "sides": 28,
+     "material": "hull-light"
+    },
+    {
+     "type": "plate",
+     "name": "fuelFoot",
+     "plane": "cross",
+     "phi": -90,
+     "s": 24.75,
+     "thickness": 0.3,
+     "outline": [
+      [
+       -1.4,
+       -2.7
+      ],
+      [
+       1.4,
+       -2.7
+      ],
+      [
+       1.4,
+       -1.6
+      ],
+      [
+       -1.4,
+       -1.6
+      ]
+     ],
+     "material": "bracket"
+    }
+   ],
+   "detail": "off"
+  },
+  {
+   "id": "motor",
+   "name": "Electric motor",
+   "shapes": [
+    {
+     "type": "revolve",
+     "name": "motorBody",
+     "whole": true,
+     "materials": [
+      "copper",
+      "shaft-light"
+     ],
+     "faces": [
+      [
+       0,
+       3,
+       4,
+       1
+      ],
+      [
+       0,
+       9,
+       10,
+       1
+      ]
+     ],
+     "segments": 80,
+     "profile": [
+      [
+       0,
+       25.45
+      ],
+      [
+       0.7,
+       25.45
+      ],
+      [
+       0.92,
+       25.65
+      ],
+      [
+       0.92,
+       25.9
+      ],
+      [
+       0.98,
+       25.9
+      ],
+      [
+       0.98,
+       26.1
+      ],
+      [
+       0.92,
+       26.1
+      ],
+      [
+       0.92,
+       27.25
+      ],
+      [
+       0.98,
+       27.25
+      ],
+      [
+       0.98,
+       27.45
+      ],
+      [
+       0.92,
+       27.45
+      ],
+      [
+       0.92,
+       27.7
+      ],
+      [
+       0.7,
+       27.9
+      ],
+      [
+       0,
+       27.9
+      ]
+     ]
+    },
+    {
+     "type": "plate",
+     "name": "motorFoot",
+     "plane": "cross",
+     "phi": -90,
+     "s": 26.65,
+     "thickness": 1.9,
+     "outline": [
+      [
+       -0.75,
+       -0.97
+      ],
+      [
+       0.75,
+       -0.97
+      ],
+      [
+       0.75,
+       -0.6
+      ],
+      [
+       -0.75,
+       -0.6
+      ]
+     ],
+     "material": "bracket"
+    },
+    {
+     "type": "plate",
+     "name": "switchboard",
+     "plane": "cross",
+     "phi": -90,
+     "s": 26.6,
+     "thickness": 2.0,
+     "outline": [
+      [
+       -2.6,
+       -0.4
+      ],
+      [
+       -2.1,
+       -0.4
+      ],
+      [
+       -2.1,
+       1.2
+      ],
+      [
+       -2.6,
+       1.2
+      ]
+     ],
+     "material": "housing"
+    },
+    {
+     "type": "plate",
+     "name": "switches",
+     "plane": "cross",
+     "phi": -90,
+     "s": 26.6,
+     "thickness": 1.6,
+     "outline": [
+      [
+       -2.12,
+       0.1
+      ],
+      [
+       -2.04,
+       0.1
+      ],
+      [
+       -2.04,
+       0.8
+      ],
+      [
+       -2.12,
+       0.8
+      ]
+     ],
+     "material": "plastic-black"
+    }
+   ],
+   "detail": "off"
+  },
+  {
+   "id": "screw",
+   "name": "Propeller",
+   "shapes": [
+    {
+     "type": "lathe",
+     "name": "shaft",
+     "spool": "screw",
+     "material": "shaft-light-stripe",
+     "profile": [
+      [
+       0,
+       27.7
+      ],
+      [
+       0.26,
+       27.7
+      ],
+      [
+       0.26,
+       36.9
+      ],
+      [
+       0.72,
+       37.0
+      ],
+      [
+       0.68,
+       38.2
+      ],
+      [
+       0.3,
+       38.9
+      ],
+      [
+       0,
+       39.0
+      ]
+     ]
+    },
+    {
+     "type": "blades",
+     "name": "blades",
+     "spool": "screw",
+     "at": 37.6,
+     "count": 5,
+     "chord": [
+      1.1,
+      1.9
+     ],
+     "thickness": [
+      0.2,
+      0.08
+     ],
+     "stagger": [
+      35,
+      60
+     ],
+     "hub": 0.55,
+     "tip": 2.9,
+     "camber": 0.15,
+     "material": "brass"
+    }
+   ],
+   "detail": "off"
+  },
+  {
+   "id": "sail",
+   "name": "Sail",
+   "shapes": [
+    {
+     "type": "plate",
+     "name": "sailBody",
+     "phi": -90,
+     "outline": [
+      [
+       14.8,
+       3.7
+      ],
+      [
+       15.2,
+       6.6
+      ],
+      [
+       15.7,
+       7.0
+      ],
+      [
+       18.7,
+       7.0
+      ],
+      [
+       19.5,
+       6.6
+      ],
+      [
+       20.2,
+       3.7
+      ]
+     ],
+     "thickness": 1.5,
+     "bevel": 0.5,
+     "material": "hull-plate"
+    },
+    {
+     "type": "cylinder",
+     "name": "snorkel",
+     "at": [
+      7.65,
+      18.4,
+      -90
+     ],
+     "radius": 0.12,
+     "length": 1.7,
+     "axis": "radial",
+     "sides": 28,
+     "material": "shaft-dark"
+    },
+    {
+     "type": "tube",
+     "name": "rail",
+     "path": [
+      [
+       7.014,
+       15.9,
+       -86.322
+      ],
+      [
+       7.464,
+       15.9,
+       -86.543
+      ],
+      [
+       7.464,
+       18.6,
+       -86.543
+      ],
+      [
+       7.014,
+       18.6,
+       -86.322
+      ]
+     ],
+     "radius": 0.045,
+     "sides": 10,
+     "material": "polished",
+     "segments": 40
+    }
+   ],
+   "detail": "off"
+  },
+  {
+   "id": "planes",
+   "name": "Diving planes",
+   "move": {
+    "by": "tilt",
+    "turn": 24,
+    "axis": "round",
+    "pivot": [
+     5.4,
+     17.2,
+     -90
+    ]
+   },
+   "shapes": [
+    {
+     "type": "plate",
+     "name": "planeNear",
+     "plane": "cross",
+     "phi": -90,
+     "s": 17.2,
+     "thickness": 1.6,
+     "outline": [
+      [
+       0.6,
+       5.3
+      ],
+      [
+       2.9,
+       5.3
+      ],
+      [
+       2.9,
+       5.5
+      ],
+      [
+       0.6,
+       5.5
+      ]
+     ],
+     "material": "hull-plate",
+     "bevel": 0.07
+    },
+    {
+     "type": "plate",
+     "name": "planeFar",
+     "plane": "cross",
+     "phi": -90,
+     "s": 17.2,
+     "thickness": 1.6,
+     "outline": [
+      [
+       -2.9,
+       5.3
+      ],
+      [
+       -0.6,
+       5.3
+      ],
+      [
+       -0.6,
+       5.5
+      ],
+      [
+       -2.9,
+       5.5
+      ]
+     ],
+     "material": "hull-plate",
+     "bevel": 0.07
+    }
+   ],
+   "detail": "off"
+  },
+  {
+   "id": "fins",
+   "name": "Rudder",
+   "shapes": [
+    {
+     "type": "plate",
+     "name": "rudderTop",
+     "phi": -90,
+     "outline": [
+      [
+       33.4,
+       2.2
+      ],
+      [
+       34.3,
+       4.5
+      ],
+      [
+       36.0,
+       4.5
+      ],
+      [
+       36.0,
+       1.3
+      ]
+     ],
+     "thickness": 0.34,
+     "bevel": 0.12,
+     "material": "hull-plate"
+    },
+    {
+     "type": "plate",
+     "name": "rudderLow",
+     "phi": 90,
+     "outline": [
+      [
+       33.4,
+       2.2
+      ],
+      [
+       34.3,
+       4.2
+      ],
+      [
+       36.0,
+       4.2
+      ],
+      [
+       36.0,
+       1.3
+      ]
+     ],
+     "thickness": 0.34,
+     "bevel": 0.12,
+     "material": "hull-plate"
+    },
+    {
+     "type": "plate",
+     "name": "finNear",
+     "phi": 0,
+     "outline": [
+      [
+       33.4,
+       2.2
+      ],
+      [
+       34.4,
+       4.5
+      ],
+      [
+       36.0,
+       4.5
+      ],
+      [
+       36.0,
+       1.3
+      ]
+     ],
+     "thickness": 0.34,
+     "bevel": 0.12,
+     "material": "hull-plate"
+    },
+    {
+     "type": "plate",
+     "name": "finFar",
+     "phi": 180,
+     "outline": [
+      [
+       33.4,
+       2.2
+      ],
+      [
+       34.4,
+       4.5
+      ],
+      [
+       36.0,
+       4.5
+      ],
+      [
+       36.0,
+       1.3
+      ]
+     ],
+     "thickness": 0.34,
+     "bevel": 0.12,
+     "material": "hull-plate"
+    }
+   ],
+   "detail": "off"
+  }
+ ],
+ "flows": [
+  {
+   "id": "in-bow",
+   "kind": "liquid",
+   "rate": "flooding",
+   "speed": 1.2,
+   "count": 60,
+   "spread": 0.9,
+   "path": [
+    [
+     5.908,
+     4.4,
+     56.041
+    ],
+    [
+     4.94,
+     4.4,
+     58.241
+    ],
+    [
+     3.801,
+     4.4,
+     63.435
+    ],
+    [
+     2.759,
+     4.4,
+     46.469
+    ],
+    [
+     2.285,
+     4.4,
+     23.199
+    ]
+   ]
+  },
+  {
+   "id": "in-stern",
+   "kind": "liquid",
+   "rate": "flooding",
+   "speed": 1.2,
+   "count": 50,
+   "spread": 0.8,
+   "path": [
+    [
+     5.63,
+     30.3,
+     56.592
+    ],
+    [
+     4.665,
+     30.3,
+     59.036
+    ],
+    [
+     3.578,
+     30.3,
+     63.435
+    ],
+    [
+     2.625,
+     30.3,
+     49.635
+    ],
+    [
+     2.147,
+     30.3,
+     27.759
+    ]
+   ]
+  },
+  {
+   "id": "air-out-bow",
+   "kind": "cold",
+   "rate": "flooding",
+   "speed": 1.4,
+   "count": 40,
+   "spread": 0.25,
+   "path": [
+    [
+     3.007,
+     4.4,
+     -86.186
+    ],
+    [
+     4.105,
+     4.4,
+     -87.207
+    ],
+    [
+     5.209,
+     4.6,
+     -86.698
+    ]
+   ]
+  },
+  {
+   "id": "air-out-stern",
+   "kind": "cold",
+   "rate": "flooding",
+   "speed": 1.4,
+   "count": 40,
+   "spread": 0.25,
+   "path": [
+    [
+     2.907,
+     30.4,
+     -86.055
+    ],
+    [
+     3.905,
+     30.4,
+     -87.064
+    ],
+    [
+     5.009,
+     30.6,
+     -86.566
+    ]
+   ]
+  },
+  {
+   "id": "air-bow",
+   "kind": "cold",
+   "rate": "blowing",
+   "speed": 1.5,
+   "count": 46,
+   "path": [
+    [
+     2.56,
+     8.6,
+     -102.407
+    ],
+    [
+     2.532,
+     7.6,
+     -99.09
+    ],
+    [
+     2.622,
+     6.9,
+     -92.186
+    ],
+    [
+     2.757,
+     5.6,
+     -85.84
+    ],
+    [
+     2.729,
+     4.6,
+     -81.573
+    ],
+    [
+     2.263,
+     4.4,
+     -45.0
+    ]
+   ]
+  },
+  {
+   "id": "air-stern",
+   "kind": "cold",
+   "rate": "blowing",
+   "speed": 2.0,
+   "count": 60,
+   "path": [
+    [
+     2.668,
+     21.0,
+     -102.995
+    ],
+    [
+     2.668,
+     27.0,
+     -102.995
+    ],
+    [
+     2.568,
+     28.6,
+     -96.71
+    ],
+    [
+     2.707,
+     29.8,
+     -85.764
+    ],
+    [
+     2.631,
+     30.5,
+     -81.254
+    ],
+    [
+     2.193,
+     30.6,
+     -46.848
+    ]
+   ]
+  },
+  {
+   "id": "out-bow",
+   "kind": "liquid",
+   "rate": "blowing",
+   "speed": 1.4,
+   "count": 60,
+   "spread": 0.9,
+   "path": [
+    [
+     2.285,
+     4.4,
+     23.199
+    ],
+    [
+     2.759,
+     4.4,
+     46.469
+    ],
+    [
+     3.801,
+     4.4,
+     63.435
+    ],
+    [
+     4.94,
+     4.4,
+     58.241
+    ],
+    [
+     5.908,
+     4.4,
+     56.041
+    ]
+   ]
+  },
+  {
+   "id": "out-stern",
+   "kind": "liquid",
+   "rate": "blowing",
+   "speed": 1.4,
+   "count": 50,
+   "spread": 0.8,
+   "path": [
+    [
+     2.147,
+     30.3,
+     27.759
+    ],
+    [
+     2.625,
+     30.3,
+     49.635
+    ],
+    [
+     3.578,
+     30.3,
+     63.435
+    ],
+    [
+     4.665,
+     30.3,
+     59.036
+    ],
+    [
+     5.63,
+     30.3,
+     56.592
+    ]
+   ]
+  },
+  {
+   "id": "current",
+   "kind": "electric",
+   "rate": "power",
+   "speed": 1.4,
+   "count": 46,
+   "path": [
+    [
+     1.348,
+     8.6,
+     54.66
+    ],
+    [
+     1.348,
+     13.0,
+     54.66
+    ],
+    [
+     1.348,
+     19.6,
+     54.66
+    ],
+    [
+     1.365,
+     24.0,
+     55.146
+    ],
+    [
+     1.131,
+     26.0,
+     45.0
+    ],
+    [
+     0.971,
+     26.6,
+     11.889
+    ]
+   ]
+  }
+ ],
+ "labels": [
+  {
+   "part": "tanks",
+   "slot": "bottom-1",
+   "anchors": [
+    [
+     2.668,
+     30.6,
+     12.995
+    ]
+   ],
+   "text": "Air in them floats the boat, water sinks it."
+  },
+  {
+   "part": "air",
+   "slot": "top-1",
+   "text": "Their squeezed air blows the tanks empty."
+  },
+  {
+   "part": "periscope",
+   "slot": "top-2",
+   "anchors": [
+    [
+     8.201,
+     17.5,
+     -89.162
+    ]
+   ],
+   "text": "Shows what is above the waves."
+  },
+  {
+   "part": "motor",
+   "slot": "top-3",
+   "anchors": [
+    [
+     0.935,
+     26.6,
+     -48.468
+    ]
+   ],
+   "text": "Turns the propeller under water."
+  },
+  {
+   "part": "battery",
+   "slot": "bottom-2",
+   "anchors": [
+    [
+     2.421,
+     18.2,
+     51.71
+    ]
+   ],
+   "text": "Rows of cells feed the motor."
+  },
+  {
+   "part": "pressure",
+   "slot": "top-4",
+   "anchors": [
+    [
+     3.152,
+     28.05,
+     -48.215
+    ]
+   ],
+   "text": "Thick steel that holds out the weight of the sea."
+  }
+ ],
+ "names": [
+  {
+   "part": "screw"
+  },
+  {
+   "part": "fins"
+  },
+  {
+   "part": "engine"
+  },
+  {
+   "part": "bow",
+   "name": "Torpedo tubes",
+   "anchors": [
+    [
+     1.359,
+     3.6,
+     -42.614
+    ],
+    [
+     1.359,
+     4.4,
+     -42.614
+    ]
+   ]
+  },
+  {
+   "part": "control",
+   "shape": "table",
+   "name": "Chart table"
+  },
+  {
+   "part": "bow",
+   "shape": "blanketTop",
+   "name": "Bunks"
+  },
+  {
+   "part": "planes"
+  },
+  {
+   "part": "vents"
+  }
+ ],
+ "steps": [
+  {
+   "name": "Float",
+   "caption": "On the surface the tanks are full of air, so the boat floats.",
+   "zone": [
+    "tanks"
+   ],
+   "hold": {
+    "flooding": 0,
+    "blowing": 0,
+    "water": 0.04,
+    "depth": 0
+   },
+   "lens": {
+    "eye": [
+     22.595,
+     22.871,
+     -12.498
+    ],
+    "at": [
+     0.1,
+     30.9,
+     90.0
+    ],
+    "fov": 21,
+    "spot": [
+     2.596,
+     30.2,
+     -15.642
+    ],
+    "show": [
+     {
+      "use": "skin",
+      "section": true
+     },
+     {
+      "use": "inner",
+      "section": true
+     },
+     {
+      "use": "tanks"
+     },
+     {
+      "use": "vents"
+     },
+     {
+      "use": "airStern"
+     },
+     {
+      "use": "shaft"
+     },
+     {
+      "use": "deckEngine"
+     }
+    ],
+    "line": "spot",
+    "caption": "The stern tank, full of air"
+   }
+  },
+  {
+   "name": "Flood",
+   "caption": "The vents open, the air escapes at the top, and the sea pours in from below.",
+   "zone": [
+    "tanks",
+    "vents"
+   ],
+   "hold": {
+    "flooding": 1,
+    "blowing": 0,
+    "depth": 0.05
+   },
+   "sweep": {
+    "of": "water",
+    "from": 0.05,
+    "to": 1,
+    "seconds": 5
+   },
+   "mark": "in",
+   "flows": [
+    {
+     "flow": "in-bow"
+    },
+    {
+     "flow": "in-stern"
+    },
+    {
+     "flow": "air-out-bow"
+    },
+    {
+     "flow": "air-out-stern"
+    }
+   ],
+   "lens": {
+    "eye": [
+     22.595,
+     22.871,
+     -12.498
+    ],
+    "at": [
+     0.1,
+     30.9,
+     90.0
+    ],
+    "fov": 24,
+    "spot": [
+     2.596,
+     30.2,
+     -15.642
+    ],
+    "show": [
+     {
+      "use": "skin",
+      "section": true
+     },
+     {
+      "use": "inner",
+      "section": true
+     },
+     {
+      "use": "tanks"
+     },
+     {
+      "use": "vents"
+     },
+     {
+      "use": "airStern"
+     },
+     {
+      "use": "shaft"
+     },
+     {
+      "use": "deckEngine"
+     }
+    ],
+    "line": "spot",
+    "caption": "Water rising in the tank",
+    "marks": [
+     {
+      "type": "flow",
+      "kind": "liquid",
+      "rate": "flooding",
+      "dots": 3,
+      "arrow": true,
+      "points": [
+       [
+        5.25,
+        31.2,
+        72.255
+       ],
+       [
+        3.606,
+        31.2,
+        70.56
+       ],
+       [
+        2.081,
+        31.2,
+        54.782
+       ]
+      ]
+     },
+     {
+      "type": "flow",
+      "kind": "cold",
+      "rate": "flooding",
+      "dots": 3,
+      "arrow": true,
+      "points": [
+       [
+        2.341,
+        30.4,
+        -70.017
+       ],
+       [
+        3.536,
+        30.4,
+        -81.87
+       ],
+       [
+        5.025,
+        30.4,
+        -84.289
+       ]
+      ],
+      "delay": 0.5
+     }
+    ]
+   }
+  },
+  {
+   "name": "Sink",
+   "caption": "Now the boat weighs more than the water it pushes aside, so it sinks.",
+   "zone": [
+    "tanks",
+    "hull"
+   ],
+   "hold": {
+    "flooding": 0,
+    "blowing": 0,
+    "water": 1
+   },
+   "sweep": {
+    "of": "depth",
+    "from": 0,
+    "to": 1,
+    "seconds": 5
+   },
+   "marks": [
+    {
+     "type": "push",
+     "from": [
+      6.4,
+      9.5,
+      -90
+     ],
+     "to": [
+      4.6,
+      9.5,
+      -90
+     ]
+    },
+    {
+     "type": "push",
+     "from": [
+      6.4,
+      25.5,
+      -90
+     ],
+     "to": [
+      4.6,
+      25.5,
+      -90
+     ]
+    }
+   ],
+   "lens": {
+    "eye": [
+     22.595,
+     22.871,
+     -12.498
+    ],
+    "at": [
+     0.1,
+     30.9,
+     90.0
+    ],
+    "fov": 19,
+    "spot": [
+     2.596,
+     30.2,
+     -15.642
+    ],
+    "show": [
+     {
+      "use": "skin",
+      "section": true
+     },
+     {
+      "use": "inner",
+      "section": true
+     },
+     {
+      "use": "tanks"
+     },
+     {
+      "use": "vents"
+     },
+     {
+      "use": "airStern"
+     },
+     {
+      "use": "shaft"
+     },
+     {
+      "use": "deckEngine"
+     }
+    ],
+    "line": "spot",
+    "caption": "The stern tank, full"
+   }
+  },
+  {
+   "name": "Drive",
+   "caption": "Batteries turn the electric motor, and the propeller pushes the boat along.",
+   "zone": [
+    "battery",
+    "motor",
+    "screw"
+   ],
+   "hold": {
+    "flooding": 0,
+    "blowing": 0,
+    "water": 1,
+    "depth": 1,
+    "power": 1,
+    "spin": 0.8
+   },
+   "flows": [
+    {
+     "flow": "current"
+    }
+   ],
+   "mark": "turn",
+   "lens": {
+    "eye": [
+     15.813,
+     19.691,
+     -15.075
+    ],
+    "at": [
+     0.2,
+     26.4,
+     -0.0
+    ],
+    "fov": 17,
+    "spot": [
+     0.935,
+     26.6,
+     -48.468
+    ],
+    "show": [
+     {
+      "use": "skin",
+      "section": true
+     },
+     {
+      "use": "inner",
+      "section": true
+     },
+     {
+      "use": "motor"
+     },
+     {
+      "use": "engine"
+     },
+     {
+      "use": "shaft"
+     },
+     {
+      "use": "deckEngine"
+     }
+    ],
+    "line": "spot",
+    "caption": "The electric motor"
+   }
+  },
+  {
+   "name": "Steer",
+   "caption": "The diving planes tilt, and the water sliding past them lifts the boat or pushes it down.",
+   "zone": [
+    "planes",
+    "periscope"
+   ],
+   "hold": {
+    "flooding": 0,
+    "blowing": 0,
+    "water": 1,
+    "depth": 0.8,
+    "tilt": 1,
+    "spin": 0.8
+   },
+   "lens": {
+    "eye": [
+     23.575,
+     5.708,
+     -27.81
+    ],
+    "at": [
+     5.632,
+     17.4,
+     -83.884
+    ],
+    "fov": 19,
+    "spot": [
+     6.038,
+     17.2,
+     -64.496
+    ],
+    "show": [
+     {
+      "use": "sail"
+     },
+     {
+      "use": "planes"
+     },
+     {
+      "use": "mast"
+     },
+     {
+      "use": "mastHead"
+     },
+     {
+      "use": "skin"
+     }
+    ],
+    "line": "spot",
+    "caption": "The diving planes, tilted"
+   }
+  },
+  {
+   "name": "Blow",
+   "caption": "Squeezed air rushes into the tanks and blows the water out, and the boat rises.",
+   "zone": [
+    "tanks",
+    "air"
+   ],
+   "hold": {
+    "flooding": 0,
+    "blowing": 1,
+    "depth": 0.6
+   },
+   "sweep": {
+    "of": "water",
+    "from": 1,
+    "to": 0.05,
+    "seconds": 5
+   },
+   "mark": "out",
+   "flows": [
+    {
+     "flow": "air-bow"
+    },
+    {
+     "flow": "air-stern"
+    },
+    {
+     "flow": "out-bow"
+    },
+    {
+     "flow": "out-stern"
+    }
+   ],
+   "lens": {
+    "eye": [
+     22.595,
+     22.871,
+     -12.498
+    ],
+    "at": [
+     0.1,
+     30.9,
+     90.0
+    ],
+    "fov": 24,
+    "spot": [
+     2.596,
+     30.2,
+     -15.642
+    ],
+    "show": [
+     {
+      "use": "skin",
+      "section": true
+     },
+     {
+      "use": "inner",
+      "section": true
+     },
+     {
+      "use": "tanks"
+     },
+     {
+      "use": "vents"
+     },
+     {
+      "use": "airStern"
+     },
+     {
+      "use": "shaft"
+     },
+     {
+      "use": "deckEngine"
+     }
+    ],
+    "line": "spot",
+    "caption": "The stern tank, emptying",
+    "marks": [
+     {
+      "type": "flow",
+      "kind": "cold",
+      "rate": "blowing",
+      "dots": 3,
+      "arrow": true,
+      "points": [
+       [
+        2.631,
+        28.9,
+        -81.254
+       ],
+       [
+        2.746,
+        30.2,
+        -79.509
+       ],
+       [
+        1.924,
+        31.0,
+        -62.103
+       ]
+      ]
+     },
+     {
+      "type": "flow",
+      "kind": "liquid",
+      "rate": "blowing",
+      "dots": 3,
+      "arrow": true,
+      "points": [
+       [
+        2.081,
+        31.2,
+        54.782
+       ],
+       [
+        3.606,
+        31.2,
+        70.56
+       ],
+       [
+        5.25,
+        31.2,
+        72.255
+       ]
+      ],
+      "delay": 0.5
+     }
+    ]
+   }
+  }
+ ],
+ "lens": {
+  "opening": {
+   "step": 2,
+   "caption": "The stern tank, half full"
+  },
+  "off": {
+   "step": 1,
+   "caption": "The stern tank, full of air"
+  }
+ },
+ "boxes": [
+  {
+   "title": "Fish do it too",
+   "kind": "related object",
+   "captions": [
+    "Many fish carry a bag of gas inside them.",
+    "Adding or losing gas lets them stay at one depth without swimming."
+   ],
+   "bookPicture": {
+    "height": 88,
+    "turn": 14,
+    "tilt": 8,
+    "ground": "none",
+    "items": [
+     {
+      "prop": "made",
+      "at": [
+       0,
+       0
+      ],
+      "solids": [
+       {
+        "shape": "ball",
+        "size": [
+         0.34,
+         0.135,
+         0.075
+        ],
+        "at": [
+         0,
+         0.2,
+         0
+        ],
+        "color": "orange"
+       },
+       {
+        "shape": "plate",
+        "outline": [
+         [
+          -0.29,
+          0.0
+         ],
+         [
+          -0.5,
+          0.15
+         ],
+         [
+          -0.45,
+          0.0
+         ],
+         [
+          -0.5,
+          -0.15
+         ]
+        ],
+        "thickness": 0.012,
+        "at": [
+         0,
+         0.2,
+         0
+        ],
+        "color": "red"
+       },
+       {
+        "shape": "plate",
+        "outline": [
+         [
+          -0.16,
+          0.1
+         ],
+         [
+          0.12,
+          0.12
+         ],
+         [
+          -0.02,
+          0.23
+         ],
+         [
+          -0.2,
+          0.2
+         ]
+        ],
+        "thickness": 0.012,
+        "at": [
+         0,
+         0.2,
+         0
+        ],
+        "color": "red"
+       },
+       {
+        "shape": "plate",
+        "outline": [
+         [
+          -0.12,
+          -0.1
+         ],
+         [
+          0.02,
+          -0.12
+         ],
+         [
+          -0.12,
+          -0.2
+         ]
+        ],
+        "thickness": 0.012,
+        "at": [
+         0,
+         0.2,
+         0
+        ],
+        "color": "red"
+       },
+       {
+        "shape": "ball",
+        "size": [
+         0.026,
+         0.026,
+         0.014
+        ],
+        "at": [
+         0.235,
+         0.225,
+         0.052
+        ],
+        "color": "white"
+       },
+       {
+        "shape": "ball",
+        "size": [
+         0.013,
+         0.013,
+         0.012
+        ],
+        "at": [
+         0.24,
+         0.225,
+         0.06
+        ],
+        "color": "black"
+       },
+       {
+        "shape": "ball",
+        "size": [
+         0.13,
+         0.046,
+         0.03
+        ],
+        "at": [
+         0.01,
+         0.235,
+         0.062
+        ],
+        "color": "sky"
+       }
+      ]
+     }
+    ],
+    "notes": [
+     {
+      "text": "Bag of gas",
+      "at": [
+       150,
+       4
+      ],
+      "to": [
+       0.02,
+       0.25,
+       0.09
+      ]
+     }
+    ]
+   },
+   "sources": [
+    {
+     "name": "Movement Ecology 2026, wels catfish",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13063435/",
+     "quote": [
+      "Teleost fishes with a swimbladder are able to achieve neutral buoyancy",
+      "which decreases energy expenditure in lift-generating locomotion",
+      "To control buoyancy, gases are exchanged between the swimbladder and the environment via the bloodstream"
+     ]
+    },
+    {
+     "name": "J Exp Biol 2024, a deep-sea fish",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10917060/",
+     "quote": [
+      "use gas-filled structures for buoyancy",
+      "gas secretion glands"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "How the sea squeezes",
+   "kind": "strip",
+   "numbered": true,
+   "bookPicture": {
+    "height": 86,
+    "turn": -14,
+    "tilt": 8,
+    "ground": "none",
+    "items": [
+     {
+      "id": "ball",
+      "prop": "balloon",
+      "at": [
+       0,
+       0
+      ],
+      "fill": 1,
+      "color": "red"
+     }
+    ]
+   },
+   "frames": [
+    {
+     "caption": "**On top:** a balloon is full of air."
+    },
+    {
+     "caption": "**Ten metres down:** the sea squeezes twice as hard.",
+     "change": {
+      "ball": {
+       "fill": 0.45
+      }
+     },
+     "add": [
+      {
+       "prop": "flowArrow",
+       "color": "blue",
+       "width": 0.035,
+       "points": [
+        [
+         -0.3,
+         0.14,
+         0
+        ],
+        [
+         -0.19,
+         0.14,
+         0
+        ]
+       ]
+      },
+      {
+       "prop": "flowArrow",
+       "color": "blue",
+       "width": 0.035,
+       "points": [
+        [
+         0.3,
+         0.14,
+         0
+        ],
+        [
+         0.19,
+         0.14,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "**Safe inside:** so the crew live in a round steel hull.",
+     "remove": [
+      "ball"
+     ],
+     "add": [
+      {
+       "prop": "machine",
+       "size": 0.62,
+       "at": [
+        0,
+        0
+       ],
+       "level": 1,
+       "paint": {
+        "pressure": "steel",
+        "tanks": "water"
+       }
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "NOAA, How does pressure change with ocean depth?",
+     "url": "https://oceanservice.noaa.gov/facts/pressure.html",
+     "quote": "the pressure increases by one atmosphere"
+    },
+    {
+     "name": "Exp Physiol 2026, breath-hold diving",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13131091/",
+     "quote": [
+      "at 10 m the pressure exerted is two atmospheres (one of air and one of water)",
+      "halves the volume of the air contained"
+     ]
+    },
+    {
+     "name": "US Navy, Submarine Report",
+     "url": "https://ibiblio.org/hyperwar/USN/rep/WDR/WDR58/WDR58-16.html",
+     "quote": "Submarine pressure hulls are therefore usually made circular for as great a proportion of the length as possible"
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "part": "hull",
+   "text": "The first submarines, tested in the Thames in the 1620s, were wooden frames covered in leather.",
+   "bookPicture": {
+    "height": 104,
+    "turn": -24,
+    "tilt": 12,
+    "ground": "none",
+    "items": [
+     {
+      "prop": "made",
+      "at": [
+       0,
+       0
+      ],
+      "solids": [
+       {
+        "shape": "ball",
+        "size": [
+         0.6,
+         0.2,
+         0.22
+        ],
+        "at": [
+         0,
+         0.3,
+         0
+        ],
+        "color": "tan"
+       },
+       {
+        "shape": "ring",
+        "size": [
+         0.2,
+         0.014
+        ],
+        "at": [
+         -0.2,
+         0.3,
+         0
+        ],
+        "rot": [
+         0,
+         90,
+         0
+        ],
+        "color": "brown"
+       },
+       {
+        "shape": "ring",
+        "size": [
+         0.205,
+         0.014
+        ],
+        "at": [
+         0.2,
+         0.3,
+         0
+        ],
+        "rot": [
+         0,
+         90,
+         0
+        ],
+        "color": "brown"
+       },
+       {
+        "shape": "cylinder",
+        "size": [
+         0.09,
+         0.1
+        ],
+        "at": [
+         0,
+         0.52,
+         0
+        ],
+        "color": "brown"
+       },
+       {
+        "shape": "limb",
+        "points": [
+         [
+          -0.3,
+          0.32,
+          0.18
+         ],
+         [
+          -0.4,
+          0.16,
+          0.5
+         ]
+        ],
+        "radii": [
+         0.012,
+         0.012
+        ],
+        "color": "wood"
+       },
+       {
+        "shape": "ball",
+        "size": [
+         0.03,
+         0.09,
+         0.012
+        ],
+        "at": [
+         -0.42,
+         0.12,
+         0.56
+        ],
+        "rot": [
+         -55,
+         0,
+         0
+        ],
+        "color": "wood"
+       },
+       {
+        "shape": "limb",
+        "points": [
+         [
+          0.0,
+          0.32,
+          0.18
+         ],
+         [
+          -0.1,
+          0.16,
+          0.5
+         ]
+        ],
+        "radii": [
+         0.012,
+         0.012
+        ],
+        "color": "wood"
+       },
+       {
+        "shape": "ball",
+        "size": [
+         0.03,
+         0.09,
+         0.012
+        ],
+        "at": [
+         -0.12,
+         0.12,
+         0.56
+        ],
+        "rot": [
+         -55,
+         0,
+         0
+        ],
+        "color": "wood"
+       },
+       {
+        "shape": "limb",
+        "points": [
+         [
+          0.3,
+          0.32,
+          0.18
+         ],
+         [
+          0.19999999999999998,
+          0.16,
+          0.5
+         ]
+        ],
+        "radii": [
+         0.012,
+         0.012
+        ],
+        "color": "wood"
+       },
+       {
+        "shape": "ball",
+        "size": [
+         0.03,
+         0.09,
+         0.012
+        ],
+        "at": [
+         0.18,
+         0.12,
+         0.56
+        ],
+        "rot": [
+         -55,
+         0,
+         0
+        ],
+        "color": "wood"
+       }
+      ]
+     }
+    ]
+   },
+   "source": {
+    "name": "Wikipedia, Cornelis Drebbel",
+    "url": "https://en.wikipedia.org/wiki/Cornelis_Drebbel",
+    "quote": [
+     "built the first navigable submarine in 1620",
+     "a leather-covered wooden frame",
+     "tested many times in the Thames",
+     "had 6 oars and could carry 16 passengers"
+    ]
+   }
+  }
+ ],
+ "simplified": [
+  "The crew and most of the pipes, cables and machines are left out.",
+  "The hull is drawn shorter and fatter than most, so that its rooms show."
+ ]
+}

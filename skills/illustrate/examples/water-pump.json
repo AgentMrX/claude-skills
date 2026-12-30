@@ -1,0 +1,458 @@
+{
+ "format": "illustrate/1",
+ "outsideStep": "white",
+ "systems": [
+  {"name": "Leads the water", "color": "blue", "parts": ["inlet", "volute", "outlet"]},
+  {"name": "Wheel and shaft", "color": "yellow", "parts": ["shaft", "impeller"]}
+ ],
+ "meta": {
+  "title": "Water pump",
+  "language": "en",
+  "intro": "A water pump moves water by spinning it. A wheel with vanes flings the water outward, and the casing round it steers the water out.",
+  "offCaption": "Switched off: slide the switch up to start the motor.",
+  "drawingLabel": "Cutaway drawing of a centrifugal water pump with its electric motor, shaft, spinning impeller, curled casing, inlet and outlet pipe"
+ },
+ "walls": {"eye": [[-6, 1.6], [1.4, 1.6], [2.2, 1.3]], "hubI": [[2.2, 0.7], [3.6, 0.7]], "tipI": [[2.2, 3.9], [3.6, 3.9]]},
+ "cut": {"layers": {"shell": [-130, 40], "case": [-125, 35], "core": [-100, 10], "face": [-178, 35]}},
+ "spools": {"rotor": {"speed": "spin", "max": 2, "dir": 1}},
+ "motion": {
+  "drive": {"name": "Switch", "idle": 0.5, "start": 0.7, "labels": ["Off", "Low", "Full"]},
+  "quantities": {
+   "target": {"type": "table", "of": "drive", "points": [[0, 0], [0.24, 0], [0.25, 0.5], [1, 1]]},
+   "spin": {"type": "lag", "target": "target", "up": 0.8, "down": 1.0, "off": 1.0, "coast": 2.0, "snap": 0.002},
+   "speed": {"type": "abs", "of": "spin"},
+   "flow": {"type": "pow", "of": "speed", "exp": 2}
+  },
+  "running": "speed",
+  "gauges": [{"name": "Speed", "of": "speed"}, {"name": "Water flow", "of": "flow"}],
+  "hand": {"spool": "rotor", "parts": ["impeller"], "plane": 2.9, "max": 0.2}
+ },
+ "parts": [
+  {
+   "id": "inlet",
+   "name": "Inlet",
+   "shapes": [{"type": "revolve", "profile": [[1.6, -6], [2.9, -6], [2.9, -5.4], [2.0, -5.4], [2.0, 1.85], [1.6, 1.85]], "material": "casing", "layer": "case"}]
+  },
+  {
+   "id": "volute",
+   "name": "Curled casing",
+   "shapes": [
+    {"type": "plate", "name": "casing-wall", "plane": "cross", "phi": -90, "s": 2.95, "thickness": 2.1, "outline": [[-3.86, 4.7], [-3.712, 3.011], [-3.289, 3.535], [-2.791, 4.001], [-2.228, 4.395], [-1.609, 4.71], [-0.945, 4.937], [-0.249, 5.07], [0.466, 5.105], [1.185, 5.038], [1.895, 4.869], [2.58, 4.6], [3.227, 4.234], [3.822, 3.777], [4.351, 3.236], [4.804, 2.621], [5.169, 1.942], [5.438, 1.213], [5.603, 0.446], [5.66, -0.344], [5.605, -1.14], [5.438, -1.928], [5.159, -2.691], [4.773, -3.414], [4.286, -4.081], [3.705, -4.678], [3.041, -5.192], [2.305, -5.612], [1.512, -5.926], [0.675, -6.129], [-0.189, -6.212], [-1.062, -6.174], [-1.929, -6.012], [-2.771, -5.729], [-3.571, -5.327], [-4.313, -4.814], [-4.98, -4.196], [-5.559, -3.487], [-6.036, -2.697], [-6.401, -1.841], [-6.645, -0.937], [-6.76, -0.0], [-6.760000000000001, 4.7], [-6.4, 4.7], [-6.4, -0.0], [-6.288, -0.886], [-6.055, -1.742], [-5.708, -2.55], [-5.254, -3.295], [-4.705, -3.964], [-4.072, -4.545], [-3.37, -5.028], [-2.614, -5.405], [-1.819, -5.67], [-1.001, -5.819], [-0.178, -5.853], [0.636, -5.771], [1.423, -5.578], [2.169, -5.279], [2.859, -4.882], [3.482, -4.396], [4.025, -3.833], [4.481, -3.204], [4.84, -2.525], [5.098, -1.808], [5.252, -1.069], [5.301, -0.322], [5.244, 0.417], [5.086, 1.134], [4.832, 1.816], [4.488, 2.449], [4.062, 3.022], [3.566, 3.524], [3.009, 3.948], [2.404, 4.286], [1.764, 4.534], [1.103, 4.687], [0.433, 4.746], [-0.231, 4.711], [-0.877, 4.583], [-1.492, 4.369], [-2.065, 4.074], [-2.585, 3.705], [-3.043, 3.272], [-3.432, 2.784], [-3.744, 2.252], [-3.977, 1.688], [-4.22, 2.0], [-4.22, 4.7]], "material": "casing", "clip": "case"},
+    {"type": "plate", "name": "casing-front", "plane": "cross", "phi": -90, "s": 1.72, "thickness": 0.4, "outline": [[-3.712, 3.011], [-3.289, 3.535], [-2.791, 4.001], [-2.228, 4.395], [-1.609, 4.71], [-0.945, 4.937], [-0.249, 5.07], [0.466, 5.105], [1.185, 5.038], [1.895, 4.869], [2.58, 4.6], [3.227, 4.234], [3.822, 3.777], [4.351, 3.236], [4.804, 2.621], [5.169, 1.942], [5.438, 1.213], [5.603, 0.446], [5.66, -0.344], [5.605, -1.14], [5.438, -1.928], [5.159, -2.691], [4.773, -3.414], [4.286, -4.081], [3.705, -4.678], [3.041, -5.192], [2.305, -5.612], [1.512, -5.926], [0.675, -6.129], [-0.189, -6.212], [-1.062, -6.174], [-1.929, -6.012], [-2.771, -5.729], [-3.571, -5.327], [-4.313, -4.814], [-4.98, -4.196], [-5.559, -3.487], [-6.036, -2.697], [-6.401, -1.841], [-6.645, -0.937], [-6.76, -0.0], [-6.760000000000001, 4.7], [-3.86, 4.7]], "holes": [[["arc", 0, 0, 1.8, 0, 360]]], "material": "casing", "clip": "face"},
+    {"type": "plate", "name": "casing-back", "plane": "cross", "phi": -90, "s": 4.18, "thickness": 0.4, "outline": [[-3.712, 3.011], [-3.289, 3.535], [-2.791, 4.001], [-2.228, 4.395], [-1.609, 4.71], [-0.945, 4.937], [-0.249, 5.07], [0.466, 5.105], [1.185, 5.038], [1.895, 4.869], [2.58, 4.6], [3.227, 4.234], [3.822, 3.777], [4.351, 3.236], [4.804, 2.621], [5.169, 1.942], [5.438, 1.213], [5.603, 0.446], [5.66, -0.344], [5.605, -1.14], [5.438, -1.928], [5.159, -2.691], [4.773, -3.414], [4.286, -4.081], [3.705, -4.678], [3.041, -5.192], [2.305, -5.612], [1.512, -5.926], [0.675, -6.129], [-0.189, -6.212], [-1.062, -6.174], [-1.929, -6.012], [-2.771, -5.729], [-3.571, -5.327], [-4.313, -4.814], [-4.98, -4.196], [-5.559, -3.487], [-6.036, -2.697], [-6.401, -1.841], [-6.645, -0.937], [-6.76, -0.0], [-6.760000000000001, 4.7], [-3.86, 4.7]], "holes": [[["arc", 0, 0, 0.9, 0, 360]]], "material": "casing", "clip": "case"},
+    {"type": "revolve", "name": "shaftSeal", "profile": [[0.36, 3.9], [0.95, 3.9], [0.95, 6.15], [0.36, 6.15]], "material": "rubber", "whole": true}
+   ]
+  },
+  {
+   "id": "outlet",
+   "name": "Outlet",
+   "shapes": [
+    {"type": "tube", "name": "outlet-pipe", "path": [[6.896, 2.95, -140.354], [10.536, 2.95, -120.264]], "radius": 1.33, "bore": 1.05, "sides": 40, "material": "casing"},
+    {"type": "tube", "name": "outlet-foot", "path": [[6.928, 2.95, -140.036], [7.259, 2.95, -137.01]], "radius": 1.62, "bore": 1.2, "sides": 40, "material": "casing"},
+    {"type": "tube", "name": "outlet-flange", "path": [[10.192, 2.95, -121.398], [10.553, 2.95, -120.21]], "radius": 1.95, "bore": 1.22, "sides": 48, "material": "casing"},
+    {"type": "tube", "name": "outlet-bolt-1", "path": [[9.811, 3.76, -113.466], [9.995, 3.76, -113.01]], "radius": 0.17, "sides": 6, "material": "casing"},
+    {"type": "tube", "name": "outlet-bolt-2", "path": [[10.45, 4.57, -120.541], [10.622, 4.57, -119.992]], "radius": 0.17, "sides": 6, "material": "casing"},
+    {"type": "tube", "name": "outlet-bolt-3", "path": [[11.228, 3.76, -126.719], [11.389, 3.76, -126.117]], "radius": 0.17, "sides": 6, "material": "casing"},
+    {"type": "tube", "name": "outlet-bolt-4", "path": [[11.228, 2.14, -126.719], [11.389, 2.14, -126.117]], "radius": 0.17, "sides": 6, "material": "casing"},
+    {"type": "tube", "name": "outlet-bolt-5", "path": [[10.45, 1.33, -120.541], [10.622, 1.33, -119.992]], "radius": 0.17, "sides": 6, "material": "casing"},
+    {"type": "tube", "name": "outlet-bolt-6", "path": [[9.811, 2.14, -113.466], [9.995, 2.14, -113.01]], "radius": 0.17, "sides": 6, "material": "casing"}
+   ]
+  },
+  {
+   "id": "impeller",
+   "name": "Impeller",
+   "shapes": [
+    {"type": "revolve", "name": "backDisc", "profile": [[0.5, 3.5], [4.0, 3.5], [4.0, 3.7], [0.5, 3.7]], "material": "brass", "whole": true, "spool": "rotor"},
+    {"type": "revolve", "name": "frontRing", "profile": [[1.4, 2.1], [4.0, 2.1], [4.0, 2.25], [1.4, 2.25]], "material": "brass", "layer": "case", "spool": "rotor"},
+    {
+     "type": "blades", "name": "vanes",
+     "at": 2.88,
+     "count": 6,
+     "chord": 1.25,
+     "stagger": [0, 0],
+     "thickness": 0.14,
+     "curve": -80,
+     "hub": {"wall": "hubI"},
+     "tip": {"wall": "tipI"},
+     "material": "brass",
+     "spool": "rotor"
+    },
+    {"type": "lathe", "name": "wheelNut", "profile": [[0, 2.0], [0.45, 2.1], [0.6, 2.9]], "spline": true, "material": "polished", "spool": "rotor"}
+   ]
+  },
+  {
+   "id": "shaft",
+   "name": "Shaft",
+   "shapes": [
+    {"type": "lathe", "profile": [[0.35, 2.6], [0.35, 21.0]], "material": "shaft-light", "spool": "rotor"},
+    {"type": "revolve", "name": "bearingHousing", "profile": [[0.9, 4.3], [1.7, 4.3], [1.7, 8.6], [0.4, 8.6], [0.4, 6.1], [0.9, 6.1]], "material": "casing", "layer": "core"}
+   ]
+  },
+  {
+   "id": "motor",
+   "name": "Motor",
+   "shapes": [
+    {
+     "type": "revolve",
+     "name": "motorShell",
+     "profile": [[3.9, 8.6, 1], [4.3, 8.9, 1], [4.3, 19.6, 1], [3.9, 20.0, 1], [0.45, 20.0], [0.45, 19.7], [3.95, 19.7], [3.95, 8.9], [0.45, 8.9], [0.45, 8.6]],
+     "material": "paint-blue",
+     "outer": true,
+     "layer": "shell"
+    },
+    {"type": "revolve", "name": "windings", "profile": [[2.6, 10.0], [3.96, 10.0], [3.96, 18.4], [2.6, 18.4]], "material": "copper", "layer": "core"},
+    {"type": "lathe", "name": "motorRotor", "profile": [[2.3, 10.2], [2.3, 18.2]], "material": "drum-dark", "spool": "rotor"},
+    {
+     "type": "revolve",
+     "profile": [[3.9, 20.0, 1], [4.0, 20.4, 1], [3.5, 22.0, 1], [0.6, 22.3, 0], [0.6, 22.1, 0], [3.3, 21.8, 1], [3.75, 20.4, 1], [3.7, 20.0]],
+     "material": "paint-blue",
+     "layer": "shell"
+    },
+    {
+     "type": "stand", "name": "motorStand",
+     "on": "motor",
+     "phi": 90,
+     "to": 6.5,
+     "width": 4.4,
+     "feet": [[9.8, 11.8], [16.6, 18.6]],
+     "plate": {"s": [1.0, 19.2], "width": 6.0, "thick": 0.5},
+     "material": "casing"
+    },
+    {"type": "box", "name": "terminalBox", "at": [4.6, 17.4, 52], "size": [1.5, 2.2, 0.8], "material": "paint-blue"},
+    {"type": "tube", "name": "cable", "path": [[4.9, 18.2, 52], [5.2, 19.4, 54], [6.0, 20.6, 62], [6.9, 22.0, 72]], "radius": 0.2, "material": "rubber"}
+   ]
+  }
+ ],
+ "flows": [
+  {
+   "id": "water",
+   "kind": "liquid",
+   "rate": "flow",
+   "from": -6,
+   "to": 2.6,
+   "count": 90,
+   "inner": [[-6, 0.0], [1.6, 0.3], [2.6, 0.8]],
+   "outer": [[-6, 1.45], [1.4, 1.45], [2.6, 1.5]]
+  },
+  {
+   "id": "fling",
+   "kind": "liquid",
+   "rate": "flow",
+   "count": 60,
+   "speed": 1.6,
+   "path": [[1.2, 2.9, -100], [2.6, 2.9, -70], [3.9, 2.9, -40], [4.526, 2.9, -20.0], [4.61, 2.9, 4.5], [4.699, 2.9, 29.0], [4.793, 2.9, 53.5], [4.893, 2.9, 78.0], [4.999, 2.9, 102.5], [5.111, 2.9, 127.0], [5.228, 2.9, 151.5], [5.351, 2.9, 176.0], [5.607, 2.9, 198.726], [6.96, 2.9, 220.28], [8.786, 2.9, 232.817], [10.971, 2.9, 241.052]]
+  },
+  {
+   "id": "fling2",
+   "kind": "liquid",
+   "rate": "flow",
+   "count": 40,
+   "speed": 1.6,
+   "path": [[1.2, 2.9, 60], [2.6, 2.9, 90], [3.9, 2.9, 115], [4.797, 2.9, 130.0], [4.934, 2.9, 145.333], [5.081, 2.9, 160.667], [5.238, 2.9, 176.0], [5.607, 2.9, 198.726], [6.96, 2.9, 220.28], [8.786, 2.9, 232.817], [10.971, 2.9, 241.052]]
+  }
+ ],
+ "labels": [
+  {"part": "inlet", "text": "Brings the water to the middle of the spinning wheel.", "anchors": [[2.0, -3.0, -40], [2.0, -2.0, 60], [2.9, -5.7, -40]]},
+  {"part": "impeller", "text": "Its vanes fling the water outward, very fast.", "anchors": [[3.2, 2.9, -60], [3.0, 2.9, -100], [3.9, 3.6, -40]]},
+  {"part": "volute", "text": "Catches the fast water and leads it round to the outlet."},
+  {"part": "outlet", "text": "The water leaves here, pushed up the pipe.", "anchors": [[8.417, 2.95, -118.453], [7.723, 2.95, -121.282]]},
+  {"part": "shaft", "text": "A steel rod that carries the motor's turn to the wheel.", "anchors": [[0.35, 6.0, -40], [1.7, 6.5, -140]]},
+  {"part": "motor", "text": "An electric motor that turns the shaft.", "anchors": [[4.3, 14.0, -140], [4.3, 14.0, 50], [3.8, 14.0, -60]]}
+ ],
+ "names": [
+  {"part": "motor", "shape": "windings", "name": "Windings"},
+  {"part": "motor", "shape": "motorRotor", "name": "Rotor"},
+  {"part": "impeller", "anchors": [[2.9, 2.5, -105], [2.9, 2.5, -80], [2.9, 2.5, -60]], "name": "Vanes"},
+  {"part": "outlet", "shape": "outlet-flange", "name": "Flange"},
+  {"part": "shaft", "anchors": [[1.7, 7.4, 25], [1.7, 7.8, 30], [1.3, 7.6, -100]], "name": "Bearing housing"},
+  {"part": "volute", "anchors": [[0.95, 5.7, -60], [0.95, 5.3, -60], [0.95, 5.7, -30]], "name": "Shaft seal"}
+ ],
+ "steps": [
+  {
+   "name": "Switch on",
+   "caption": "Switching on makes the electric motor spin the shaft and the wheel.",
+   "zone": ["motor", "shaft"],
+   "lens": {"caption": "The motor's spinning core", "hide": ["motorStand", "terminalBox", "cable"]}
+  },
+  {
+   "name": "Draw in",
+   "caption": "The spinning wheel draws water in through the inlet to its middle.",
+   "zone": ["inlet"],
+   "flows": [{"flow": "water"}],
+   "lens": {"caption": "Water entering the wheel"}
+  },
+  {
+   "name": "Fling",
+   "caption": "Its vanes throw the water outward, faster and faster.",
+   "zone": ["impeller"],
+   "flows": [{"flow": "water"}, {"flow": "fling"}, {"flow": "fling2"}],
+   "lens": {
+    "eye": [13, -9, -20],
+    "at": [0.6, 2.9, -90],
+    "fov": 32,
+    "spot": [3.0, 2.9, -60],
+    "caption": "Vanes flinging the water",
+    "show": [{"use": "backDisc"}, {"use": "vanes"}, {"use": "wheelNut"}, {"use": "shaft"}],
+    "marks": [{"type": "flow", "kind": "liquid", "rate": "flow", "dots": 4, "arrow": true, "points": [[1.3, 2.5, -120], [2.4, 2.5, -100], [3.6, 2.5, -78], [4.3, 2.5, -55]]}, {"type": "flow", "kind": "liquid", "rate": "flow", "dots": 4, "arrow": true, "points": [[1.3, 2.5, 0], [2.4, 2.5, 20], [3.6, 2.5, 42], [4.3, 2.5, 65]], "delay": 0.5}]
+   }
+  },
+  {
+   "name": "Gather",
+   "caption": "The curled casing catches the fast water and turns its speed into push.",
+   "zone": ["volute"],
+   "flows": [{"flow": "fling"}, {"flow": "fling2"}],
+   "lens": {
+    "eye": [14, -17, -35],
+    "at": [1.6, 2.9, -150],
+    "fov": 42,
+    "spot": [5.6, 1.52, 60],
+    "caption": "Water caught by the casing",
+    "show": [{"use": "casing-wall"}, {"use": "casing-back"}, {"use": "outlet"}, {"use": "backDisc"}, {"use": "vanes"}, {"use": "wheelNut"}],
+    "marks": [{"type": "flow", "kind": "liquid", "rate": "flow", "dots": 4, "arrow": true, "points": [[4.5, 2.2, -40], [4.5, 2.2, -16], [4.719, 2.2, 8], [4.793, 2.2, 32], [4.867, 2.2, 56], [4.941, 2.2, 80], [5.015, 2.2, 104], [5.09, 2.2, 128], [5.164, 2.2, 152], [5.238, 2.2, 176], [5.607, 2.2, 198.726], [6.2, 2.2, 211.075], [6.896, 2.2, 219.646]]}]
+   }
+  },
+  {
+   "name": "Push out",
+   "caption": "The water leaves through the outlet, pushed up the pipe.",
+   "zone": ["outlet"],
+   "flows": [{"flow": "fling"}, {"flow": "fling2"}],
+   "lens": {"caption": "Water rising out of the pump"}
+  }
+ ],
+ "boxes": [
+  {
+   "title": "Water towers",
+   "kind": "another use",
+   "captions": ["Pumps fill it at night; by day the water's own weight feeds the taps.", "So the taps keep running for a time even in a power cut."],
+   "bookPicture": {
+    "height": 98,
+    "turn": -12,
+    "tilt": 9,
+    "fov": 16,
+    "ground": "none",
+    "items": [
+     {"prop": "groundBlock", "at": [0, 0], "width": 19, "depth": 4.4, "deep": 2.1},
+     {"prop": "waterTower", "at": [-0.4, -0.3], "tall": 7.6},
+     {"prop": "house", "at": [6.4, -0.2], "scale": 0.66},
+     {"prop": "pump", "at": [-6.9, 0.5], "scale": 2.5, "color": "red"},
+     {"prop": "pipe", "points": [[-6.7, -0.3, 2.3], [-6.7, -1.65, 2.3], [-0.9, -1.65, 2.3], [-0.9, -0.3, 2.3]], "radius": 0.24, "color": "blue"},
+     {"prop": "pipe", "points": [[0.1, -0.3, 2.3], [0.1, -1.65, 2.3], [6.4, -1.65, 2.3], [6.4, -0.3, 2.3]], "radius": 0.24, "color": "blue"},
+     {"prop": "flowArrow", "color": "sky", "width": 0.95, "points": [[-5.8, -0.95, 2.4], [-1.7, -0.95, 2.4]], "tail": false},
+     {"prop": "flowArrow", "color": "sky", "width": 0.95, "points": [[1.0, -0.95, 2.4], [5.6, -0.95, 2.4]], "tail": false}
+    ]
+   },
+   "picture": {
+    "set": "town",
+    "turn": -20,
+    "tilt": 7,
+    "fov": 30,
+    "items": [
+     {"prop": "waterTower", "at": [-5, -2]},
+     {"prop": "house", "at": [6.5, 1.5], "turn": -8},
+     {"prop": "house", "at": [14, -5], "color": "#cfe0ea", "roof": "navy", "turn": 4},
+     {"prop": "tree", "at": [0.8, 3.4], "tall": 4},
+     {"prop": "pump", "at": [-9.6, 3.5], "scale": 4.2, "color": "red"},
+     {"prop": "pipe", "points": [[-10.0, 5.35, 3.5], [-10.0, 7.2, 3.5], [-10.0, 7.2, -2], [-5.4, 7.2, -2]], "radius": 0.24, "color": "red"}
+    ]
+   },
+   "sources": [
+    {
+     "name": "Univ. of Houston, Engines of Our Ingenuity 2578",
+     "url": "https://engines.egr.uh.edu/episode/2578",
+     "quote": [
+      "We can still get water even if the power goes out. Once the water's in the tower, gravity will do the rest",
+      "tend to empty during the day, when the pumps can't keep up, then fill at night"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The pump drinks first",
+   "kind": "strip",
+   "numbered": true,
+   "bookPicture": {"height": 98, "turn": -26, "tilt": 14, "ground": "none", "items": [{"id": "pump", "prop": "machine", "paint": {"impeller": "yellow"}}]},
+   "frames": [
+    {"caption": "**Dry:** the wheel only stirs air, too light to fling.", "change": {}},
+    {
+     "caption": "**Filled:** water is poured in first, to the top.",
+     "change": {
+      "pump": {
+       "fill": [
+        {
+         "from": -5.9,
+         "to": 3.96,
+         "outer": [[-5.9, 1.56], [1.88, 1.56], [1.94, 5.0], [3.96, 5.0]],
+         "layer": "case",
+         "color": "water"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "caption": "**Running:** now it flings and draws in water.",
+     "change": {
+      "pump": {
+       "fill": [
+        {
+         "from": -5.9,
+         "to": 3.96,
+         "outer": [[-5.9, 1.56], [1.88, 1.56], [1.94, 5.0], [3.96, 5.0]],
+         "layer": "case",
+         "color": "water"
+        }
+       ],
+       "arrows": [{"color": "blue", "width": 2.6, "points": [[0, -10.8, 0], [0, -6.3, 0]]}, {"color": "blue", "width": 2.6, "points": [[10.796, 2.95, -119.462], [16.29, 2.95, -109.024]]}]
+      }
+     },
+     "step": 2
+    }
+   ],
+   "sources": [
+    {
+     "name": "US DOE Fundamentals Handbook, Pumps",
+     "url": "https://engineeringlibrary.org/reference/pumps-doe-handbook",
+     "quote": [
+      "the pump casing must be filled with liquid before the pump is started, or the pump will not be able to function",
+      "the pump impeller becomes gas-bound and incapable of pumping"
+     ]
+    },
+    {
+     "name": "Pumps & Systems 2022, Jim Elsey on priming",
+     "url": "https://pumpsandsystems.com/its-priming-time-again-part-1",
+     "quote": [
+      "water is approximately 800 times denser than air",
+      "most centrifugal pumps can operate with a suction lift if they are primed first"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "part": "impeller",
+   "text": "The oldest known machine like this one appears in a Renaissance book, and it lifted mud.",
+   "bookPicture": {"height": 112, "turn": -20, "tilt": 40, "shade": 0.5, "items": [{"prop": "oldBook", "at": [0, 0]}]},
+   "picture": {
+    "set": "table",
+    "place": {"wall": "#c9a26a"},
+    "turn": -20,
+    "tilt": 20,
+    "items": [
+     {"prop": "plan", "at": [0.08, 0.1], "turn": -6},
+     {"prop": "candle", "at": [-0.36, -0.12]},
+     {
+      "prop": "person",
+      "at": [0.18, -0.75, -0.52],
+      "pose": "work",
+      "shirt": "red",
+      "hat": "beret",
+      "hatColor": "red",
+      "beard": true,
+      "right": [0.02, 0.86, 0.48],
+      "left": [0.3, 0.84, 0.44]
+     }
+    ],
+    "zoom": 1.0
+   },
+   "source": {
+    "name": "Wikipedia, Centrifugal pump",
+    "url": "https://en.wikipedia.org/wiki/Centrifugal_pump",
+    "quote": ["a mud lifting machine which appeared as early as 1475", "in a treatise by the Italian Renaissance engineer Francesco di Giorgio Martini"]
+   }
+  },
+  {
+   "part": "outlet",
+   "text": "When a street pump spread cholera, the brewery workers nearby stayed well: they drank beer, not water.",
+   "bookPicture": {
+    "height": 112,
+    "turn": -22,
+    "tilt": 7,
+    "items": [
+     {"prop": "streetPump", "at": [-0.66, 0]},
+     {"prop": "barrel", "at": [0.86, -0.25]},
+     {
+      "prop": "person",
+      "at": [0.3, 0.1],
+      "turn": -15,
+      "pose": "stand",
+      "hat": "flat",
+      "hatColor": "brown",
+      "shirt": "white",
+      "apron": "brown",
+      "trousers": "dark",
+      "right": [-0.16, 1.26, 0.3],
+      "moustache": true
+     },
+     {"prop": "beerMug", "at": [0.07, 1.17, 0.42], "scale": 1.2}
+    ]
+   },
+   "picture": {
+    "set": "street",
+    "turn": -24,
+    "tilt": 8,
+    "items": [
+     {"prop": "streetPump", "at": [-1.0, 0.2]},
+     {"prop": "barrel", "at": [1.35, -0.5]},
+     {
+      "prop": "person",
+      "at": [0.35, 0.1],
+      "pose": "stand",
+      "hat": "flat",
+      "hatColor": "brown",
+      "shirt": "white",
+      "apron": "brown",
+      "right": [-0.16, 1.3, 0.34],
+      "moustache": true
+     },
+     {"prop": "beerMug", "at": [0.19, 1.27, 0.5], "scale": 1.35}
+    ]
+   },
+   "source": {
+    "name": "Wikipedia, Broad Street cholera",
+    "url": "https://en.wikipedia.org/wiki/1854_Broad_Street_cholera_outbreak",
+    "quote": [
+     "None of the workers in the nearby Broad Street brewery contracted cholera.",
+     "As they were given a daily allowance of beer, they did not consume water from the nearby well."
+    ]
+   }
+  },
+  {
+   "kind": "info",
+   "text": "Suction lifts water only a few metres, so deep wells have their pump at the bottom, pushing.",
+   "bookPicture": {
+    "height": 116,
+    "turn": -16,
+    "tilt": 8,
+    "ground": "none",
+    "shift": [0.1, 0],
+    "items": [
+     {"prop": "wellSection", "at": [0, 0], "width": 12, "deep": 7.4},
+     {"prop": "house", "at": [-3.6, -1.6], "scale": 0.42},
+     {"prop": "tree", "at": [4.2, -1.4], "tall": 2.2}
+    ],
+    "notes": [{"text": "Pump at\nthe bottom", "at": [2, 72], "to": [-0.1, -5.6, 0.4]}]
+   },
+   "picture": {
+    "set": "air",
+    "turn": -14,
+    "tilt": 7,
+    "items": [
+     {"prop": "wellSection", "at": [0, 0], "width": 15, "deep": 7.4},
+     {"prop": "house", "at": [-4.6, -1.9], "scale": 0.42},
+     {"prop": "tree", "at": [5.0, -1.4], "tall": 2.2}
+    ]
+   },
+   "source": {
+    "name": "Wikipedia, Hand pump",
+    "url": "https://en.wikipedia.org/wiki/Hand_pump",
+    "quote": "The depth from which a hand pump will suck is limited by atmospheric pressure to less than seven meters."
+   }
+  }
+ ],
+ "simplified": [
+  "The motor's windings are drawn as one plain block.",
+  "The ball bearings that hold the shaft are left out.",
+  "The wheel turns far slower than in life, so that you can see it."
+ ]
+}

@@ -1,0 +1,526 @@
+{
+ "format": "illustrate/1",
+ "meta": {
+  "title": "The human eye",
+  "intro": "Your eye is a ball of clear jelly with a window in front. It bends light into a tiny picture on its back wall, and a nerve sends that picture to your brain.",
+  "drawingLabel": "A left eye cut in half from top to bottom, seen from the temple, with a candle in front of it: the window, iris, lens, jelly, the three coats of its wall, the nerve and five of its six muscles.",
+  "opening": "Press play to follow the light. The nearest eye muscle is cut away.",
+  "offCaption": "In the dark the pupil opens wide, to catch what light there is."},
+ "cut": {"layers": {"white": [-88, 88], "choroid": [-96, 96], "retina": [-106, 106], "front": [-88, 88], "iris": [-88, 40]}},
+ "materials": {"yellow-spot": {"role": "fat"}},
+ "motion": {
+  "drive": {"name": "Light", "idle": 0.25, "start": 0.6, "labels": ["Dark", "Dim", "Bright"]},
+  "quantities": {
+   "bright": {"type": "table", "of": "drive", "points": [[0, 0], [0.12, 0], [0.25, 0.25], [1, 1]]},
+   "shine": {"type": "lag", "target": "bright", "up": 0.4, "down": 0.4},
+   "wide": {"type": "table", "of": "drive", "points": [[0, 1], [0.12, 1], [0.25, 0.8], [0.6, 0.4], [1, 0]]},
+   "open": {"type": "lag", "target": "wide", "up": 0.9, "down": 0.5},
+   "size": {"type": "table", "of": "open", "points": [[0, 0.3], [1, 1]]},
+   "near": {"type": "state", "start": 0},
+   "signal": {"type": "pos", "of": "shine"}},
+  "running": "shine",
+  "gauges": [{"name": "Pupil width", "of": "size"}]},
+ "parts": [
+  {
+   "id": "white",
+   "name": "Sclera",
+   "shapes": [
+    {
+     "type": "coats",
+     "outline": [[5.95, 2.55], [7.041, 3.356], [9.33, 5.641], [10.907, 8.465], [11.649, 11.612], [11.502, 14.843], [10.476, 17.91], [8.649, 20.579], [6.162, 22.646], [3.203, 23.953], [0, 24.4]],
+     "coats": [
+      {"name": "sclera", "thickness": [0.6, 0.75, 0.8, 0.95, 1.0], "material": "tissue-white", "layer": "white", "outer": true},
+      {"name": "blood-coat", "part": "choroid", "thickness": 0.5, "material": "tissue-dark", "layer": "choroid", "from": 5.0},
+      {
+       "name": "screen",
+       "part": "retina",
+       "thickness": [0.3, 0.4, 0.4, 0.4, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.5, 0.55, 0.62, 0.62, 0.2],
+       "material": "membrane",
+       "layer": "retina",
+       "from": 6.3,
+       "scallop": {"count": 48, "depth": 0.7}}]},
+    {
+     "type": "vessels",
+     "name": "outer-vessels",
+     "on": "sclera",
+     "from": [11.0, 8.75, 180],
+     "to": [[7.2, 3.6, 150], [7.2, 3.6, 180], [7.2, 3.6, -150]],
+     "width": 0.2,
+     "twigs": 5,
+     "branches": 2,
+     "material": "artery"},
+    {
+     "type": "vessels",
+     "name": "near-vessels",
+     "on": "sclera",
+     "from": [11.0, 8.75, 4],
+     "to": [[7.2, 3.6, 34], [7.4, 3.8, 4], [7.2, 3.6, -30]],
+     "width": 0.2,
+     "twigs": 6,
+     "branches": 2,
+     "material": "artery"}]},
+  {
+   "id": "cornea",
+   "name": "Cornea",
+   "shapes": [
+    {
+     "type": "revolve",
+     "name": "window",
+     "profile": [[0, -0.17, 1], [2, 0.098, 1], [4, 0.968, 1], [5.9, 2.56], [5.12, 2.93], [4, 1.913, 1], [2, 0.8, 1], [0, 0.45, 1]],
+     "curved": true,
+     "layer": "white",
+     "material": "clear-tissue"}]},
+  {
+   "id": "water",
+   "name": "Watery room",
+   "shapes": [
+    {
+     "type": "revolve",
+     "name": "aqueous",
+     "profile": [[0, 0.48, 1], [2, 0.83, 1], [4, 1.86, 1], [5.05, 2.85], [4.6, 3.1], [1.0, 3.2], [0.0, 3.55]],
+     "curved": true,
+     "layer": "white",
+     "material": "jelly"}]},
+  {
+   "id": "choroid",
+   "name": "Choroid",
+   "shapes": [
+    {
+     "type": "vessels",
+     "name": "net",
+     "on": "blood-coat",
+     "side": "inner",
+     "from": [6, 21.4, 180],
+     "to": [[[10, 15, 100], [9.6, 9.5, 96]], [[10, 15, -100], [9.6, 9.5, -96]], [[8.5, 19, 104], [10.4, 12, 104]], [[8.5, 19, -104], [10.4, 12, -104]]],
+     "width": 0.42,
+     "twigs": 12,
+     "branches": 2,
+     "material": "vein"},
+    {
+     "type": "vessels",
+     "name": "outer-net",
+     "on": "blood-coat",
+     "from": [9, 19.4, 24],
+     "to": [[10.4, 9.5, 50], [10.4, 9.5, 18], [10.4, 9.5, -14], [[8, 20.5, -14], [10.6, 11, -46]], [6, 22, 80]],
+     "width": 0.42,
+     "twigs": 10,
+     "branches": 2,
+     "material": "vein"}]},
+  {
+   "id": "retina",
+   "name": "Retina",
+   "shapes": [
+    {
+     "type": "revolve",
+     "name": "fovea",
+     "profile": [[0, 22.74, 1], [0.5, 22.516, 1], [1.0, 22.377, 1], [1.6, 22.288, 1], [2.0, 22.263], [1.0, 22.7, 1], [0, 22.87, 1]],
+     "curved": true,
+     "whole": true,
+     "material": "yellow-spot"},
+    {"type": "tube", "name": "disc", "path": [[4.66, 21.07, 180], [4.96, 21.65, 180]], "radius": [0.98, 1.1], "bore": [0.5, 0.4], "material": "tendon"},
+    {"type": "tube", "name": "cup", "path": [[4.74, 21.22, 180], [4.96, 21.65, 180]], "radius": [0.6, 0.5], "material": "tissue-white"}]},
+  {
+   "id": "vessels",
+   "name": "Blood vessels",
+   "shapes": [
+    {
+     "type": "vessels",
+     "name": "veins",
+     "on": "screen",
+     "side": "inner",
+     "from": [4.7, 21.14, 180],
+     "to": [[[4.9, 21.0, -152], [6.6, 19.6, -130], [8.6, 16.9, -124], [9.6, 13, -121], [9.3, 9.4, -122]], [[5.4, 20.8, -176], [8.2, 17.8, -164], [9.7, 13.5, -156], [9.2, 9.2, -152]], [[4.9, 21.0, 152], [6.6, 19.6, 130], [8.6, 16.9, 124], [9.6, 13, 121], [9.3, 9.4, 122]], [[5.4, 20.8, 176], [8.2, 17.8, 164], [9.7, 13.5, 156], [9.2, 9.2, 152]]],
+     "width": 0.4,
+     "twigs": 9,
+     "branches": 3,
+     "avoid": [[0, 22.4, 0, 2.6], [4.6, 21.2, 96, 2.0], [6.8, 19.5, 96, 2.0], [8.4, 17.4, 96, 2.0], [9.4, 15, 96, 2.0], [9.7, 12.4, 96, 2.0], [4.6, 21.2, -96, 2.0], [6.8, 19.5, -96, 2.0], [8.4, 17.4, -96, 2.0], [9.4, 15, -96, 2.0], [9.7, 12.4, -96, 2.0]],
+     "material": "vein"},
+    {
+     "type": "vessels",
+     "name": "arteries",
+     "on": "screen",
+     "side": "inner",
+     "from": [4.7, 21.14, 180],
+     "to": [[[4.9, 21.0, -146], [6.6, 19.6, -123], [8.6, 16.9, -117], [9.6, 13, -115], [9.3, 9.4, -116]], [[5.4, 20.8, -169], [8.2, 17.8, -157], [9.7, 13.5, -149], [9.2, 9.2, -145]], [[4.9, 21.0, 146], [6.6, 19.6, 123], [8.6, 16.9, 117], [9.6, 13, 115], [9.3, 9.4, 116]], [[5.4, 20.8, 169], [8.2, 17.8, 157], [9.7, 13.5, 149], [9.2, 9.2, 145]]],
+     "width": 0.32,
+     "twigs": 9,
+     "branches": 3,
+     "avoid": [[0, 22.4, 0, 2.6], [4.6, 21.2, 96, 2.0], [6.8, 19.5, 96, 2.0], [8.4, 17.4, 96, 2.0], [9.4, 15, 96, 2.0], [9.7, 12.4, 96, 2.0], [4.6, 21.2, -96, 2.0], [6.8, 19.5, -96, 2.0], [8.4, 17.4, -96, 2.0], [9.4, 15, -96, 2.0], [9.7, 12.4, -96, 2.0]],
+     "material": "artery"}]},
+  {
+   "id": "jelly",
+   "name": "Clear jelly",
+   "shapes": [
+    {
+     "type": "revolve",
+     "name": "vitreous",
+     "profile": [[0, 7.72, 1], [2.5, 7.35, 1], [4.4, 6.5, 1], [6.0, 6.6, 1], [8.0, 7.4], [9.378, 10.34, 1], [9.669, 12.827, 1], [9.313, 15.305, 1], [8.332, 17.608, 1], [6.793, 19.582, 1], [4.798, 21.095, 1], [2.482, 22.046, 1], [0, 22.37, 1]],
+     "curved": true,
+     "layer": "front",
+     "material": "jelly"}]},
+  {
+   "id": "lens",
+   "name": "Lens",
+   "shapes": [
+    {
+     "type": "revolve",
+     "name": "lens-body",
+     "profile": [[0, 3.65, 1], [2.4, 4.0, 1], [4.05, 4.75, 1], [4.7, 5.45, 1], [4.2, 6.3, 1], [2.5, 7.3, 1], [0, 7.7, 1]],
+     "curved": true,
+     "whole": true,
+     "swells": {"to": [[0, 3.25, 1], [2.25, 3.75, 1], [3.85, 4.65, 1], [4.4, 5.45, 1], [4.0, 6.4, 1], [2.4, 7.5, 1], [0, 7.95, 1]], "by": "near"},
+     "material": "clear-tissue"}]},
+  {
+   "id": "ciliary",
+   "name": "Focusing muscle",
+   "shapes": [
+    {
+     "type": "revolve",
+     "name": "ciliary-body",
+     "profile": [[5.15, 3.0], [6.45, 3.95, 1], [7.75, 5.05, 1], [9.0, 6.45], [8.6, 6.95], [7.6, 6.3, 1], [6.8, 5.7, 1], [6.2, 4.9, 1], [5.8, 3.95, 1], [5.2, 3.5]],
+     "curved": true,
+     "layer": "front",
+     "material": "muscle"},
+    {
+     "type": "folds",
+     "name": "processes",
+     "count": 70,
+     "outline": [[6.3, 4.3], [5.75, 4.05], [5.4, 4.25], [5.35, 4.75], [5.75, 5.35], [6.5, 6.05], [7.5, 6.65], [8.3, 6.95], [8.1, 6.5], [7.2, 5.7]],
+     "thickness": 0.36,
+     "material": "tissue",
+     "clip": "front"},
+    {
+     "type": "threads",
+     "name": "threads",
+     "count": 260,
+     "from": [[5.7, 5.2], [6.4, 5.9], [7.3, 6.5]],
+     "to": [[4.5, 4.95], [4.68, 5.45], [4.45, 6.0]],
+     "width": 0.05,
+     "material": "tendon",
+     "clip": "front",
+     "swells": {"by": "near", "to": [[4.2, 4.9], [4.38, 5.45], [4.2, 6.1]]}}]},
+  {
+   "id": "iris",
+   "name": "Iris",
+   "shapes": [
+    {
+     "type": "revolve",
+     "name": "iris-ring",
+     "profile": [[1.1, 3.36, 1], [1.4500000000000002, 3.14, 1], [4.2, 3.0, 1], [5.6, 3.0], [5.6, 3.5], [4.2, 3.52, 1], [1.4500000000000002, 3.56, 1]],
+     "curved": true,
+     "swells": {"to": [[3.5, 3.36, 1], [3.85, 3.14, 1], [4.2, 3.0, 1], [5.6, 3.0], [5.6, 3.5], [4.2, 3.52, 1], [3.85, 3.56, 1]], "by": "open"},
+     "layer": "iris",
+     "material": "iris"}]},
+  {
+   "id": "nerve",
+   "name": "Optic nerve",
+   "shapes": [
+    {
+     "type": "tube",
+     "name": "cable",
+     "path": [[4.85, 21.6, 180], [5.2, 22.8, 180], [5.55, 25.0, 180], [5.75, 27.3, 180], [5.95, 29.6, 180], [6.15, 31.6, 180]],
+     "radius": [0.95, 1.3, 1.7, 1.75, 1.75, 1.7],
+     "sheath": {"thickness": 0.3, "points": 4, "material": "tissue-white"},
+     "bundles": 55,
+     "material": "nerve"},
+    {"type": "tube", "name": "nerve-artery", "path": [[5.6, 29.8, 178], [5.95, 31.8, 178], [6.15, 33.0, 178]], "radius": 0.24, "material": "artery"},
+    {"type": "tube", "name": "nerve-vein", "path": [[6.1, 29.8, 183], [6.4, 31.8, 183], [6.6, 33.0, 183]], "radius": 0.28, "material": "vein"}]},
+  {
+   "id": "muscles",
+   "name": "Eye muscles",
+   "shapes": [
+    {
+     "type": "tube",
+     "name": "upper-muscle",
+     "path": [[10.85, 8.2, -99], [11.51, 9.799999999999999, -99], [12.25, 12.6, -99.9], [12.4, 16.5, -101.7], [11.9, 20.5, -104.0], [10.5, 24.2, -106.2], [9.3, 27.2, -108]],
+     "radius": [[4.3, 0.12], [4.2, 0.2], [4.5, 0.45], [4.6, 0.75], [4.2, 0.95], [3.4, 1.0], [2.7, 0.95]],
+     "hugs": true,
+     "material": "muscle"},
+    {
+     "type": "tube",
+     "name": "lower-muscle",
+     "path": [[10.43, 7.3, 99], [11.25, 8.9, 99], [12.25, 12.6, 99.9], [12.4, 16.5, 101.7], [11.9, 20.5, 104.0], [10.5, 24.2, 106.2], [9.3, 27.2, 108]],
+     "radius": [[4.3, 0.12], [4.2, 0.2], [4.5, 0.45], [4.6, 0.75], [4.2, 0.95], [3.4, 1.0], [2.7, 0.95]],
+     "hugs": true,
+     "material": "muscle"},
+    {
+     "type": "tube",
+     "name": "inner-muscle",
+     "path": [[9.91, 6.4, 180], [10.89, 8.0, 180], [12.25, 12.6, 180.0], [12.4, 16.5, 180.0], [11.9, 20.5, 180.0], [10.5, 24.2, 180.0], [9.3, 27.2, 180]],
+     "radius": [[4.3, 0.12], [4.2, 0.2], [4.5, 0.45], [4.6, 0.75], [4.2, 0.95], [3.4, 1.0], [2.7, 0.95]],
+     "hugs": true,
+     "material": "muscle"},
+    {
+     "type": "tube",
+     "name": "upper-slanting",
+     "path": [[10.2, 26.4, -140], [12.6, 20.5, -134], [13.6, 13, -128], [13.9, 7.5, -125], [13.9, 4.6, -124]],
+     "radius": [[1.6, 0.9], [1.9, 1.1], [1.7, 1.0], [0.9, 0.55], [0.42, 0.36]],
+     "material": "muscle"},
+    {
+     "type": "tube",
+     "name": "pulley",
+     "path": [[13.9, 3.7, -124], [13.9, 4.15, -124], [13.9, 4.6, -124]],
+     "radius": [0.7, 0.88, 0.7],
+     "bore": [0.5, 0.45, 0.5],
+     "material": "cartilage"},
+    {
+     "type": "tube",
+     "name": "slanting-tendon",
+     "path": [[13.9, 4.2, -124], [13.6, 5.2, -124], [12.8, 8.2, -123], [12.0, 11.2, -121], [11.8, 13.6, -114], [11.75, 15, -107]],
+     "radius": [[0.4, 0.34], [0.45, 0.28], [0.7, 0.2], [1.2, 0.14], [1.8, 0.12], [2.2, 0.1]],
+     "material": "tendon"},
+    {
+     "type": "tube",
+     "name": "lower-slanting",
+     "path": [[12.7, 5.6, 124], [13.0, 7.8, 112], [13.2, 10.2, 99], [13.2, 12.2, 88]],
+     "radius": [[1.2, 0.45], [1.5, 0.55], [1.6, 0.6], [1.6, 0.55]],
+     "ends": ["cut", "cut"],
+     "tendon": [-1, 2],
+     "material": "muscle"}]},
+  {
+   "id": "candle",
+   "name": "Candle",
+   "shapes": [
+    {
+     "type": "cylinder",
+     "name": "wax",
+     "at": [0.75, -6.6, 90],
+     "axis": "radial",
+     "radius": 0.62,
+     "length": 5.1,
+     "sides": 32,
+     "material": "tissue-white",
+     "loose": "the candle is what the eye looks at"},
+    {
+     "type": "tube",
+     "name": "flame",
+     "path": [[1.7, -6.6, -90], [2.5, -6.6, -90], [3.7, -6.6, -90]],
+     "radius": [0.3, 0.52, 0.06],
+     "material": "lava",
+     "loose": "the candle is what the eye looks at"}]},
+  {
+   "id": "picture",
+   "name": "Picture",
+   "shapes": [
+    {
+     "type": "tube",
+     "name": "little-wax",
+     "path": [[2.82, 21.91, -90], [1.5, 22.19, -90], [0, 22.31, 0], [1.34, 22.22, 90]],
+     "radius": [0.26, 0.26, 0.26, 0.26],
+     "material": "tissue-white"},
+    {"type": "tube", "name": "little-flame", "path": [[1.42, 22.2, 90], [2.08, 22.08, 90], [2.98, 21.88, 90]], "radius": [0.16, 0.3, 0.06], "material": "lava"}]}],
+ "flows": [
+  {"id": "top1", "kind": "light", "rate": "shine", "count": 14, "path": [[3.3, -6.6, -90], [2.35, 0.5, -90], [1.25, 3.9, -90], [0.55, 7.5, -90], [3.272, 22.097, 90]]},
+  {"id": "top2", "kind": "light", "rate": "shine", "count": 14, "path": [[3.3, -6.6, -90], [1.2, 0.3, -90], [0.35, 3.9, -90], [0.25, 7.5, 90], [3.272, 22.097, 90]]},
+  {"id": "top3", "kind": "light", "rate": "shine", "count": 14, "path": [[3.3, -6.6, -90], [0.0, 0.3, -90], [0.75, 3.9, 90], [1.15, 7.5, 90], [3.272, 22.097, 90]]},
+  {"id": "foot1", "kind": "light", "rate": "shine", "count": 14, "path": [[3.3, -6.6, 90], [2.35, 0.5, 90], [1.25, 3.9, 90], [0.55, 7.5, 90], [3.272, 22.097, -90]]},
+  {"id": "foot2", "kind": "light", "rate": "shine", "count": 14, "path": [[3.3, -6.6, 90], [1.2, 0.3, 90], [0.35, 3.9, 90], [0.25, 7.5, -90], [3.272, 22.097, -90]]},
+  {"id": "foot3", "kind": "light", "rate": "shine", "count": 14, "path": [[3.3, -6.6, 90], [0.0, 0.3, 90], [0.75, 3.9, -90], [1.15, 7.5, -90], [3.272, 22.097, -90]]},
+  {
+   "id": "signals",
+   "kind": "electric",
+   "rate": "signal",
+   "count": 60,
+   "spread": 0.7,
+   "path": [[4.88, 21.7, 180], [5.25, 23.0, 180], [5.6, 25.4, 180], [5.8, 27.8, 180], [6.05, 30.4, 180], [6.25, 32.4, 180]]}],
+ "likeness": {
+  "knownBy": ["cornea", "iris-ring", "lens-body", "ciliary-body", "blood-coat", "screen", "veins", "cable"],
+  "proportions": [
+   {
+    "what": "the lens across, by the ball",
+    "of": ["lens", "across"],
+    "to": ["white", "across"],
+    "is": [0.36, 0.44],
+    "source": {
+     "name": "Optom Vis Sci 2016, the adult human eye",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4692191/",
+     "quote": [
+      "Lens equatorial diameter (mm) MRI 9.60 ± 0.29 9.42 ± 0.24 9.46 ± 0.31",
+      "Axial length (mm) MRI 25.0 ± 1.1 23.4 ± 0.7 23.6 ± 0.9"]}},
+   {
+    "what": "the lens, front to back by across",
+    "of": ["lens", "length"],
+    "to": ["lens", "across"],
+    "is": [0.36, 0.48],
+    "source": {
+     "name": "Optom Vis Sci 2016, the adult human eye",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4692191/",
+     "quote": [
+      "Lens thickness (mm) MRI 3.95 ± 0.28 3.93 ± 0.30 4.15 ± 0.26",
+      "Lens equatorial diameter (mm) MRI 9.60 ± 0.29 9.42 ± 0.24 9.46 ± 0.31"]}},
+   {
+    "what": "the cornea across, by the ball",
+    "of": ["cornea", "across"],
+    "to": ["white", "across"],
+    "is": [0.44, 0.52],
+    "source": {
+     "name": "Indian J Ophthalmol 2019, eyes measured before surgery",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6727703/",
+     "quote": "The mean AL, ACD, WTW, corneal power, IOL power, and body mass index (BMI) were 23.34 ± 1.12 mm, 3.12 ± 0.39 mm, 11.92 ± 0.54 mm"}}]},
+ "labels": [
+  {"part": "iris", "text": "Makes its hole, the pupil, wide or small."},
+  {"part": "lens", "text": "Changes its shape to focus near or far.", "anchors": [[3.0, 7.05, -75], [3.6, 6.75, -80], [2.2, 7.35, -60], [3.0, 7.05, 60]]},
+  {"part": "ciliary", "text": "Slackens the threads, so the lens bulges."},
+  {"part": "retina", "text": "Turns light into signals. Drawn thick."},
+  {"part": "nerve", "text": "Its fibres carry them to your brain.", "anchors": [[5.76, 26.4, -159.7], [5.9, 29.0, -160.5], [6.05, 30.8, -161.0], [5.8, 27.4, -159.9]]}],
+ "names": [
+  {"part": "jelly", "shape": "vitreous", "name": "Clear jelly"},
+  {"part": "white", "name": "Eye white", "anchors": [[10.8, 9, -88.5], [11.3, 14, 88.5], [10.9, 9.6, -89]]},
+  {"part": "choroid", "shape": "blood-coat", "name": "Blood-rich coat"},
+  {"part": "cornea", "shape": "window", "name": "Cornea"},
+  {"part": "muscles", "shape": "lower-muscle", "name": "Eye muscle"},
+  {"part": "muscles", "shape": "pulley", "name": "Muscle's pulley"},
+  {"part": "retina", "shape": "fovea", "name": "Sharpest spot"},
+  {"part": "picture", "shape": "little-wax", "name": "Its picture"}],
+ "steps": [
+  {
+   "name": "Window",
+   "caption": "Light from the candle meets the cornea, which bends it inward.",
+   "zone": ["cornea"],
+   "flows": [
+    {"flow": "top1", "to": 10.5},
+    {"flow": "top2", "to": 10.5},
+    {"flow": "top3", "to": 10.5},
+    {"flow": "foot1", "to": 10.5},
+    {"flow": "foot2", "to": 10.5},
+    {"flow": "foot3", "to": 10.5}],
+   "mark": "in",
+   "lens": {
+    "caption": "The curved, clear window",
+    "eye": [25, -7, -26],
+    "at": [1.2, 2.1, -10],
+    "fov": 28,
+    "spot": [2.6, 0.2, -80],
+    "show": [{"use": "window", "section": true}, {"use": "iris-ring", "section": true}, {"use": "lens-body"}, {"use": "sclera", "section": true}, {"use": "ciliary-body", "section": true}],
+    "marks": [
+     {"type": "flow", "kind": "light", "points": [[3.6, -4.5, -96], [2.6, 0.2, -96], [1.4, 3.3, -96], [0.9, 5.2, -96]], "dots": 3, "arrow": true, "rate": "shine"},
+     {"type": "flow", "kind": "light", "points": [[3.6, -4.5, 84], [2.6, 0.2, 84], [1.4, 3.3, 84], [0.9, 5.2, 84]], "dots": 3, "arrow": true, "rate": "shine"}]}},
+  {
+   "name": "Pupil",
+   "caption": "It slips through the pupil, a round hole that shrinks in bright light.",
+   "zone": ["iris"],
+   "cut": {"iris": [-20, -20]},
+   "camera": [-9, 0],
+   "sweep": {"of": "open", "from": 0.9, "to": 0.05, "seconds": 3},
+   "mark": "squeeze",
+   "lens": {
+    "caption": "The iris round its hole",
+    "eye": [13, -19, -55],
+    "at": [0, 3.3, 0],
+    "fov": 30,
+    "spot": [4.2, 3, 10],
+    "show": [{"use": "iris-ring"}, {"use": "lens-body"}, {"use": "processes"}, {"use": "sclera", "section": true}, {"use": "ciliary-body", "section": true}]}},
+  {
+   "name": "Lens",
+   "caption": "The lens bends it again, and grows fatter to see something near.",
+   "zone": ["lens", "ciliary"],
+   "sweep": {"of": "near", "from": 0, "to": 1, "seconds": 3},
+   "mark": "squeeze",
+   "lens": {
+    "caption": "The lens on its threads",
+    "eye": [15.3734, -8.7354, 52.778],
+    "at": [4.1566, 2.2, 80.0],
+    "fov": 30,
+    "spot": [2.5, 6.6, -10],
+    "show": [{"use": "lens-body"}, {"use": "threads"}, {"use": "processes"}, {"use": "blood-coat"}, {"use": "vitreous"}]}},
+  {
+   "name": "Picture",
+   "caption": "The rays have crossed, so the picture lands upside down on the retina.",
+   "zone": ["retina", "picture", "vessels"],
+   "flows": [
+    {"flow": "top1", "from": 15},
+    {"flow": "top2", "from": 15},
+    {"flow": "top3", "from": 15},
+    {"flow": "foot1", "from": 15},
+    {"flow": "foot2", "from": 15},
+    {"flow": "foot3", "from": 15}],
+   "mark": "in",
+   "lens": {"caption": "The picture, upside down", "look": ["picture"], "hide": ["disc", "cup"], "zoom": 0.55}},
+  {
+   "name": "Nerve",
+   "caption": "The optic nerve takes it to your brain, which sees it the right way up.",
+   "zone": ["nerve"],
+   "flows": [{"flow": "signals"}],
+   "mark": "out",
+   "lens": {"caption": "Where the nerve leaves"}}],
+ "boxes": [
+  {
+   "title": "Your blind spot",
+   "kind": "related object",
+   "captions": ["No light cells sit where the nerve leaves, so each eye misses a bit.", "An octopus misses nothing: its nerve threads run behind the retina."],
+   "bookPicture": {"turn": -24, "tilt": 12, "items": [{"prop": "eyeball", "turn": -125, "open": 0.7}]},
+   "sources": [
+    {
+     "name": "Scientific Reports 2018, the blind spot",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5954096/",
+     "quote": "the optic disk contains no photoreceptors (rods or cones), and thus no visual events can be received within the blind spot"},
+    {
+     "name": "Univ. of Illinois Physics Van, the blind spot",
+     "url": "https://van.physics.illinois.edu/ask/listing/785",
+     "quote": "Squids and octopuses happened to get it right, and have no blind spots"},
+    {
+     "name": "Frontiers in Physiology 2020, the octopus eye",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6971404/",
+     "quote": [
+      "the retina of the octopus is everted instead of inverted",
+      "The axons of octopus photoreceptors project directly to the large optic lobes"]}]},
+  {
+   "title": "Not every pupil is round",
+   "kind": "row",
+   "toScale": false,
+   "bookPicture": {"height": 84, "turn": -12, "tilt": 6},
+   "frames": [
+    {"caption": "**Person:** a round hole that shrinks and widens evenly.", "items": [{"prop": "eyeball", "color": "#6fa3c8"}]},
+    {"caption": "**Cat:** an upright slit that closes very narrow in bright light.", "items": [{"prop": "eyeball", "pupil": "slit", "open": 0.15, "color": "leaf"}]},
+    {"caption": "**Goat:** a bar lying down: it sees far to either side.", "items": [{"prop": "eyeball", "pupil": "bar", "open": 0.4, "color": "brass"}]}],
+   "sources": [
+    {
+     "name": "Science Advances 2015, shapes of pupils",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4643806/",
+     "quote": [
+      "vertical-slit pupil of the domestic cat",
+      "circular pupil of man",
+      "the vertical-slit pupils of the domestic cat and gecko undergo area changes of 135- and 300-fold",
+      "horizontally elongated pupils: sheep, goat, horse",
+      "creating a horizontally panoramic view that facilitates detection of predators from various directions"]}]}],
+ "facts": [
+  {
+   "text": "With age the lens grows stiff, so many people over forty need glasses to read.",
+   "bookPicture": {"turn": -28, "tilt": 14, "items": [{"prop": "spectacles"}]},
+   "source": {
+    "name": "Wikipedia, Presbyopia",
+    "url": "https://en.wikipedia.org/wiki/Presbyopia",
+    "quote": ["Aging-related stiffening of the lens of the eye", "it affects many adults over the age of 40"]}},
+  {
+   "text": "One eye muscle pulls through a loop of gristle, like a rope over a pulley.",
+   "bookPicture": {
+    "turn": -16,
+    "tilt": 14,
+    "ground": "none",
+    "items": [
+     {
+      "prop": "made",
+      "solids": [
+       {"shape": "ball", "size": [0.012, 0.012, 0.012], "at": [0, 0, 0], "color": "white"},
+       {"shape": "ball", "size": [0.0022, 0.0056, 0.0056], "at": [-0.0106, 0, 0], "color": "blue"},
+       {"shape": "ball", "size": [0.0012, 0.0024, 0.0024], "at": [-0.0122, 0, 0], "color": "black"},
+       {
+        "shape": "limb",
+        "points": [[0.034, 0.008, -0.002], [0.022, 0.015, -0.002], [0.008, 0.0185, -0.002], [-0.006, 0.019, -0.002]],
+        "radii": [0.0024, 0.0036, 0.003, 0.001],
+        "color": "red"},
+       {"shape": "ring", "size": [0.0022, 0.0009], "at": [-0.008, 0.019, -0.002], "rot": [0, 90, 0], "color": "steel"},
+       {
+        "shape": "limb",
+        "points": [[-0.006, 0.019, -0.002], [-0.0092, 0.0186, -0.001], [-0.0082, 0.0164, 0.002], [-0.002, 0.0125, 0.0045], [0.003, 0.0108, 0.006]],
+        "radii": [0.0009, 0.0009, 0.0009, 0.0012, 0.0016],
+        "color": "cream"}]}]},
+   "source": {
+    "name": "Wikipedia, Superior oblique",
+    "url": "https://en.wikipedia.org/wiki/Superior_oblique_muscle",
+    "quote": ["The superior oblique muscle loops through a pulley-like structure (the trochlea of superior oblique)", "which plays in a fibrocartilaginous ring or pulley attached to the trochlear fossa of the frontal bone"]}}],
+ "simplified": [
+  "The retina and the blood-rich coat are drawn thicker than in life.",
+  "The candle is drawn far too small and far too near.",
+  "The eyelids and the tear glands are left out."
+ ]}

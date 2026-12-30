@@ -1,0 +1,47 @@
+{
+"format": "illustrate/1",
+"starter": "solid-organ",
+"space": "xyz",
+"seen": "front",
+"floats": true,
+"meta": {
+  "title": "[Name of the organ]",
+  "intro": "Your [name of the organ] is [what it is, in a few plain words]. [Then the one idea of what it does and how, warm and direct, as if you told it to a child.]",
+  "drawingLabel": "[One sentence that describes the drawing for a screen reader.]"},
+"cut": {"boxes": {"front": {"front": 0}}},
+"parts": [
+  {"id": "rind", "name": "Rind", "shapes": [
+    {"type": "body", "name": "rind-body", "cut": "front", "material": "tissue-dark", "skin": {"thickness": 0.14, "material": "tissue-white"}, "limbs": [{"path": [[-3, 1.6, 0], [0, 2.4, 0], [3.4, 1.2, 0]], "radius": [[2.6, 2], [3.2, 2.4], [2.4, 1.9]]}], "hollows": [{"name": "basin", "part": "way-out", "material": "membrane", "limbs": [{"path": [[0.2, -1.4, 0], [0.2, 1, 0]], "radius": [0.55, 0.95]}, {"path": [[0.2, 1, 0], [-1.7, 1.4, 0]], "radius": [0.6, 0.3]}, {"path": [[0.2, 1, 0], [2, 1.3, 0]], "radius": [0.6, 0.3]}]}], "inlays": [{"name": "cones", "part": "core", "material": "muscle", "pattern": "lines", "limbs": [{"path": [[-3.85, 1.95, 0], [-1.9, 1.45, 0]], "radius": [1.15, 0.35]}, {"path": [[-1.6, 3.3, 0], [-0.5, 1.9, 0]], "radius": [1.2, 0.35]}, {"path": [[1.6, 3.25, 0], [0.8, 1.9, 0]], "radius": [1.2, 0.35]}, {"path": [[3.95, 1.85, 0], [2.2, 1.35, 0]], "radius": [1.1, 0.35]}]}]},
+    {"type": "units", "name": "knots", "in": "rind-body", "kind": "knots", "count": 26, "size": 0.15, "material": "artery"},
+    {"type": "units", "name": "fine-tubes", "in": "rind-body", "kind": "tubes", "from": "knots", "into": "cones", "size": 0.24, "width": 0.06, "material": "fat"}]},
+  {"id": "core", "name": "Core", "shapes": []},
+  {"id": "way-out", "name": "Outlet", "shapes": [
+    {"type": "body", "name": "duct", "cut": "front", "material": "membrane", "limbs": [{"path": [[0.2, 0.2, 0], [0.2, -2, 0], [0.8, -5.2, 0]], "radius": [0.8, 0.6, 0.55], "ends": ["round", "cut"]}], "hollows": [{"name": "duct-inside", "limbs": [{"path": [[0.2, 0.2, 0], [0.2, -2, 0], [0.9, -5.8, 0]], "radius": [0.6, 0.42, 0.38]}]}]}]},
+  {"id": "artery", "name": "Artery", "shapes": [
+    {"type": "tube", "name": "way-in", "path": [[-3.6, -4.6, 0.9], [-2, -2.4, 0.8], [-0.9, -0.5, 0.3]], "radius": [0.42, 0.42, 0.34], "material": "artery"},
+    {"type": "vessels", "name": "branches", "on": "rind-body", "side": "cut", "from": [-0.9, -0.3, 0], "to": [[[-2.6, 0.7, 0], [-4.6, 0.7, 0]], [[-1.35, 1.75, 0], [-2.1, 2.2, 0], [-2.85, 2.75, 0], [-3.3, 3.5, 0]], [[0.1, 2.6, 0], [0, 4.9, 0]]], "width": 0.24, "twigs": 6, "branches": 2, "material": "artery"}]}],
+"flows": [
+  {"id": "in", "kind": "blood-red", "rate": "always", "count": 30, "spread": 0.2, "path": [[-4.6, -6, 0.9], [-3.6, -4.6, 0.9], [-2, -2.4, 0.8], [-0.9, -0.5, 0.3]]},
+  {"id": "out", "kind": "oil", "rate": "always", "count": 26, "spread": 0.2, "path": [[0.2, 1, -0.2], [0.2, -2, -0.1], [0.8, -5.2, 0], [1, -6.4, 0]]}],
+"likeness": {"size": [11, 10.6, 4.8], "knownBy": ["rind-body", "cones", "duct", "way-in"]},
+"labels": [
+  {"part": "rind", "text": "[What it does, with a verb.]"},
+  {"part": "core", "text": "[What it does, with a verb.]"},
+  {"part": "way-out", "text": "[What it does, with a verb.]"},
+  {"part": "artery", "text": "[What it does, with a verb.]"}],
+"names": [
+  {"part": "rind", "shape": "knots", "name": "Fine knots"},
+  {"part": "rind", "shape": "fine-tubes", "name": "Fine tubes"},
+  {"part": "way-out", "shape": "basin", "name": "Basin"}],
+"steps": [
+  {"name": "[Step 1]", "caption": "[What comes in first, and by which way.]", "zone": ["artery"], "flows": [{"flow": "in"}], "mark": "in", "lens": {"caption": "The artery [what to see]"}},
+  {"name": "[Step 2]", "caption": "[What its smallest pieces do to it, following from the step before.]", "zone": ["rind"], "lens": {"look": ["knots", "fine-tubes"], "caption": "Fine knots [what to see]"}},
+  {"name": "[Step 3]", "caption": "[Where it goes from there.]", "zone": ["core"], "lens": {"caption": "The core [what to see]"}},
+  {"name": "[Step 4]", "caption": "[What leaves, and what it does for the body.]", "zone": ["way-out"], "flows": [{"flow": "out"}], "mark": "out", "lens": {"caption": "The outlet [what to see]"}}],
+"boxes": [
+  {"title": "[A neighbouring topic]", "kind": "related object", "captions": ["[One thing about it that an adult did not know.]", "[Why it is so, or how it differs.]"], "bookPicture": {"turn": -24, "tilt": 12, "items": [{"prop": "box"}]}, "sources": [{"name": "[Site, page]", "url": "https://example.org/page", "quote": "[One sentence of that page, copied word for word.]"}]},
+  {"title": "[What changes, or why]", "kind": "strip", "numbered": true, "bookPicture": {"height": 84, "turn": -18, "tilt": 14, "ground": "none", "items": [{"id": "thing", "prop": "box"}]}, "frames": [{"caption": "**[First:]** [how the thing is before.]"}, {"caption": "**[Then:]** [what happens to it, and why.]", "change": {"thing": {"turn": 30}}}, {"caption": "**[So:]** [what comes of it.]", "change": {"thing": {"turn": 60}}}], "sources": [{"name": "[Site, page]", "url": "https://example.org/page", "quote": "[One sentence of that page, copied word for word.]"}]}],
+"facts": [
+  {"text": "[A small true story with a surprise, in one sentence.]", "bookPicture": {"turn": -24, "tilt": 12, "items": [{"prop": "box"}]}, "source": {"name": "[Site, page]", "url": "https://example.org/page", "quote": "[One sentence of that page, copied word for word.]"}}],
+"simplified": ["[One short sentence: what the drawing leaves out, enlarges or only estimates.]"]
+}

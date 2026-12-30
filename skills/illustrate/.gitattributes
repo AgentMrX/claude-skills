@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.woff binary
+*.gif binary
+*.png binary
+tests/ export-ignore
+.github/ export-ignore

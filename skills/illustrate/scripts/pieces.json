@@ -1,0 +1,1317 @@
+{
+ "note": "Parameters of every picture piece. Types: num, int, bool, text (a short word), enum (one of the listed values), point ([x, y]), points (a list of [x, y], at least 2), nums (a list of numbers), paint (a paint name from paints, or #rrggbb), items (pieces inside a group). A trailing ? marks an optional parameter. Coordinates are in the picture's own view units.",
+ "paints": [
+  "yellow",
+  "yellowH",
+  "green",
+  "greenH",
+  "steel",
+  "sky",
+  "hot",
+  "red",
+  "ring",
+  "navy",
+  "paint",
+  "redBody",
+  "yellowBody"
+ ],
+ "arrowKinds": [
+  "sky",
+  "hot",
+  "red",
+  "yel",
+  "grn"
+ ],
+ "pieces": {
+  "arrow": {
+   "about": "a fat shaded arrow along points, its width easing from w0 to w1, with a head [length, width]",
+   "params": {
+    "points": "points",
+    "w0": "num",
+    "w1": "num",
+    "head": "point",
+    "kind?": "enum:sky|hot|red|yel|grn",
+    "line?": "num",
+    "op?": "num",
+    "shine?": "bool",
+    "thick?": "num"
+   },
+   "example": {
+    "points": [
+     [
+      10,
+      60
+     ],
+     [
+      50,
+      50
+     ],
+     [
+      95,
+      40
+     ]
+    ],
+    "w0": 8,
+    "w1": 10,
+    "head": [
+     10,
+     16
+    ],
+    "kind": "sky"
+   }
+  },
+  "turn": {
+   "about": "a turning arrow round an ellipse, angles in degrees (0 right, 90 down)",
+   "params": {
+    "cx": "num",
+    "cy": "num",
+    "rx": "num",
+    "ry": "num",
+    "from": "num",
+    "to": "num",
+    "w": "num",
+    "kind?": "enum:sky|hot|red|yel|grn",
+    "line?": "num"
+   },
+   "example": {
+    "cx": 55,
+    "cy": 55,
+    "rx": 14,
+    "ry": 30,
+    "from": 120,
+    "to": 240,
+    "w": 6,
+    "kind": "red"
+   }
+  },
+  "shell": {
+   "about": "a see-through casing seen from the front left; layer back draws body and contour rings, front only the lip (draw it after what sits inside)",
+   "params": {
+    "x0": "num",
+    "x1": "num",
+    "cy": "num",
+    "r": "num",
+    "k?": "num",
+    "taper?": "num",
+    "contours?": "nums",
+    "lip?": "num",
+    "layer?": "enum:back|front|all"
+   },
+   "example": {
+    "x0": 25,
+    "x1": 90,
+    "cy": 55,
+    "r": 30
+   }
+  },
+  "tube": {
+   "about": "a cylinder seen from the front left",
+   "params": {
+    "x0": "num",
+    "x1": "num",
+    "cy": "num",
+    "r": "num",
+    "k?": "num",
+    "fill?": "paint",
+    "face?": "paint",
+    "line?": "num"
+   },
+   "example": {
+    "x0": 20,
+    "x1": 95,
+    "cy": 55,
+    "r": 14,
+    "fill": "yellow"
+   }
+  },
+  "disc": {
+   "about": "a rotor disc or blade row seen nearly edge on",
+   "params": {
+    "cx": "num",
+    "cy": "num",
+    "r": "num",
+    "k?": "num",
+    "fill?": "paint",
+    "line?": "num"
+   },
+   "example": {
+    "cx": 55,
+    "cy": 55,
+    "r": 30,
+    "fill": "greenH"
+   }
+  },
+  "fanFront": {
+   "about": "a fan seen from the front left: dark disc, light blades, a nose",
+   "params": {
+    "cx": "num",
+    "cy": "num",
+    "r": "num",
+    "k?": "num",
+    "n": "int",
+    "noseLen?": "num",
+    "nose?": "paint",
+    "blade?": "paint",
+    "bladeShade?": "paint"
+   },
+   "example": {
+    "cx": 50,
+    "cy": 55,
+    "r": 34,
+    "n": 9
+   }
+  },
+  "glow": {
+   "about": "a soft warm glow",
+   "params": {
+    "cx": "num",
+    "cy": "num",
+    "rx": "num",
+    "ry": "num"
+   },
+   "example": {
+    "cx": 55,
+    "cy": 55,
+    "rx": 40,
+    "ry": 30
+   }
+  },
+  "flameSide": {
+   "about": "the hot core of a flame seen from the side, pointing right",
+   "params": {
+    "x": "num",
+    "cy": "num",
+    "length": "num",
+    "height": "num"
+   },
+   "example": {
+    "x": 20,
+    "cy": 55,
+    "length": 70,
+    "height": 50
+   }
+  },
+  "shadow": {
+   "about": "a soft contact shadow under a thing",
+   "params": {
+    "cx": "num",
+    "cy": "num",
+    "rx": "num",
+    "ry": "num",
+    "op?": "num"
+   },
+   "example": {
+    "cx": 55,
+    "cy": 90,
+    "rx": 40,
+    "ry": 4
+   }
+  },
+  "airliner": {
+   "about": "an airliner side on from a little above, nose left, gear down, 230 long at scale 1; reverse opens the near engine's thrust reverser",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "scale?": "num",
+    "reverse?": "bool"
+   },
+   "example": {
+    "x": 2,
+    "y": 55,
+    "scale": 0.45
+   }
+  },
+  "nacelle": {
+   "about": "an airliner engine pod from the front left, intake left",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "length": "num",
+    "radius": "num",
+    "reverse?": "bool",
+    "blades?": "int"
+   },
+   "example": {
+    "x": 25,
+    "y": 55,
+    "length": 60,
+    "radius": 26
+   }
+  },
+  "propeller": {
+   "about": "a propeller from the front left with a red spinner",
+   "params": {
+    "cx": "num",
+    "cy": "num",
+    "r": "num",
+    "n": "int",
+    "k?": "num",
+    "phase?": "num"
+   },
+   "example": {
+    "cx": 55,
+    "cy": 55,
+    "r": 40,
+    "n": 6
+   }
+  },
+  "jet": {
+   "about": "a hot narrow jet with shock diamonds, from (x, y) to the right",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "length": "num",
+    "h": "num"
+   },
+   "example": {
+    "x": 10,
+    "y": 55,
+    "length": 90,
+    "h": 12
+   }
+  },
+  "cloud": {
+   "about": "a cloud; dark makes it a storm cloud",
+   "params": {
+    "cx": "num",
+    "cy": "num",
+    "w": "num",
+    "dark?": "bool"
+   },
+   "example": {
+    "cx": 55,
+    "cy": 50,
+    "w": 80,
+    "dark": true
+   }
+  },
+  "flame": {
+   "about": "a flame tongue standing on (x, y)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "w": "num",
+    "h": "num",
+    "lean?": "num"
+   },
+   "example": {
+    "x": 55,
+    "y": 104,
+    "w": 40,
+    "h": 80
+   }
+  },
+  "worker": {
+   "about": "a ground worker, feet at (x, y), h tall, facing right; point raises an arm",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "h": "num",
+    "point?": "bool"
+   },
+   "example": {
+    "x": 50,
+    "y": 104,
+    "h": 90,
+    "point": true
+   }
+  },
+  "turbineBlade": {
+   "about": "a turbine blade on its root, (x, y) the foot of the root; film: a film of cool air round it; cooling: small arrows out of its holes",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "h": "num",
+    "film?": "bool",
+    "cooling?": "bool"
+   },
+   "example": {
+    "x": 55,
+    "y": 108,
+    "h": 90,
+    "cooling": true
+   }
+  },
+  "gust": {
+   "about": "a soft gust of moving air along points, growing from r0 to r1",
+   "params": {
+    "points": "points",
+    "r0": "num",
+    "r1": "num",
+    "op?": "num"
+   },
+   "example": {
+    "points": [
+     [
+      10,
+      60
+     ],
+     [
+      50,
+      50
+     ],
+     [
+      95,
+      45
+     ]
+    ],
+    "r0": 6,
+    "r1": 14
+   }
+  },
+  "wheel": {
+   "about": "a tyre and wheel side on",
+   "params": {
+    "cx": "num",
+    "cy": "num",
+    "r": "num"
+   },
+   "example": {
+    "cx": 55,
+    "cy": 55,
+    "r": 30
+   }
+  },
+  "fanFace": {
+   "about": "a fan seen in an intake (an ellipse rx by ry)",
+   "params": {
+    "cx": "num",
+    "cy": "num",
+    "rx": "num",
+    "ry": "num",
+    "n": "int"
+   },
+   "example": {
+    "cx": 55,
+    "cy": 55,
+    "rx": 18,
+    "ry": 40,
+    "n": 14
+   }
+  },
+  "runway": {
+   "about": "a runway seen from the side, the tyre line at y, grass beyond",
+   "params": {
+    "y": "num",
+    "width": "num",
+    "bottom": "num"
+   },
+   "example": {
+    "y": 80,
+    "width": 110,
+    "bottom": 110
+   }
+  },
+  "ground": {
+   "about": "a strip of grassy ground from y down to bottom",
+   "params": {
+    "y": "num",
+    "width": "num",
+    "bottom": "num"
+   },
+   "example": {
+    "y": 90,
+    "width": 110,
+    "bottom": 110
+   }
+  },
+  "wingMount": {
+   "about": "a piece of airliner wing seen from below and in front: swept with a pylon (origin at its leading tip), or straight",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "kind?": "enum:swept|straight"
+   },
+   "example": {
+    "x": 8,
+    "y": 30
+   }
+  },
+  "turbopropBody": {
+   "about": "the body of a turboprop nacelle behind its propeller",
+   "params": {
+    "x": "num",
+    "y": "num"
+   },
+   "example": {
+    "x": 0,
+    "y": 30
+   }
+  },
+  "turbojet": {
+   "about": "a slim turbojet with its hot jet, (x, y) the centre of its intake",
+   "params": {
+    "x": "num",
+    "y": "num"
+   },
+   "example": {
+    "x": 10,
+    "y": 55
+   }
+  },
+  "testEngine": {
+   "about": "an engine on a test stand from the front left; cone adds a nose cone with a painted spiral",
+   "params": {
+    "cx": "num",
+    "cy": "num",
+    "r": "num",
+    "depth": "num",
+    "blades?": "int",
+    "cone?": "bool",
+    "ground?": "num"
+   },
+   "example": {
+    "cx": 35,
+    "cy": 55,
+    "r": 30,
+    "depth": 70,
+    "cone": true,
+    "ground": 104
+   }
+  },
+  "hailGun": {
+   "about": "a red gun barrel on a yellow stand, pivot at (x, y), aimed up by angle degrees, with hailstones at the given distances",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "angle": "num",
+    "shots?": "nums"
+   },
+   "example": {
+    "x": 30,
+    "y": 70,
+    "angle": 10,
+    "shots": [
+     14,
+     34
+    ]
+   }
+  },
+  "rain": {
+   "about": "falling rain streaks",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "n": "int",
+    "spacing": "num",
+    "length": "num"
+   },
+   "example": {
+    "x": 20,
+    "y": 30,
+    "n": 10,
+    "spacing": 7,
+    "length": 30
+   }
+  },
+  "hail": {
+   "about": "a hailstone",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "r": "num"
+   },
+   "example": {
+    "x": 55,
+    "y": 55,
+    "r": 8
+   }
+  },
+  "hotGas": {
+   "about": "hot gas streaming past from the left, filling the picture",
+   "params": {
+    "width": "num",
+    "height": "num"
+   },
+   "example": {
+    "width": 110,
+    "height": 110
+   }
+  },
+  "discSlot": {
+   "about": "a strip of a turbine disc with a slot for a blade root",
+   "params": {
+    "y": "num",
+    "width": "num",
+    "bottom": "num",
+    "slotX": "num",
+    "slotWidth": "num"
+   },
+   "example": {
+    "y": 80,
+    "width": 110,
+    "bottom": 110,
+    "slotX": 40,
+    "slotWidth": 30
+   }
+  },
+  "sightLine": {
+   "about": "a dashed line of sight, a curve through four points",
+   "params": {
+    "points": "points"
+   },
+   "example": {
+    "points": [
+     [
+      10,
+      80
+     ],
+     [
+      40,
+      30
+     ],
+     [
+      70,
+      30
+     ],
+     [
+      100,
+      80
+     ]
+    ]
+   }
+  },
+  "group": {
+   "about": "pieces moved and scaled together",
+   "params": {
+    "x?": "num",
+    "y?": "num",
+    "scale?": "num",
+    "items": "items"
+   }
+  },
+  "person": {
+   "about": "a person in casual clothes, feet at (x, y), h tall (100); hold puts an arm out (place the held thing at about x+16, y-61 at h 100); flip faces left",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "h?": "num",
+    "pose?": "enum:stand|point|hold|sit",
+    "shirt?": "enum:red|blue|green|yellow|white|grey|black",
+    "flip?": "bool"
+   },
+   "example": {
+    "x": 40,
+    "y": 110,
+    "h": 80,
+    "pose": "point"
+   }
+  },
+  "hand": {
+   "about": "a hand side on, palm down, fingers right; size is its length (30)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "flip?": "bool"
+   },
+   "example": {
+    "x": 20,
+    "y": 60,
+    "size": 50
+   }
+  },
+  "plugSocket": {
+   "about": "a wall socket with a plug and cable; (x, y) the socket's centre; size its width (28)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "plugged?": "bool",
+    "flip?": "bool"
+   },
+   "example": {
+    "x": 60,
+    "y": 50,
+    "size": 40
+   }
+  },
+  "switch": {
+   "about": "a wall rocker switch; (x, y) its centre; size its height (32)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "on?": "bool"
+   },
+   "example": {
+    "x": 50,
+    "y": 60,
+    "size": 50
+   }
+  },
+  "bulb": {
+   "about": "a light bulb on its cap; (x, y) the cap's foot; size its height (46)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "lit?": "bool"
+   },
+   "example": {
+    "x": 50,
+    "y": 100,
+    "size": 70,
+    "lit": true
+   }
+  },
+  "battery": {
+   "about": "a cylinder battery lying down; (x, y) its left end; size its length (40)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "flip?": "bool"
+   },
+   "example": {
+    "x": 15,
+    "y": 60,
+    "size": 70
+   }
+  },
+  "tap": {
+   "about": "a tap on a wall with running water; (x, y) where it meets the wall; size about its height (44)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "flow?": "bool",
+    "flip?": "bool"
+   },
+   "example": {
+    "x": 30,
+    "y": 30,
+    "size": 60
+   }
+  },
+  "kettle": {
+   "about": "an electric kettle on its base; (x, y) the base's foot; size its height (56)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "steam?": "bool",
+    "flip?": "bool"
+   },
+   "example": {
+    "x": 55,
+    "y": 104,
+    "size": 70,
+    "steam": true
+   }
+  },
+  "thermometer": {
+   "about": "a thermometer filled to level 0..1; (x, y) the bulb's foot; size its height (60)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "level?": "num"
+   },
+   "example": {
+    "x": 50,
+    "y": 100,
+    "size": 80,
+    "level": 0.7
+   }
+  },
+  "clock": {
+   "about": "a wall clock; (x, y) its centre; size its diameter (48)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "hour?": "num",
+    "minute?": "num"
+   },
+   "example": {
+    "x": 50,
+    "y": 55,
+    "size": 70,
+    "hour": 4,
+    "minute": 50
+   }
+  },
+  "deskFan": {
+   "about": "a desk fan on its stand; (x, y) the base's middle; size its height (70)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "color?": "enum:red|blue|green|yellow|white|grey|black",
+    "flip?": "bool"
+   },
+   "example": {
+    "x": 50,
+    "y": 104,
+    "size": 90
+   }
+  },
+  "hairDryer": {
+   "about": "a hair dryer (or a heat gun) side on, nozzle right; (x, y) under the handle; size its length (64)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "color?": "enum:red|blue|green|yellow|white|grey|black",
+    "kind?": "enum:dryer|heatGun",
+    "flip?": "bool"
+   },
+   "example": {
+    "x": 40,
+    "y": 100,
+    "size": 90
+   }
+  },
+  "handDryer": {
+   "about": "a wall-mounted hand dryer blowing warm air down; (x, y) the top of its plate; size its width (52)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "blowing?": "bool"
+   },
+   "example": {
+    "x": 50,
+    "y": 10,
+    "size": 60
+   }
+  },
+  "car": {
+   "about": "a car side on, nose right; (x, y) the ground under its middle; size its length (100)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "color?": "enum:red|blue|green|yellow|white|grey|black",
+    "flip?": "bool"
+   },
+   "example": {
+    "x": 55,
+    "y": 100,
+    "size": 100
+   }
+  },
+  "bicycle": {
+   "about": "a bicycle side on; (x, y) the ground under its middle; size its length (90)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "color?": "enum:red|blue|green|yellow|white|grey|black",
+    "flip?": "bool"
+   },
+   "example": {
+    "x": 55,
+    "y": 100,
+    "size": 95
+   }
+  },
+  "sun": {
+   "about": "the sun with rays; (x, y) its centre; size its disc's diameter (36)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num"
+   },
+   "example": {
+    "x": 50,
+    "y": 55,
+    "size": 40
+   }
+  },
+  "snowflake": {
+   "about": "a snowflake; (x, y) its centre; size its diameter (32)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num"
+   },
+   "example": {
+    "x": 50,
+    "y": 55,
+    "size": 50
+   }
+  },
+  "drop": {
+   "about": "a water drop; (x, y) its foot; size its height (20)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num"
+   },
+   "example": {
+    "x": 50,
+    "y": 80,
+    "size": 40
+   }
+  },
+  "tree": {
+   "about": "a leafy tree; (x, y) the foot of its trunk; size its height (70)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "flip?": "bool"
+   },
+   "example": {
+    "x": 50,
+    "y": 104,
+    "size": 90
+   }
+  },
+  "house": {
+   "about": "a house; (x, y) the ground under its middle; size its width (80)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "flip?": "bool"
+   },
+   "example": {
+    "x": 55,
+    "y": 104,
+    "size": 90
+   }
+  },
+  "factory": {
+   "about": "a factory with a chimney; (x, y) the ground under its middle; size its width (100)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "smoke?": "bool",
+    "flip?": "bool"
+   },
+   "example": {
+    "x": 50,
+    "y": 104,
+    "size": 90
+   }
+  },
+  "tank": {
+   "about": "a storage tank on legs; (x, y) the ground under its middle",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "w?": "num",
+    "h?": "num"
+   },
+   "example": {
+    "x": 55,
+    "y": 104,
+    "w": 46,
+    "h": 80
+   }
+  },
+  "bottle": {
+   "about": "a bottle; (x, y) its base; size its height (44)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num"
+   },
+   "example": {
+    "x": 55,
+    "y": 100,
+    "size": 80
+   }
+  },
+  "bucket": {
+   "about": "a bucket; (x, y) its base; size its height (30)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "full?": "bool"
+   },
+   "example": {
+    "x": 55,
+    "y": 100,
+    "size": 60,
+    "full": true
+   }
+  },
+  "machineOutline": {
+   "about": "the subject itself, as the build draws it from the opening view (silhouette with its inner parts), in a paint colour, fitted into w by h; (x, y) the top left. For kinds rows and 'this one'",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "w?": "num",
+    "h?": "num",
+    "color?": "enum:red|blue|green|yellow|white|grey|black"
+   },
+   "example": {
+    "x": 5,
+    "y": 30,
+    "w": 100,
+    "h": 40,
+    "color": "grey"
+   }
+  },
+  "vacuumCleaner": {
+   "about": "an old canister vacuum cleaner on runners with its hose; hose back fixes it to the blowing end; (x, y) the ground under its middle; size its length (70)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "color?": "enum:red|blue|green|yellow|white|grey|black",
+    "hose?": "enum:front|back",
+    "flip?": "bool"
+   },
+   "example": {
+    "x": 60,
+    "y": 100,
+    "size": 80,
+    "hose": "back"
+   }
+  },
+  "poster": {
+   "about": "an old poster or advertisement: aged paper, a printed border and rays; put pieces on it; (x, y) its top left",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "w?": "num",
+    "h?": "num",
+    "color?": "enum:red|blue|green"
+   },
+   "example": {
+    "x": 15,
+    "y": 4,
+    "w": 80,
+    "h": 100
+   }
+  },
+  "hills": {
+   "about": "rolling green hills from y down to bottom; wind draws moving air over them",
+   "params": {
+    "y": "num",
+    "width?": "num",
+    "bottom?": "num",
+    "wind?": "bool"
+   },
+   "example": {
+    "y": 70,
+    "width": 110,
+    "bottom": 110,
+    "wind": true
+   }
+  },
+  "train": {
+   "about": "a passenger train side on, nose right; (x, y) the rail under its middle; size its length (120)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "color?": "enum:red|blue|green|yellow|white|grey|black",
+    "flip?": "bool"
+   },
+   "example": {
+    "x": 55,
+    "y": 80,
+    "size": 104
+   }
+  },
+  "ship": {
+   "about": "a cargo ship side on, bow right, on the water; (x, y) the waterline under its middle; size its length (130)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "flip?": "bool"
+   },
+   "example": {
+    "x": 55,
+    "y": 80,
+    "size": 104
+   }
+  },
+  "pipeRun": {
+   "about": "a pipe run through points, with flanges at its bends; r its radius (5)",
+   "params": {
+    "points": "points",
+    "r?": "num",
+    "color?": "enum:grey|red|blue|yellow",
+    "flanges?": "bool"
+   },
+   "example": {
+    "points": [
+     [
+      8,
+      90
+     ],
+     [
+      40,
+      90
+     ],
+     [
+      40,
+      40
+     ],
+     [
+      100,
+      40
+     ]
+    ],
+    "r": 6,
+    "color": "blue"
+   }
+  },
+  "blender": {
+   "about": "a countertop blender with a see-through jar, a drink filled to fill (0..1) and a knob; (x, y) under its base; size its height (70)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "color?": "enum:red|blue|green|yellow|white|grey|black",
+    "drink?": "enum:smoothie|green|milk|juice|water|coffee",
+    "fill?": "num",
+    "flip?": "bool"
+   },
+   "example": {
+    "x": 55,
+    "y": 104,
+    "size": 90,
+    "drink": "smoothie"
+   }
+  },
+  "mixer": {
+   "about": "a stand mixer with its bowl; (x, y) under its base; size its width (64)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "color?": "enum:red|blue|green|yellow|white|grey|black",
+    "flip?": "bool"
+   },
+   "example": {
+    "x": 55,
+    "y": 96,
+    "size": 90
+   }
+  },
+  "toaster": {
+   "about": "a toaster with toast sticking out; (x, y) under its middle; size its width (44)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "color?": "enum:red|blue|green|yellow|white|grey|black",
+    "toast?": "bool",
+    "flip?": "bool"
+   },
+   "example": {
+    "x": 55,
+    "y": 90,
+    "size": 70
+   }
+  },
+  "cup": {
+   "about": "a mug, steaming if steam; (x, y) its base; size its height (22)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "color?": "enum:red|blue|green|yellow|white|grey|black",
+    "steam?": "bool",
+    "flip?": "bool"
+   },
+   "example": {
+    "x": 55,
+    "y": 90,
+    "size": 44,
+    "steam": true
+   }
+  },
+  "drinkGlass": {
+   "about": "a tall glass with a drink and a straw; (x, y) its base; size its height (36)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "drink?": "enum:smoothie|green|milk|juice|water|coffee",
+    "flip?": "bool"
+   },
+   "example": {
+    "x": 55,
+    "y": 96,
+    "size": 70
+   }
+  },
+  "bowl": {
+   "about": "a bowl with food in it; (x, y) its base; size its width (40)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "color?": "enum:red|blue|green|yellow|white|grey|black",
+    "food?": "enum:smoothie|green|milk|juice|water|coffee"
+   },
+   "example": {
+    "x": 55,
+    "y": 84,
+    "size": 70
+   }
+  },
+  "fruit": {
+   "about": "a piece of fruit; (x, y) its base; size about its width (16)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "kind?": "enum:apple|orange|banana|strawberry",
+    "flip?": "bool"
+   },
+   "example": {
+    "x": 55,
+    "y": 80,
+    "size": 40,
+    "kind": "apple"
+   }
+  },
+  "iceCubes": {
+   "about": "two or three ice cubes; (x, y) their base; size one cube (9)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "count?": "num"
+   },
+   "example": {
+    "x": 55,
+    "y": 80,
+    "size": 18,
+    "count": 3
+   }
+  },
+  "barCounter": {
+   "about": "a cafe bar counter; (x, y) the left end of its top; w its width",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "w?": "num",
+    "h?": "num"
+   },
+   "example": {
+    "x": 5,
+    "y": 60,
+    "w": 100,
+    "h": 44
+   }
+  },
+  "cook": {
+   "about": "a cook in a white apron and hat (poses as person); (x, y) the feet; h tall (100)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "h?": "num",
+    "pose?": "enum:stand|point|hold|sit",
+    "shirt?": "enum:red|blue|green|yellow|white|grey|black",
+    "flip?": "bool"
+   },
+   "example": {
+    "x": 55,
+    "y": 106,
+    "h": 90,
+    "pose": "hold"
+   }
+  },
+  "handBlender": {
+   "about": "a hand (stick) blender; (x, y) its bottom tip; size its length (60)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num",
+    "color?": "enum:red|blue|green|yellow|white|grey|black",
+    "flip?": "bool"
+   },
+   "example": {
+    "x": 55,
+    "y": 100,
+    "size": 84
+   }
+  },
+  "labBench": {
+   "about": "a lab bench with flasks, test tubes and a stand; (x, y) the left end of its top",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "w?": "num"
+   },
+   "example": {
+    "x": 5,
+    "y": 70,
+    "w": 100
+   }
+  },
+  "stage": {
+   "about": "a stage with curtains and a spotlight; (x, y) the left end of its front edge",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "w?": "num",
+    "h?": "num"
+   },
+   "example": {
+    "x": 0,
+    "y": 100,
+    "w": 110,
+    "h": 90
+   }
+  },
+  "shopCounter": {
+   "about": "a shop counter with a till; (x, y) the left end of its top",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "w?": "num"
+   },
+   "example": {
+    "x": 5,
+    "y": 66,
+    "w": 100
+   }
+  },
+  "oldTV": {
+   "about": "an old television on legs showing a picture; (x, y) the floor under its middle; size its width (60)",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "size?": "num"
+   },
+   "example": {
+    "x": 55,
+    "y": 100,
+    "size": 80
+   }
+  },
+  "workbench": {
+   "about": "a workshop bench with tools on the wall; (x, y) the left end of its top",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "w?": "num"
+   },
+   "example": {
+    "x": 5,
+    "y": 72,
+    "w": 100
+   }
+  },
+  "classroomBoard": {
+   "about": "a classroom board with chalk drawings; (x, y) its top left",
+   "params": {
+    "x": "num",
+    "y": "num",
+    "w?": "num",
+    "h?": "num"
+   },
+   "example": {
+    "x": 8,
+    "y": 20,
+    "w": 94,
+    "h": 56
+   }
+  }
+ }
+}

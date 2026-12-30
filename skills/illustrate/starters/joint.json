@@ -1,0 +1,52 @@
+{
+"format": "illustrate/1",
+"starter": "joint",
+"space": "xyz",
+"seen": "front",
+"floats": true,
+"meta": {
+  "title": "[Name of the joint]",
+  "intro": "Your [name of the joint] is [what it joins, in a few words]. [Then the one idea of how it turns and what holds it, as if you told it to a child.]",
+  "drawingLabel": "[One sentence that describes the drawing for a screen reader.]"},
+"cut": {"boxes": {"front": {"front": 0}}},
+"motion": {
+  "play": {"seconds": 6},
+  "position": {"name": "Joint", "stops": ["Straight", "Half", "Bent"], "opens": "Straight"},
+  "gauges": [{"name": "Bend", "of": "lower"}, {"name": "Muscle", "words": ["long", "shorter", "short"]}]},
+"parts": [
+  {"id": "upper", "name": "Upper bone", "shapes": [
+    {"type": "body", "name": "upper-bone", "cut": "front", "material": "bone", "limbs": [{"path": [[0, 8, 0], [0, 3.4, 0], [0, 0, 0]], "radius": [0.95, 0.85, 1.7], "ends": ["cut", "round"]}], "inlays": [{"name": "upper-sponge", "inset": 0.28, "material": "bone", "pattern": "sponge", "limbs": [{"path": [[0, 2.6, 0], [0, 0, 0]], "radius": [1, 2]}]}, {"name": "upper-marrow", "inset": 0.36, "material": "fat", "limbs": [{"path": [[0, 9, 0], [0, 3, 0]], "radius": [0.6, 0.4]}]}]}]},
+  {"id": "lower", "name": "Lower bone", "move": {"when": [[0.08, 0], [0.45, 1, "soft"], [0.6, 1], [0.95, 0, "soft"]], "swing": 90, "hinge": {"at": [0, 0, 0], "toward": "front"}}, "shapes": [
+    {"type": "body", "name": "lower-bone", "cut": "front", "material": "bone", "limbs": [{"path": [[0, -3, 0], [0, -4.4, 0], [0, -8.4, 0]], "radius": [[1.75, 1.7], [1, 1], [0.8, 0.8]], "ends": ["round", "cut"]}], "hollows": [{"name": "socket", "material": "cartilage", "limbs": [{"path": [[0, 0, -0.1], [0, 0, 0.1]], "radius": 2.04}]}], "inlays": [{"name": "lower-sponge", "inset": 0.28, "material": "bone", "pattern": "sponge", "limbs": [{"path": [[0, -2.6, 0], [0, -4.2, 0]], "radius": [2, 0.7]}]}, {"name": "lower-marrow", "inset": 0.36, "material": "fat", "limbs": [{"path": [[0, -4.6, 0], [0, -9.4, 0]], "radius": [0.3, 0.5]}]}]}]},
+  {"id": "gristle", "name": "Cartilage", "shapes": [
+    {"type": "body", "name": "cap", "over": "upper-bone", "cut": "front", "material": "cartilage", "limbs": [{"path": [[0, -0.1, -0.1], [0, -0.1, 0.1]], "radius": 2}]}]},
+  {"id": "straps", "name": "Ligaments", "shapes": [
+    {"type": "tube", "name": "side-strap", "path": [[0.1, 0.5, -1.75], [0.1, -3.6, -1.5]], "radius": [[0.5, 0.18], [0.45, 0.18]], "material": "tendon", "tied": {"to": "lower"}},
+    {"type": "tube", "name": "front-strap", "path": [[-1.2, 2.4, 0], [-2.45, 0.4, 0], [-2.3, -1.6, 0], [-1, -4.2, 0]], "radius": [[0.16, 0.9], [0.2, 1], [0.2, 1], [0.16, 0.7]], "cut": "front", "material": "tendon", "tied": {"to": "lower"}}]},
+  {"id": "muscle", "name": "Muscle", "shapes": [
+    {"type": "tube", "name": "puller", "path": [[1.9, 8, 0], [2.3, 5, 0], [2.4, 2, 0], [2.35, -1.4, 0], [1.1, -4.2, 0]], "radius": [[0.75, 1.2], [1, 1.5], [0.5, 0.9], [0.24, 0.5], [0.2, 0.4]], "cut": "front", "material": "muscle", "tied": {"to": "lower"}}]},
+  {"id": "outside", "name": "Skin", "shapes": [
+    {"type": "tube", "name": "limb", "path": [[0.3, 7.7, 0], [0.3, 4, 0], [0, 0, 0], [0.1, -4, 0], [0.1, -8.1, 0]], "radius": [[3.2, 2.7], [3.4, 2.9], [3, 2.8], [2.6, 2.5], [2, 2]], "flesh": true, "cut": "front", "material": "skin", "tied": {"to": "lower"}}]}],
+"likeness": {"size": [6, 16.5, 4.2], "knownBy": ["upper-bone", "lower-bone", "cap", "puller"]},
+"labels": [
+  {"part": "upper", "text": "[What it does, with a verb.]"},
+  {"part": "lower", "text": "[What it does, with a verb.]"},
+  {"part": "gristle", "text": "[What it does, with a verb.]"},
+  {"part": "straps", "text": "[What it does, with a verb.]"},
+  {"part": "muscle", "text": "[What it does, with a verb.]"}],
+"names": [
+  {"part": "upper", "shape": "upper-marrow", "name": "Marrow"},
+  {"part": "lower", "shape": "lower-sponge", "name": "Spongy bone"},
+  {"part": "outside", "name": "Skin"}],
+"steps": [
+  {"name": "[Step 1]", "caption": "[Which two bones meet here, and what lies between them.]", "zone": ["upper", "lower"], "play": 0.02, "lens": {"look": ["upper-bone", "lower-bone"], "caption": "The upper bone [what to see]"}},
+  {"name": "[Step 2]", "caption": "[How one turns on the other.]", "zone": ["lower", "gristle"], "play": [0.08, 0.5], "lens": {"caption": "The lower bone [what to see]"}},
+  {"name": "[Step 3]", "caption": "[What keeps them from slipping apart.]", "zone": ["straps"], "play": [0.08, 0.5], "lens": {"look": ["front-strap"], "caption": "The front ligament [what to see]"}},
+  {"name": "[Step 4]", "caption": "[What pulls it, and what that lets you do.]", "zone": ["muscle"], "play": [0.08, 0.5], "lens": {"caption": "The muscle [what to see]"}}],
+"boxes": [
+  {"title": "[A neighbouring topic]", "kind": "related object", "captions": ["[One thing about it that an adult did not know.]", "[Why it is so, or how it differs.]"], "bookPicture": {"turn": -24, "tilt": 12, "items": [{"prop": "box"}]}, "sources": [{"name": "[Site, page]", "url": "https://example.org/page", "quote": "[One sentence of that page, copied word for word.]"}]},
+  {"title": "[What changes, or why]", "kind": "strip", "numbered": true, "bookPicture": {"height": 84, "turn": -18, "tilt": 14, "ground": "none", "items": [{"id": "thing", "prop": "box"}]}, "frames": [{"caption": "**[First:]** [how the thing is before.]"}, {"caption": "**[Then:]** [what happens to it, and why.]", "change": {"thing": {"turn": 30}}}, {"caption": "**[So:]** [what comes of it.]", "change": {"thing": {"turn": 60}}}], "sources": [{"name": "[Site, page]", "url": "https://example.org/page", "quote": "[One sentence of that page, copied word for word.]"}]}],
+"facts": [
+  {"text": "[A small true story with a surprise, in one sentence.]", "bookPicture": {"turn": -24, "tilt": 12, "items": [{"prop": "box"}]}, "source": {"name": "[Site, page]", "url": "https://example.org/page", "quote": "[One sentence of that page, copied word for word.]"}}],
+"simplified": ["[One short sentence: what the drawing leaves out, enlarges or only estimates.]"]
+}

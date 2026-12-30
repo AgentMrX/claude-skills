@@ -1,0 +1,61 @@
+{
+"format": "illustrate/1",
+"starter": "box",
+"orientation": "upright",
+"meta": {
+  "title": "[Name of the machine]",
+  "intro": "A [name of the machine] is [what it is, in a few plain words]. [Then the one idea of how it works, warm and direct, as if you told it to a child.]",
+  "drawingLabel": "[One sentence that describes the drawing for a screen reader.]"},
+"cut": {"layers": {"case": [-80, 50]}},
+"motion": {
+  "drive": {"name": "Button", "kind": "switch", "idle": 0.5, "start": 1, "labels": ["Free", "Pressed"]},
+  "quantities": {
+    "power": {"type": "table", "of": "drive", "points": [[0, 0], [0.4, 0], [0.5, 1], [1, 1]]},
+    "lift": {"type": "lag", "target": "power", "up": 0.12, "down": 0.12}},
+  "running": "power",
+  "gauges": [{"name": "Electricity", "of": "power"}]},
+"parts": [
+  {"id": "case", "name": "Case", "shapes": [
+    {"type": "plate", "plane": "cross", "name": "floor", "s": 0.2, "thickness": 0.4, "material": "plastic-black", "outline": [["arc", -3.5, 1.5, 1, 270, 360], ["arc", 3.5, 1.5, 1, 0, 90], ["arc", 3.5, -1.5, 1, 90, 180], ["arc", -3.5, -1.5, 1, 180, 270]]},
+    {"type": "plate", "plane": "cross", "name": "wall", "s": 5.9, "thickness": 11, "material": "plastic-red", "clip": "case", "outline": [["arc", -3.5, 1.5, 1, 270, 360], ["arc", 3.5, 1.5, 1, 0, 90], ["arc", 3.5, -1.5, 1, 90, 180], ["arc", -3.5, -1.5, 1, 180, 270]], "holes": [[["arc", -3.5, 1.5, 0.7, 270, 360], ["arc", 3.5, 1.5, 0.7, 0, 90], ["arc", 3.5, -1.5, 0.7, 90, 180], ["arc", -3.5, -1.5, 0.7, 180, 270]]]},
+    {"type": "tube", "name": "wireIn", "path": [[4.215, 1.0, -112.31], [2.417, 3.6, -114.44], [1.15, 4.4, -90]], "radius": 0.07, "material": "plastic-yellow"},
+    {"type": "tube", "name": "wireOut", "path": [[1.15, 6.8, 100], [2.608, 7.2, 122.47], [3.3, 7.2, 133], [4.2, 7.2, 142]], "radius": 0.07, "material": "plastic-yellow"},
+    {"type": "plate", "plane": "cross", "name": "lid", "s": 11.6, "thickness": 0.4, "material": "plastic-red", "outline": [["arc", -3.5, 1.5, 1, 270, 360], ["arc", 3.5, 1.5, 1, 0, 90], ["arc", 3.5, -1.5, 1, 90, 180], ["arc", -3.5, -1.5, 1, 180, 270]]}]},
+  {"id": "coil", "name": "Coil", "shapes": [
+    {"type": "cylinder", "name": "winding", "at": [0, 5.6, 0], "radius": 1.15, "length": 3.2, "axis": "axial", "material": "copper"},
+    {"type": "cylinder", "name": "spoolTop", "at": [0, 7.3, 0], "radius": 1.35, "length": 0.25, "axis": "axial", "material": "plastic-white"},
+    {"type": "cylinder", "name": "spoolLow", "at": [0, 3.9, 0], "radius": 1.35, "length": 0.25, "axis": "axial", "material": "plastic-white"},
+    {"type": "box", "name": "bracket", "at": [1.65, 5.6, 180], "size": [1.2, 1.6, 1.5], "material": "bracket"}]},
+  {"id": "rod", "name": "Rod", "move": {"by": "lift", "shift": [0, 1.4]}, "shapes": [
+    {"type": "cylinder", "name": "iron", "at": [0, 5.02, 0], "radius": 0.36, "length": 6.6, "axis": "axial", "material": "shaft-dark"}]},
+  {"id": "upper", "name": "Upper bar", "shapes": [
+    {"type": "plate", "plane": "cross", "name": "barUp", "s": 9.86, "thickness": 0.24, "bevel": 0.05, "material": "metal-brushed", "outline": [[-3.5, -0.6], [3.5, -0.6], [3.5, 0.6], [-3.5, 0.6]]},
+    {"type": "tube", "name": "postUp0", "path": [[2.631, 9.86, -98.75], [3.471, 9.86, -131.5]], "radius": 0.22, "material": "rubber"},
+    {"type": "tube", "name": "postUp1", "path": [[2.631, 9.86, 98.75], [3.471, 9.86, 131.5]], "radius": 0.22, "material": "rubber"}]},
+  {"id": "lower", "name": "Lower bar", "shapes": [
+    {"type": "plate", "plane": "cross", "name": "barLow", "s": 1.6, "thickness": 0.24, "bevel": 0.05, "material": "metal-brushed", "outline": [[-3.5, -0.6], [3.5, -0.6], [3.5, 0.6], [-3.5, 0.6]]},
+    {"type": "tube", "name": "postLow0", "path": [[2.631, 1.6, -98.75], [3.471, 1.6, -131.5]], "radius": 0.22, "material": "rubber"},
+    {"type": "tube", "name": "postLow1", "path": [[2.631, 1.6, 98.75], [3.471, 1.6, 131.5]], "radius": 0.22, "material": "rubber"}]}],
+"flows": [
+  {"id": "current", "kind": "electric", "rate": "power", "path": [[4.215, 1.0, -112.31], [2.417, 3.6, -114.44], [1.389, 4.4, -59.74], [1.389, 5.2, 59.74], [1.389, 6.0, -59.74], [1.389, 6.8, 59.74], [2.608, 7.2, 122.47], [3.3, 7.2, 133], [4.2, 7.2, 142]]}],
+"labels": [
+  {"part": "coil", "text": "[What it does, with a verb.]"},
+  {"part": "rod", "text": "[What it does, with a verb.]"},
+  {"part": "upper", "text": "[What it does, with a verb.]"},
+  {"part": "lower", "text": "[What it does, with a verb.]"}],
+"names": [
+  {"part": "case"},
+  {"part": "case", "shape": "lid", "name": "Lid"},
+  {"part": "coil", "shape": "spoolTop", "name": "Spool"}],
+"steps": [
+  {"name": "[Step 1]", "caption": "[What comes in first, and what takes it in.]", "zone": ["coil"], "flows": [{"flow": "current"}], "mark": "heat", "lens": {"caption": "The coil [what to see]"}},
+  {"name": "[Step 2]", "caption": "[What that sets going, following from the step before.]", "zone": ["rod", "coil"], "hold": {"lift": 0.5}, "mark": "squeeze", "lens": {"caption": "The coil [what to see]", "look": ["coil", "rod"]}},
+  {"name": "[Step 3]", "caption": "[What happens to it inside.]", "zone": ["upper", "rod"], "hold": {"lift": 1}, "mark": "out", "lens": {"caption": "The upper bar [what to see]"}},
+  {"name": "[Step 4]", "caption": "[What leaves in the end, and what it does for us.]", "zone": ["lower", "rod"], "hold": {"drive": 0, "lift": 0}, "mark": "in", "lens": {"caption": "The lower bar [what to see]"}}],
+"boxes": [
+  {"title": "[A neighbouring topic]", "kind": "related object", "captions": ["[One thing about it that an adult did not know.]", "[Why it is so, or how it differs.]"], "bookPicture": {"turn": -24, "tilt": 12, "items": [{"prop": "box"}]}, "sources": [{"name": "[Site, page]", "url": "https://example.org/page", "quote": "[One sentence of that page, copied word for word.]"}]},
+  {"title": "[What changes, or why]", "kind": "strip", "numbered": true, "bookPicture": {"height": 84, "turn": -18, "tilt": 14, "ground": "none", "items": [{"id": "thing", "prop": "box"}]}, "frames": [{"caption": "**[First:]** [how the thing is before.]"}, {"caption": "**[Then:]** [what happens to it, and why.]", "change": {"thing": {"turn": 30}}}, {"caption": "**[So:]** [what comes of it.]", "change": {"thing": {"turn": 60}}}], "sources": [{"name": "[Site, page]", "url": "https://example.org/page", "quote": "[One sentence of that page, copied word for word.]"}]}],
+"facts": [
+  {"text": "[A small true story with a surprise, in one sentence.]", "bookPicture": {"turn": -24, "tilt": 12, "items": [{"prop": "box"}]}, "source": {"name": "[Site, page]", "url": "https://example.org/page", "quote": "[One sentence of that page, copied word for word.]"}}],
+"simplified": ["[One short sentence: what the drawing leaves out, enlarges or only estimates.]"]
+}

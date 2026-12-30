@@ -1,0 +1,45 @@
+{
+"format": "illustrate/1",
+"starter": "free",
+"space": "xyz",
+"meta": {"title": "[Name of the thing]", "intro": "A [name of the thing] is [what it is, in a few plain words]. [Then the one idea of how it works, warm and direct, as if you told it to a child.]", "drawingLabel": "[One sentence that describes the drawing for a screen reader.]"},
+"cut": {"boxes": {"case": {"front": 0}}},
+"motion": {"play": {"seconds": 6}, "position": {"name": "Lever", "stops": ["Up", "Half", "Down"], "opens": "Up"}},
+"parts": [
+ {"id": "case", "name": "Case", "shapes": [
+  {"type": "solid", "form": "box", "name": "shell", "at": [0, 0, 0], "size": [16, 9, 8], "wall": 0.4, "round": 1.2, "holes": [{"side": "front", "at": [0, 0, 4], "size": [3, 3]}], "cut": "case", "material": "plastic-blue"},
+  {"type": "solid", "form": "ball", "name": "foot", "at": [-6, -4.6, -2.6], "radius": [0.8, 0.5, 0.8], "repeat": {"count": 2, "step": [12, 0, 0]}, "mirror": "z", "with": "case", "material": "rubber"},
+  {"type": "solid", "form": "box", "name": "post", "at": [4.6, -2.6, -2.2], "size": [0.8, 3.6, 3.4], "material": "plastic-light"}]},
+ {"id": "lever", "name": "Lever", "move": {"when": [[0.25, 0], [0.4, 1], [0.65, 1], [0.8, 0]], "swing": 10, "hinge": {"at": [4.6, 0.4, 0], "toward": "front"}}, "shapes": [
+  {"type": "solid", "form": "plan", "name": "arm", "at": [4.6, 0.4, 0], "depth": 1, "outline": [[-9.5, -0.3], [0, -0.7], [2.4, -0.4], [2.4, 0.4], [0, 0.7], [-9.5, 0.3]], "round": 0.25, "material": "plastic-red"},
+  {"type": "solid", "form": "rod", "name": "tip", "from": [-4.6, 0.2, 0], "to": [-4.6, -0.9, 0], "radius": 0.35, "material": "brass"}]},
+ {"id": "pin", "name": "Hinge pin", "shapes": [
+  {"type": "solid", "form": "rod", "name": "hinge-pin", "from": [4.6, 0.4, -3.7], "to": [4.6, 0.4, 1.2], "radius": 0.25, "material": "shaft-light"},
+  {"type": "solid", "form": "box", "name": "bracket", "at": [4.6, -0.4, -1.2], "size": [1.4, 2.4, 0.4], "material": "plastic-light"}]},
+ {"id": "spring", "name": "Spring", "shapes": [
+  {"type": "solid", "form": "spring", "name": "return-spring", "from": [3, -4.1, 0], "to": [3, -0.2, 0], "radius": 0.5, "turns": 9, "wire": 0.09, "material": "shaft-light"}]},
+ {"id": "board", "name": "Circuit board", "shapes": [
+  {"type": "solid", "form": "box", "name": "green-board", "at": [-4.6, -3.2, -1.4], "size": [5.4, 0.2, 4.6], "material": "circuit-board"},
+  {"type": "solid", "form": "box", "name": "chip", "at": [-6, -2.98, -1.6], "size": [0.9, 0.3, 0.9], "repeat": {"count": 2, "step": [2.6, 0, -1]}, "material": "graphite"},
+  {"type": "solid", "form": "rod", "name": "contact", "from": [-4.6, -3.2, 0], "to": [-4.6, -2.45, 0], "radius": 0.4, "material": "copper"},
+  {"type": "solid", "form": "rod", "name": "standoff", "from": [-6.8, -4.2, -1.4], "to": [-6.8, -3.2, -1.4], "radius": 0.25, "repeat": {"count": 2, "step": [4.4, 0, 0]}, "material": "brass"}]}],
+"labels": [
+ {"part": "lever", "text": "[What it does, with a verb.]"},
+ {"part": "spring", "text": "[What it does, with a verb.]"},
+ {"part": "board", "text": "[What it does, with a verb.]"},
+ {"part": "case", "text": "[What it does, with a verb.]"}],
+"names": [
+ {"part": "pin", "shape": "hinge-pin", "name": "Hinge pin"},
+ {"part": "board", "shape": "chip", "name": "Chips"}],
+"steps": [
+ {"name": "[Step 1]", "caption": "[What it is at rest, and what is inside it.]", "zone": ["lever", "spring"], "play": 0, "lens": {"caption": "The lever [what to see]"}},
+ {"name": "[Step 2]", "caption": "[What a hand does, and what goes first.]", "zone": ["lever"], "play": [0.2, 0.45], "lens": {"caption": "The lever [what to see]", "look": ["tip", "contact"]}},
+ {"name": "[Step 3]", "caption": "[What that does to the next thing.]", "zone": ["board"], "play": 0.55, "lens": {"caption": "The circuit board [what to see]"}},
+ {"name": "[Step 4]", "caption": "[What brings it back.]", "zone": ["spring", "lever"], "play": [0.6, 0.85], "lens": {"caption": "The spring [what to see]"}}],
+"boxes": [
+ {"title": "[A neighbouring topic]", "kind": "related object", "captions": ["[One thing about it that an adult did not know.]", "[Why it is so, or how it differs.]"], "bookPicture": {"turn": -24, "tilt": 12, "items": [{"prop": "box"}]}, "sources": [{"name": "[Site, page]", "url": "https://example.org/page", "quote": "[One sentence of that page, copied word for word.]"}]},
+ {"title": "[What changes, or why]", "kind": "strip", "numbered": true, "bookPicture": {"height": 84, "turn": -18, "tilt": 14, "ground": "none", "items": [{"id": "thing", "prop": "box"}]}, "frames": [{"caption": "**[First:]** [how the thing is before.]"}, {"caption": "**[Then:]** [what happens to it, and why.]", "change": {"thing": {"turn": 30}}}, {"caption": "**[So:]** [what comes of it.]", "change": {"thing": {"turn": 60}}}], "sources": [{"name": "[Site, page]", "url": "https://example.org/page", "quote": "[One sentence of that page, copied word for word.]"}]}],
+"facts": [
+ {"text": "[A small true story with a surprise, in one sentence.]", "bookPicture": {"turn": -24, "tilt": 12, "items": [{"prop": "box"}]}, "source": {"name": "[Site, page]", "url": "https://example.org/page", "quote": "[One sentence of that page, copied word for word.]"}}],
+"simplified": ["[One short sentence: what the drawing leaves out, enlarges or only estimates.]"]
+}

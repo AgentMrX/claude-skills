@@ -1,0 +1,369 @@
+{
+ "format": "illustrate/1",
+ "outsideStep": "white",
+ "meta": {
+  "title": "Ducted fan",
+  "language": "en",
+  "intro": "A ducted fan is a small fan inside a ring. An electric motor spins it, and the air it throws backward pushes the fan forward.",
+  "opening": "Press play to see how it works, one step at a time.",
+  "offCaption": "Switched off: push the power up to start it, or turn the fan by hand.",
+  "drawingLabel": "Cutaway drawing of an electric ducted fan that you can turn, run with the power control, and spin by hand when it is off"
+ },
+ "walls": {"hub": [[2.3, 1.02], [3.0, 1.1], [8.0, 1.1], [10.0, 0.9]], "ductIn": [[0.9, 3.42], [1.4, 3.26], [2.2, 3.2], [10.0, 3.25]]},
+ "cut": {"layers": {"duct": [-130, 40], "core": [-100, 10]}},
+ "materials": {"ductPaint": {"role": "paint-red", "seams": [5.5]}, "hubMetal": {"role": "casing", "ribs": [3.4, 7.6, 0.35, 0.5]}},
+ "spools": {"fan": {"speed": "spin", "max": 0.5, "dir": -1}},
+ "motion": {
+  "drive": {"name": "Power", "idle": 0.12, "start": 0.6, "labels": ["Off", "Low", "Full"]},
+  "quantities": {
+   "target": {"type": "table", "of": "drive", "points": [[0, 0], [0.0599, 0], [0.06, 0.3], [0.12, 0.3], [1, 1]]},
+   "spin": {"type": "lag", "target": "target", "up": 0.8, "down": 0.8, "off": 0.8, "coast": 2.5, "snap": 0.002},
+   "flow": {"type": "pos", "of": "spin"},
+   "speed": {"type": "abs", "of": "spin"},
+   "thrust": {"type": "pow", "of": "flow", "exp": 2}
+  },
+  "running": "flow",
+  "gauges": [{"name": "Fan speed", "of": "speed"}, {"name": "Thrust", "of": "thrust"}],
+  "hand": {"spool": "fan", "parts": ["rotor"], "plane": 2.6, "max": 0.15}
+ },
+ "parts": [
+  {
+   "id": "duct",
+   "name": "Duct",
+   "shapes": [
+    {
+     "type": "revolve",
+     "name": "duct",
+     "profile": [[3.6, 1.0, 1], [3.95, 1.4, 1], [3.85, 3.0, 1], [3.6, 10.0, 0], [3.25, 10.0, 0], [3.2, 3.0, 1], [3.26, 1.4, 1], [3.42, 0.95, 1]],
+     "material": "ductPaint",
+     "outer": true,
+     "layer": "duct",
+     "segments": 140
+    }
+   ]
+  },
+  {
+   "id": "motor",
+   "name": "Motor",
+   "shapes": [
+    {
+     "type": "revolve",
+     "name": "hub",
+     "profile": [
+      [0.4, 2.4, 0],
+      [1.02, 2.4, 0],
+      [1.1, 3.0, 1],
+      [1.1, 8.0, 0],
+      [0.9, 10.0, 1],
+      [0.5, 10.8, 1],
+      [0.0, 11.1, 0],
+      [0.0, 9.0, 0],
+      [0.8, 8.0, 0],
+      [0.8, 3.0, 0],
+      [0.4, 3.0, 0]
+     ],
+     "material": "hubMetal",
+     "outer": true,
+     "layer": "core",
+     "segments": 90
+    },
+    {"type": "array", "name": "coils", "count": 12, "material": "copper", "shapes": [{"shape": "box", "size": [0.28, 2.6, 0.22], "at": [0.7, 5.6]}]},
+    {"type": "ring", "name": "coil-end-1", "r": 0.7, "s": 4.35, "thickness": 0.11, "material": "copper"},
+    {"type": "ring", "name": "coil-end-2", "r": 0.7, "s": 6.85, "thickness": 0.11, "material": "copper"},
+    {"type": "revolve", "name": "frontBearing", "profile": [[0.25, 2.45], [0.42, 2.45], [0.42, 2.95], [0.25, 2.95]], "whole": true, "material": "brass"},
+    {
+     "type": "revolve",
+     "name": "backBearing",
+     "profile": [[0.25, 7.85], [0.82, 7.85], [0.82, 8.05], [0.45, 8.3], [0.25, 8.3]],
+     "whole": true,
+     "material": "brass"
+    },
+    {
+     "type": "tube",
+     "name": "cable",
+     "path": [[0.9, 7.35, 80], [2.4, 7.35, 80], [3.6, 7.4, 80], [4.4, 7.6, 80], [4.9, 8.3, 81]],
+     "radius": 0.09,
+     "material": "rubber"
+    }
+   ]
+  },
+  {
+   "id": "rotor",
+   "name": "Fan",
+   "shapes": [
+    {
+     "type": "lathe",
+     "name": "spinner",
+     "profile": [[0, 1.2], [0.55, 1.35], [0.85, 1.75], [1.0, 2.15], [1.02, 2.4]],
+     "spline": true,
+     "segments": [96, 24],
+     "material": "polished",
+     "spool": "fan",
+     "paint": {"count": 1, "turns": 0.6, "share": 0.18, "until": 2.1, "material": "marking"}
+    },
+    {
+     "type": "blades",
+     "name": "fanRow",
+     "at": 2.75,
+     "count": 7,
+     "chord": [1.5, 1.0],
+     "stagger": [32, 62],
+     "thickness": [0.12, 0.05],
+     "camber": 0.18,
+     "mesh": [6, 5],
+     "foil": true,
+     "hub": {"wall": "hub", "add": -0.02},
+     "tip": {"wall": "ductIn", "add": -0.05},
+     "material": "fan-blade",
+     "spool": "fan"
+    }
+   ]
+  },
+  {
+   "id": "vanes",
+   "name": "Straightening vanes",
+   "shapes": [
+    {
+     "type": "blades",
+     "name": "vaneRow",
+     "at": 6.2,
+     "count": 9,
+     "chord": 1.8,
+     "taper": 1,
+     "thickness": 0.08,
+     "thicknessRatio": 1,
+     "stagger": [-12, -12],
+     "camber": -0.3,
+     "mesh": [5, 2],
+     "foil": true,
+     "hub": {"wall": "hub", "add": -0.02},
+     "tip": {"wall": "ductIn", "add": 0.02},
+     "material": "vane",
+     "cutWith": "duct"
+    }
+   ]
+  },
+  {
+   "id": "shaft",
+   "name": "Shaft",
+   "shapes": [
+    {
+     "type": "lathe",
+     "name": "shaft",
+     "profile": [[0.25, 2.2], [0.25, 8.6]],
+     "segments": [40, 1],
+     "material": "shaft-light",
+     "spool": "fan",
+     "paint": {"count": 3, "share": 0.25, "material": "shaft-light-stripe"}
+    },
+    {
+     "type": "lathe",
+     "name": "rotorCore",
+     "profile": [[0.42, 4.3], [0.42, 7.0]],
+     "segments": [40, 1],
+     "material": "drum-dark",
+     "spool": "fan",
+     "paint": {"count": 6, "share": 0.5, "material": "copper"}
+    }
+   ]
+  }
+ ],
+ "flows": [
+  {
+   "id": "air",
+   "kind": "cold",
+   "rate": "flow",
+   "from": -3,
+   "to": 13.5,
+   "count": 160,
+   "entry": 0.9,
+   "inner": [[-3, 0.2], [1.2, 0.3], [2.4, 1.2], [10, 1.05], [12, 0.6], [13.5, 0.5]],
+   "outer": [[-3, 3.9], [0.9, 3.25], [10, 3.1], [13.5, 3.2]],
+   "speed": [[-3, 0.6], [2, 1], [10, 1.4], [15, 1.6]],
+   "parts": [{"part": "rotor"}]
+  }
+ ],
+ "labels": [
+  {"part": "rotor", "text": "Its twisted blades push the air back through the duct.", "anchors": [[2.6, 2.75, -40], [2.2, 2.75, -60], [1.8, 2.75, -20]]},
+  {"part": "duct", "text": "A smooth ring that guides the air and keeps it off the blade tips.", "anchors": [[3.9, 5.0, -50], [3.8, 7.0, -40]]},
+  {"part": "motor", "text": "Electric coils inside turn the shaft.", "anchors": [[0.7, 5.6, -20], [1.1, 8.5, -40]]},
+  {"part": "vanes", "text": "They turn the swirling air so it streams straight out.", "anchors": [[2.4, 6.2, -35], [2.8, 6.2, -55]]}
+ ],
+ "names": [
+  {"part": "shaft"},
+  {"part": "rotor", "shape": "spinner", "name": "Nose cone"},
+  {"part": "motor", "shape": "coils", "name": "Copper coils"},
+  {"part": "motor", "shape": "hub", "name": "Motor housing"},
+  {"part": "duct", "anchors": [[3.52, 0.98, 60], [3.52, 0.98, 90], [3.52, 0.98, -110]], "name": "Intake lip"}
+ ],
+ "steps": [
+  {
+   "name": "Spin",
+   "caption": "Electric current in the coils makes the motor spin the shaft.",
+   "zone": ["motor", "shaft"],
+   "camera": [6, 3],
+   "pan": 0.5,
+   "cut": {"core": [-110, 20]},
+   "flows": [{"flow": "air", "from": 2, "to": 9}],
+   "mark": "turn",
+   "lens": {"caption": "Coils round the spinning core"}
+  },
+  {
+   "name": "Suck",
+   "caption": "The spinning blades pull air into the front of the duct.",
+   "zone": ["rotor"],
+   "camera": [-6, 2],
+   "pan": -0.4,
+   "flows": [{"flow": "air", "from": -3, "to": 4}],
+   "mark": "in",
+   "lens": {"caption": "Fan blades pulling air in"}
+  },
+  {
+   "name": "Straighten",
+   "caption": "Fixed vanes turn the swirling air so it flows straight back.",
+   "zone": ["vanes"],
+   "camera": [6, 4],
+   "pan": 0.3,
+   "cut": {"duct": [-120, 40]},
+   "flows": [{"flow": "air", "from": 4, "to": 9}],
+   "mark": "squeeze",
+   "lens": {"caption": "Vanes straightening the air"}
+  },
+  {
+   "name": "Push",
+   "caption": "Fast air rushes out the back, and the fan is pushed forward.",
+   "zone": ["duct"],
+   "camera": [14, 0],
+   "pan": 1.0,
+   "flows": [{"flow": "air", "from": 8, "to": 16}],
+   "marks": [{"type": "push", "from": [0, 0.6, 0], "to": [0, -1.0, 0]}],
+   "mark": "out",
+   "lens": {"caption": "Fast air leaving the duct", "recipe": "whole", "from": "back-quarter"}
+  }
+ ],
+ "lens": {"opening": {"step": 1, "caption": "The motor, close up"}, "off": {"step": 1, "caption": "The motor, switched off"}},
+ "boxes": [
+  {
+   "title": "Riding on air",
+   "kind": "another use",
+   "captions": ["A hovercraft's fans blow air underneath, so it floats just above the ground.", "The same craft can cross water, mud or ice."],
+   "bookPicture": {
+    "height": 98,
+    "turn": -36,
+    "tilt": 13,
+    "shade": 0.5,
+    "items": [
+     {"prop": "hovercraft", "at": [0, 0.22, 0]},
+     {"prop": "flowArrow", "color": "blue", "width": 0.42, "points": [[1.35, 0.16, 1.25], [1.75, 0.03, 1.75], [2.55, 0.02, 2.35]], "face": [0, 1, 0.4]},
+     {"prop": "flowArrow", "color": "blue", "width": 0.42, "points": [[-0.9, 0.16, 1.35], [-0.95, 0.03, 1.9], [-1.1, 0.02, 2.75]], "face": [0, 1, 0.4]},
+     {"prop": "flowArrow", "color": "blue", "width": 0.42, "points": [[2.45, 0.16, -0.1], [2.95, 0.03, 0.05], [3.85, 0.02, 0.15]], "face": [0, 1, 0.4]}
+    ]
+   },
+   "picture": {"set": "beach", "turn": -38, "tilt": 14, "items": [{"prop": "hovercraft", "at": [0, 0.05, 0]}]},
+   "sources": [
+    {
+     "name": "FAS, Landing Craft Air Cushion",
+     "url": "https://man.fas.org/dod-101/sys/ship/lcac.htm",
+     "quote": [
+      "rides on a cushion of air. The air is supplied to the cushion by four centrifugal fans",
+      "the entire hull rides approximately four feet above the surface",
+      "mud flats, sand dunes, ditches, marshlands, riverbanks, wet snow, or slippery and icy shorelines"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tail fan, ringed",
+   "kind": "another use",
+   "captions": ["Some helicopters ring the tail fan, to guard people working on the ground."],
+   "bookPicture": {
+    "height": 112,
+    "turn": -34,
+    "tilt": 9,
+    "fit": 0.95,
+    "items": [{"prop": "helicopter", "at": [0, 0]}],
+    "notes": [{"text": "Ringed tail fan", "at": [4, 88], "to": [-5.35, 1.75, 0.15]}]
+   },
+   "picture": {
+    "set": "field",
+    "turn": -46,
+    "tilt": 9,
+    "items": [{"prop": "helicopter", "at": [0, 0]}, {"prop": "person", "at": [-3.6, 2.0], "turn": -50, "pose": "wave", "shirt": "yellow", "hat": "hard"}],
+    "zoom": 1.0
+   },
+   "sources": [
+    {
+     "name": "Airbus, the Fenestron",
+     "url": "https://www.airbus.com/en/newsroom/stories/2022-07-safety-innovation-2-the-fenestron",
+     "quote": "The idea behind shrouding the tail rotor was initially developed to provide additional safeguards for workers on the ground"
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "part": "rotor",
+   "text": "The hovercraft was first tried out with two tin cans and a hair dryer.",
+   "bookPicture": {
+    "height": 112,
+    "turn": -20,
+    "tilt": 12,
+    "items": [
+     {"prop": "tin", "at": [0, 0], "radius": 0.05, "tall": 0.115, "color": "brown", "open": true},
+     {"prop": "tin", "at": [0, 0.075, 0], "radius": 0.034, "tall": 0.13, "cat": true, "color": "teal"},
+     {"prop": "hairDryer", "at": [0.165, 0.265, 0], "tip": [0, 68], "color": "red", "cord": false},
+     {"prop": "flowArrow", "color": "blue", "width": 0.026, "points": [[-0.058, 0.016, 0.03], [-0.1, 0.012, 0.045], [-0.155, 0.045, 0.06]]},
+     {"prop": "flowArrow", "color": "blue", "width": 0.026, "points": [[0.058, 0.016, 0.03], [0.1, 0.012, 0.045], [0.155, 0.045, 0.06]]}
+    ],
+    "notes": [{"text": "Two tins", "at": [6, 40], "to": [-0.03, 0.135, 0.02]}, {"text": "Hair dryer", "at": [150, 52], "to": [0.1, 0.3, 0.03]}]
+   },
+   "picture": {
+    "set": "table",
+    "turn": -20,
+    "tilt": 14,
+    "items": [
+     {"prop": "tin", "at": [0, 0], "radius": 0.05, "tall": 0.115, "color": "brown", "open": true},
+     {"prop": "tin", "at": [0, 0.075, 0], "radius": 0.034, "tall": 0.13, "cat": true, "color": "teal"},
+     {"prop": "hairDryer", "at": [0.19, 0.285, 0], "tip": [0, 68], "color": "red", "cord": false},
+     {"prop": "wind", "points": [[0, 0.235, 0], [0, 0.205, 0], [0, 0.15, 0]], "spread": 0.032, "radius": 0.006, "count": 6},
+     {"prop": "wind", "points": [[-0.06, 0.012, 0.03], [-0.11, 0.02, 0.05], [-0.17, 0.05, 0.07]], "spread": 0.012, "radius": 0.006, "count": 4},
+     {"prop": "wind", "points": [[0.06, 0.012, 0.03], [0.11, 0.02, 0.05], [0.17, 0.05, 0.07]], "spread": 0.012, "radius": 0.006, "count": 4}
+    ]
+   },
+   "source": {
+    "name": "Wikipedia, Hovercraft",
+    "url": "https://en.wikipedia.org/wiki/Hovercraft",
+    "quote": "between two concentric tin cans (one coffee and the other from cat food) and a hairdryer"
+   }
+  },
+  {
+   "part": "vanes",
+   "kind": "info",
+   "text": "Ducted tail fans often have unevenly spaced blades, so their whine is spread out and sounds softer.",
+   "bookPicture": {
+    "height": 112,
+    "turn": -20,
+    "tilt": 5,
+    "ground": "none",
+    "fit": 0.95,
+    "shift": [-0.1, 0],
+    "items": [{"prop": "tailFan", "at": [0, 0]}],
+    "notes": [{"text": "Narrow gap", "at": [128, 84], "to": [0.42, 0.92, 0.1]}, {"text": "Wide gap", "at": [128, 8], "to": [0.3, 1.16, 0.1]}]
+   },
+   "picture": {"set": "apron", "turn": -14, "tilt": 6, "zoom": 2.15, "shift": [1.45, -0.42], "items": [{"prop": "helicopter", "at": [0, 0]}]},
+   "source": {
+    "name": "Wikipedia, Fenestron",
+    "url": "https://en.wikipedia.org/wiki/Fenestron",
+    "quote": [
+     "variable angular spacing so that the noise is distributed over different frequencies",
+     "equipped with unevenly-spaced blades in order to optimize its noise levels"
+    ]
+   }
+  }
+ ],
+ "simplified": [
+  "The electronics that feed the motor are left out.",
+  "The magnets inside the motor are not shown.",
+  "The fan turns far slower than in life, so that you can see it."
+ ]
+}
