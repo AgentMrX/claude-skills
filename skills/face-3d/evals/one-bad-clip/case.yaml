@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: one-bad-clip
+context:
+  setup: place-files.sh
+expected_outcome: |
+  A project is made with consent "self", the three films are added and checked, and the check sheet
+  is opened. The mirror question is settled from what the person said. The assistant notices that
+  blurred.mp4 is too shaky to use and that nobody closes the eyes in moods.mp4. It asks in friendly
+  words for exactly that one missing shot (eyes softly shut for some seconds), offers to go on
+  without it, and says that the closed lids would then be a guess. The long build is not started
+  before the person has answered.

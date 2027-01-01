@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B2E34">
+<meta name="robots" content="noindex">
+<title>Head portrait</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.js"}}</script>
+</head>
+<body>
+<h1 class="sr">Head portrait</h1>
+<canvas id="view" tabindex="0" 
+  aria-label="3D head. Drag to look from another side, scroll or pinch to come closer, right-drag to move.
+  Arrow keys turn the view, Page Up and Page Down come closer and move away."></canvas>
+<div id="quick" class="dock" role="group" aria-label="Quick buttons" data-glass="28" data-tint=".24"></div>
+<div id="gear" class="dock" data-glass="28" data-tint=".24"></div>
+<aside id="panel" aria-label="Settings" data-glass="30" data-tint=".30">
+  <div id="tabs" role="tablist" aria-label="Settings"></div>
+  <div id="body"></div>
+</aside>
+<div id="loading"><p id="msg">Loading the head</p><div id="track"><div id="bar"></div></div></div>
+<div id="live" class="sr" aria-live="polite"></div>
+<noscript>This page needs JavaScript to show the head.</noscript>
+<script>
+// an old browser or a missing file: say so instead of loading for ever
+addEventListener('error', function (e) {
+  var b = document.body.classList;
+  if (b.contains('ready') || b.contains('failed')) return;
+  b.add('failed');
+  var folder = location.protocol === 'file:' && !document.getElementById('d:pack.json');
+  document.getElementById('msg').textContent = folder
+    ? 'Open this page through the small server (face3d.py serve), or open the single file head.html.'
+    : 'The head could not be loaded in this browser. ' + (e.message || '');
+}, true);
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

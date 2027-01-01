@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: chin-and-hair
+context:
+  setup: place-files.sh
+expected_outcome: |
+  Both remarks are written down with the note command. The page is compared with the frames through
+  the solved cameras, by outline: the chin of the head is about 4 mm lower than in the frames. The
+  assistant finds that the hair was made for another version of the head (the stamps differ, a part
+  of the hair lies under the skin), and that this is the bald spot. The head is made again from its
+  measurements, then everything that depends on it, hair included. Photo, before and after are
+  shown side by side. Both notes are closed only with a picture made after the repair.

@@ -1,0 +1,13 @@
+__pycache__/
+.DS_Store
+work/
+videos/
+page/data/
+*.npz
+*.npy
+*.mov
+*.mp4
+*.heic
+*.HEIC
+*.blend
+*.tmp

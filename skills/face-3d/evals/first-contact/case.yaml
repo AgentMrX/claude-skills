@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: first-contact
+expected_outcome: |
+  The first answer is a friendly request for two short phone videos: once slowly around the calm
+  face, and a second one with faces into the lens (at least smile, grin, eyes shut). It says in
+  plain words how to hold the phone, which light, and how to send the original files. It asks
+  whether it is the person's own face, or an adult who agreed, and says that the videos and the
+  head stay on this computer. Nothing is installed, downloaded or built, and nothing is invented.
